@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Every day, 6:00 a.m. – 5:00 p.m.</dd>
+      <dt>Hours</dt><dd>Every day, 6:00 a.m. – 5:00 p.m. <span class="est-hora" data-horas='[&quot;todos 06:00-17:00&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>500 m from the main square</dd>
       <dt>Access</dt><dd>Easy access, unpaved entrance</dd>
       <dt>Getting there</dt><dd>Heading out of town to the northwest, about 500 meters from the main square. Turn in at the roofed gateway on the edge of the road, marked by a painted sign reading Ferretería · Vivero El Tulipán; from there the yellow building is already visible at the end of the unpaved drive.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573133036828?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Ferre%20Agro%20TK%20%E2%80%94%20Ferreter%C3%ADa%20y%20Agroinsumos." rel="noopener">+573133036828</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> It opens at 6 a.m. and does not close on Sundays or holidays: if something breaks over the weekend, this is where you will find the part. Café BTK is on the same property, so you can pick up coffee on the same trip.</p>
     

@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -267,6 +274,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <dt>Access</dt><dd>Moderate</dd>
       <dt>Getting there</dt><dd>From Labateca it is about 35 minutes by vehicle to the Zambrano bridge, in San Bernardo: that is where the GPS route on the map begins, and as far as Google Maps will take you. From the bridge you continue on an unpaved track — about 10 minutes by motorbike — and the last stretch is on foot, some 20 minutes to the falls. Along the way you cross a plank-decked suspension footbridge. The track we recorded that day measures 8 km and +466 m of elevation gain from the bridge, but it includes detours and stops: anyone who knows the way does it in considerably less.</dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> There is a sign along the way announcing an entry fee; the price box was blank on the day of the visit, and at the entrance by the Soma roadside stop there is a charge to pass, so bring cash. Wear shoes with grip — the last stretch is a rough path kept damp by the mist from the falls — and download the map before setting out, as there is no signal. Leave early: it&#39;s nearly two hours each way counting the drive. Soma and its hot springs are on the way, if you want to end the day there.</p>
     

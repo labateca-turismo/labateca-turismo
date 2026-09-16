@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Restaurant and lodging every day, with notice · arepas, blood sausage and tamales at weekends</dd>
+      <dt>Hours</dt><dd>Restaurant and lodging every day, with notice · arepas, blood sausage and tamales at weekends <span class="est-hora" data-horas='[&quot;aviso&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>In the town centre</dd>
       <dt>Access</dt><dd>Easy access</dd>
       <dt>Getting there</dt><dd>In Labateca&#39;s town centre, a couple of blocks from the Main Square. You go in through the house door on the street; the colonnaded corridor is just inside.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573106011566?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Restaurante%20y%20Hospedaje%20Donde%20Conchita." rel="noopener">+573106011566</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> Go on a Saturday or Sunday morning: that is when there are arepas, blood sausage and tamales — both corn and dough — and that is what to try. The tamales run out, so order them the day before on +57 310 601 1566. If you are also looking for somewhere to sleep, there are rooms in the same house and you save yourself the trip.</p>
     

@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Visiting hours Monday to Friday, 9:00–11:00 a.m. and 2:00–4:00 p.m. · mobile +57 320 234 7720</dd>
+      <dt>Hours</dt><dd>Visiting hours Monday to Friday, 9:00–11:00 a.m. and 2:00–4:00 p.m. · mobile +57 320 234 7720 <span class="est-hora" data-horas='[&quot;lu-vi 09:00-11:00&quot;,&quot;lu-vi 14:00-16:00&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>South-western edge of town</dd>
       <dt>Access</dt><dd>Municipal institution · visitors must sign in</dd>
       <dt>Getting there</dt><dd>On the south-western edge of town, on the road leading out. It is the long single-storey building with &#39;Hogar de Vida Sta. Teresita Lisieux&#39; painted above the window and a red iron gate.</dd>
       <dt>Phone</dt><dd>&lt;a href=&quot;tel:+573202347720&quot;&gt;+573202347720&lt;/a&gt;</dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> If you visit, there are rules and they are meant seriously: sign the visitors&#39; book and stay in the main hall, not the bedrooms, and do not leave cash with residents. Soft drinks, boxed or bottled juices, chocolates and sweets are not allowed either: they upset the residents&#39; diets and health. What they do accept, and need, are donations of clothing, food, medicine and money. One nice detail: the public library comes up now and then to read aloud to them.</p>
     

@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -263,11 +270,12 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Horario</dt><dd>Lunes a viernes, 8:00 a. m.–12:00 m. y 2:00–6:00 p. m.</dd>
+      <dt>Horario</dt><dd>Lunes a viernes, 8:00 a. m.–12:00 m. y 2:00–6:00 p. m. <span class="est-hora" data-horas='[&quot;lu-vi 08:00-12:00&quot;,&quot;lu-vi 14:00-18:00&quot;,&quot;fe cierra&quot;]' hidden></span></dd>
       <dt>Dónde está</dt><dd>En el casco urbano</dd>
       <dt>Acceso</dt><dd>Acceso fácil · en la planta alta, se sube por escalera</dd>
       <dt>Cómo llegar</dt><dd>En el Palacio Municipal de Labateca —el edificio de la Alcaldía, sobre un costado del Parque Principal—, en la planta alta. Se sube por la escalera del patio. Sigue el pin del mapa.</dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Consejo:</b> La atención es presencial y en el horario de arriba: cierra al mediodía. Esta ficha va sin teléfono, así que hay que ir en persona. Si vas por una queja o un derecho de petición, lleva por escrito lo que quieres radicar y una copia para que te la sellen. Ya que estás, el patio del Palacio Municipal —con sus murales y la roseta labrada en el piso— está a la vista y vale la pena.</p>
     

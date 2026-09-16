@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Saturdays and Sundays, 8:00 a.m. – 9:00 p.m.</dd>
+      <dt>Hours</dt><dd>Saturdays and Sundays, 8:00 a.m. – 9:00 p.m. <span class="est-hora" data-horas='[&quot;sa-do 08:00-21:00&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>15.5 km from Labateca · ~1 km on foot to the pool</dd>
       <dt>Access</dt><dd>Easy · the path to the pool is short and has a handrail</dd>
       <dt>Getting there</dt><dd>From Labateca it is about 39 minutes and 15.5 km by road toward San Bernardo — as marked on the signpost at the site itself. The entrance is on the road, to the right after the bridge, under a metal arch with the SOMA sign. From there it is a scant kilometer on foot to the pool, with the GPS route drawn on the map.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573224626352?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Soma%20Grill%20y%20Aguascalientes." rel="noopener">+573224626352</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> Open Saturdays and Sundays only. There is a charge to pass at the entrance, so bring cash. The path to the pool is dirt: it gets slippery in the rain, so wear shoes with grip. If you&#39;re heading to the El Chorrerón waterfall, this place is on the way. WhatsApp: +57 322 462 6352.</p>
     

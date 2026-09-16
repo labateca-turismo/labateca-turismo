@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,11 +269,12 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Every day, 6:00 a.m. – 5:00 p.m.</dd>
+      <dt>Hours</dt><dd>Every day, 6:00 a.m. – 5:00 p.m. <span class="est-hora" data-horas='[&quot;todos 06:00-17:00&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>~6 km from town</dd>
       <dt>Access</dt><dd>Moderate</dd>
       <dt>Getting there</dt><dd>About 6 km west-southwest of the town center. Drive or ride to the Lirgua bridge; the house right next to the bridge is where you ask for the gate keys. The trail starts at the entrance: Lirgua Falls first, then Dos Brazos Falls further up the creek.</dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> Ask for the keys at the house beside the Lirgua bridge before heading up; there is a per-person entrance fee. Wear non-slip shoes: the trail has stone steps, muddy stretches and a creek crossing. Go early and in daylight. Remember it is private land cared for by a family: take your trash with you and stay on the paths.</p>
     

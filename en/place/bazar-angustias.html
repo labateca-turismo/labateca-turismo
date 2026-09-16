@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Weekends and public holidays, 7:00 a.m. – 6:00 p.m.</dd>
+      <dt>Hours</dt><dd>Weekends and public holidays, 7:00 a.m. – 6:00 p.m. <span class="est-hora" data-horas='[&quot;sa,do,fe 07:00-18:00&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>In town center</dd>
       <dt>Access</dt><dd>Easy access</dd>
       <dt>Getting there</dt><dd>On the main square of Labateca, next to the parish church.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573123506776?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Bazar%20Nuestra%20Se%C3%B1ora%20de%20las%20Angustias." rel="noopener">+573123506776</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> A good place to take home a meaningful keepsake: a holy card or an image of the town patron. Mind the hours — it opens Saturdays, Sundays and public holidays. WhatsApp: 312 350 6776.</p>
     

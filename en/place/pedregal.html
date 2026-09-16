@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -266,12 +273,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Usually open every day · let don Óscar know before you go</dd>
+      <dt>Hours</dt><dd>Usually open every day · let don Óscar know before you go <span class="est-hora" data-horas='[&quot;aviso&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>1.5 km from the main square</dd>
       <dt>Access</dt><dd>Easy access, unpaved road</dd>
       <dt>Getting there</dt><dd>From the church of Our Lady of Sorrows, a kilometre and a half west along the unpaved road. You can drive or ride; on foot it is a good twenty minutes. The farm sits at 1,550 m, almost the same height as the town: the view does not come from climbing, but from the valley dropping away on one side. The route is drawn on the map and the full track is on Wikiloc.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573112327066?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Mirador%20El%20Pedregal." rel="noopener">+573112327066</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> Go at sunset: that is when the light falls on the range opposite and when the valley lights start coming on. It is usually open every day, but it is best to message don Óscar on WhatsApp beforehand, especially if you want to eat — the food is cooked on a wood fire and does not come out in a minute. For a group, give him more notice. And if you want to see the Santo Sepulcro, say so: it is five minutes further up the hill.</p>
     

@@ -2242,11 +2242,12 @@
         "en": "In town center"
       },
       "tiempo": {
-        "es": "Lunes a viernes, en días hábiles (horario de atención judicial)",
-        "en": "Monday to Friday, on business days (court service hours)"
+        "es": "Lunes a viernes, 8:00 a. m.–12:00 m. y 2:00–6:00 p. m. (días hábiles)",
+        "en": "Monday to Friday, 8:00 a.m.–12:00 noon and 2:00–6:00 p.m. (court working days)"
       },
       "horas": [
-        "lu-vi ?",
+        "lu-vi 08:00-12:00",
+        "lu-vi 14:00-18:00",
         "fe cierra"
       ],
       "dificultad": {
@@ -7885,11 +7886,12 @@
         "en": "40 m from the church"
       },
       "tiempo": {
-        "es": "Lunes a viernes, en horario de oficina",
-        "en": "Monday to Friday, office hours"
+        "es": "Lunes a viernes, 8:00 a. m.–12:00 m. y 2:00–6:00 p. m.",
+        "en": "Monday to Friday, 8:00 a.m.–12:00 noon and 2:00–6:00 p.m."
       },
       "horas": [
-        "lu-vi ?"
+        "lu-vi 08:00-12:00",
+        "lu-vi 14:00-18:00"
       ],
       "dificultad": {
         "es": "Acceso fácil, entrada a nivel",

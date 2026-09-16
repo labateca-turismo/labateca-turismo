@@ -76,6 +76,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -257,7 +264,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <div class="cuerpo">
         <h3><a href="/en/place/hospedaje-la-profe">Hospedaje La Profe</a></h3>
         <p>A simple, clean guesthouse in the town centre, run by its owner doña Blanca Parada. Rooms are let with services included: bed, television, bathroom…</p>
-        <p class="horario">Open 24 hours · WhatsApp +57 312 307 9138</p>
+        <p class="horario">Open 24 hours · WhatsApp +57 312 307 9138 <span class="est-hora" data-horas='[&quot;24h&quot;]' hidden></span></p>
       </div>
     </li>
     <li>
@@ -269,7 +276,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <div class="cuerpo">
         <h3><a href="/en/place/los-robles">Hotel Los Robles</a></h3>
         <p>A hotel in a two-story colonial house facing the Main Square, with a central courtyard, a wooden-balustrade gallery running around the upper floor…</p>
-        <p class="horario">Open 24 hours</p>
+        <p class="horario">Open 24 hours <span class="est-hora" data-horas='[&quot;24h&quot;]' hidden></span></p>
       </div>
     </li>
     <li>
@@ -281,10 +288,11 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <div class="cuerpo">
         <h3><a href="/en/place/hospedaje-mirador">Mirador de Mi Bateca Lodging</a></h3>
         <p>Lodging in Labateca set in an eye-catching building decorated with landscape murals and regional motifs. It offers private rooms and a shared…</p>
-        <p class="horario">Available 24 hours — coordinate with the manager.</p>
+        <p class="horario">Available 24 hours — coordinate with the manager. <span class="est-hora" data-horas='[&quot;24h&quot;]' hidden></span></p>
       </div>
     </li>
   </ul>
+  <script src="/horario.js" defer></script>
 
   <h2>Other categories</h2>
   <p><a href="/en/category/where-to-eat">Where to eat in Labateca</a> · <a href="/en/category/shops">Shops in Labateca</a> · <a href="/en/category/services">Services in Labateca</a> · <a href="/en/category/what-to-see">What to see in Labateca</a> · <a href="/en/category/nature">Waterfalls and nature in Labateca</a></p>

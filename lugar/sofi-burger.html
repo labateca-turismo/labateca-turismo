@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Horario</dt><dd>Todos los días 6 pm–10 pm</dd>
+      <dt>Horario</dt><dd>Todos los días 6 pm–10 pm <span class="est-hora" data-horas='[&quot;todos 18:00-22:00&quot;]' hidden></span></dd>
       <dt>Dónde está</dt><dd>En el casco urbano</dd>
       <dt>Acceso</dt><dd>Acceso fácil</dd>
       <dt>Cómo llegar</dt><dd>En el casco urbano de Labateca, cerca del Parque Principal. La ubicación exacta aparece en el mapa; sigue el pin.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573212675678?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Sofi%20Burger." rel="noopener">+573212675678</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Consejo:</b> ¿Antojo de hamburguesa o shawarma en la noche? Este es el punto. Escribe por WhatsApp para pedir o reservar mesa.</p>
     

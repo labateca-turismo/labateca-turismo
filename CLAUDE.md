@@ -1011,8 +1011,8 @@ porque el horario era solo texto.
   donde es seguro:** Maxipan, que lo dice su horario, y Alcaldía,
   Concejo, Registraduría, Juzgado, Personería y Banco Agrario, porque un
   festivo no es día hábil.
-- **El código vive en un solo bloque de `app.js`**, entre `HORAS:INICIO` y
-  `HORAS:FIN`, sin DOM ni variables de fuera. **`check_horas.js` ejecuta ese
+- **El código vive en un solo bloque** —en `horario.js` desde la v219—,
+  entre `HORAS:INICIO` y `HORAS:FIN`, sin DOM ni variables de fuera. **`check_horas.js` ejecuta ese
   bloque tal cual** y le corre pruebas con momentos fijos: Miami Bar un
   sábado a la 1:30 a. m., Tercer Tiempo y Maxipan un lunes festivo, la lista
   de festivos de 2026. Con `--a "2026-09-19 21:30"` lista qué saldría
@@ -1031,13 +1031,44 @@ porque el horario era solo texto.
   (el código).
 - **Lo que José completó en la v218:** Alcaldía, Servicios Parroquiales y
   Concejo atienden de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. **Los días
-  de los dos últimos se tomaron de la Alcaldía —lunes a viernes— y falta
-  confirmarlos.** Ateca abre los domingos desde las 11:00 a. m.; se puso
+  de los dos últimos se tomaron de la Alcaldía —lunes a viernes— y José
+  confirmó que no atienden sábados.** Ateca abre los domingos desde las 11:00 a. m.; se puso
   corrido hasta las 10 p. m. (`horas_v218.js`).
-- **Pendiente:** las horas del Juzgado y del Centro de Rehabilitación, que
-  dicen «horario de oficina» y van como `"lu-vi ?"`. **El panel del CMS
-  (`admin/config.yml`) no conoce `horas`**, como tampoco conoce `pendiente`,
-  `mapaFuera` ni `trailhead`.
+- **Ya no falta ningún horario de negocio:** en la v219 el Juzgado y el
+  Centro de Rehabilitación tomaron las horas de la Alcaldía. **El panel del
+  CMS (`admin/config.yml`) no conoce `horas`**, como tampoco conoce
+  `pendiente`, `mapaFuera` ni `trailhead`.
+
+### El estado también en las fichas, y por qué en un archivo aparte (v219)
+
+Las **232 fichas y las 12 páginas de categoría no cargan `app.js`**, y ahí es
+donde aterriza quien llega por Google: busca «Ateca Labateca» y entra a la
+ficha, no a la pestaña Lugares. Por eso el cálculo salió de `app.js` a
+**`files/horario.js`**, que cargan las dos clases de página —`lugares.html` e
+`index.html` antes que `app.js`, y las generadas por su cuenta—.
+
+- **El estado NO se escribe en el HTML generado.** Esa página es estática y
+  está cacheada: un «Abierto» horneado mentiría a la hora siguiente. Lo que
+  viaja es el horario en `data-horas`, y `pintarEstados()` pinta la etiqueta
+  en el navegador, la refresca cada minuto y toma el idioma del `lang`.
+- **Un archivo nuevo no puede redeclarar las constantes del viejo.** Al
+  probarlo saltó `Identifier 'HR_DIAS' has already been declared`: el
+  visitante que vuelve trae el **`app.js` anterior en el caché del service
+  worker**, y esa carga junta los dos archivos. Dos `const` con el mismo
+  nombre en la misma página es **SyntaxError y tumba el directorio entero**.
+  Por eso las de `horario.js` se llaman `HORA_*`. Las `function` sí se pueden
+  redeclarar. **Al partir un archivo en dos, pensar siempre en la versión
+  vieja que sigue en el caché de quien ya visitó el sitio.**
+- **`app.js` usa las funciones con guarda** (`typeof hrEstado === 'function'`):
+  si `horario.js` no llegó, la fila de filtros por horario no se pinta y el
+  resto del directorio sigue funcionando.
+- **El asistente recibe el estado de ahora** (`_forAI`): «¿qué hay abierto?»
+  era justo lo que no podía responder, porque no sabe qué hora es en Labateca.
+- **Trampa al parchar `gen_seo.js`:** un comentario con comillas invertidas
+  dentro del CSS **cierra la plantilla** y rompe el archivo. El parche
+  comprobaba la sintaxis de `app.js` y de `horario.js`, pero no la de
+  `gen_seo.js`; reventó al correrlo. **Si un parche toca un `.js`, que lo
+  compile.**
 
 ## 5. Principios del proyecto
 

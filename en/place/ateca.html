@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Every day, 6:00 – 10:00 p.m. · Sundays from 11:00 a.m., with lunch service</dd>
+      <dt>Hours</dt><dd>Every day, 6:00 – 10:00 p.m. · Sundays from 11:00 a.m., with lunch service <span class="est-hora" data-horas='[&quot;lu-sa 18:00-22:00&quot;,&quot;do 11:00-22:00&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>One block from the square</dd>
       <dt>Access</dt><dd>Easy access</dd>
       <dt>Getting there</dt><dd>In Labateca&#39;s town centre, one block from the Main Square. Follow the map pin.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573185619179?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Ateca%20Bar%20Caf%C3%A9%20Restaurante." rel="noopener">+573185619179</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> It opens in the evening, so if you are passing through and want lunch, Sunday is the day, from 11 in the morning. Book on WhatsApp at +57 318 561 9179 — they also handle group and corporate lunches, and will cater off-site if arranged in advance.</p>
     

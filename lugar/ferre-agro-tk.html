@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Horario</dt><dd>Todos los días, 6:00 a. m. – 5:00 p. m.</dd>
+      <dt>Horario</dt><dd>Todos los días, 6:00 a. m. – 5:00 p. m. <span class="est-hora" data-horas='[&quot;todos 06:00-17:00&quot;]' hidden></span></dd>
       <dt>Dónde está</dt><dd>A 500 m del parque principal</dd>
       <dt>Acceso</dt><dd>Acceso fácil, entrada destapada</dd>
       <dt>Cómo llegar</dt><dd>Saliendo del casco urbano hacia el noroccidente, a unos 500 metros del parque principal. Se entra por un portón techado a la orilla de la vía, con un aviso pintado de «Ferretería · Vivero El Tulipán»; desde ahí ya se ve el local amarillo al final de la entrada destapada.</dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/573133036828?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Ferre%20Agro%20TK%20%E2%80%94%20Ferreter%C3%ADa%20y%20Agroinsumos." rel="noopener">+573133036828</a></dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Consejo:</b> Abre a las 6 de la mañana y no cierra ni los domingos ni los festivos: si se le dañó algo el fin de semana, aquí sí hay con qué arreglarlo. En el mismo predio queda Café BTK, así que de una vez se lleva el café.</p>
     

@@ -682,192 +682,10 @@ const IC = {
 };
 const CATS = ["all","naturaleza","cultura","gastronomia","hospedaje","comercio","servicios","fav"];
 
-/* HORAS:INICIO ─────────────────────────────────────────────────────
-   ¿Está abierto? Lee el campo `horas` de places.json (v217). La gramática
-   está en CLAUDE.md y en poner_horas.js. check_horas.js EJECUTA este
-   bloque tal cual para probarlo: por eso aquí adentro no se toca el DOM
-   ni ninguna variable de fuera (el idioma llega por parámetro).
-
-   Todo se calcula en hora de Colombia (UTC-5, sin horario de verano),
-   aunque el visitante traiga el celular en hora de Venezuela o de España:
-   la «hora de pared» de Colombia se guarda en los campos UTC de un Date. */
-const HR_DIAS  = ["do","lu","ma","mi","ju","vi","sa"];   // índice = getUTCDay()
-const HR_NOCHE = 18 * 60;   // «de noche» empieza a las 6 p. m. (José, 15 sep 2026)
-const HR_MIN   = 60;        // y cuenta si atiende por lo menos una hora en esa franja
-const HR_DN = {
-  es: ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
-  en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] };
-const _hrCache = new WeakMap();
-
-function hrAhora(){ return new Date(Date.now() - 5 * 3600e3); }
-
-/* ["lu-ju 14:00-23:00","vi-do 14:00-02:00","fe cierra"] →
-   { siempre, aviso, cierraFestivo, franjas:[{ dias:Set, fe, a, c } | { dias, fe, sinHora }] }
-   a y c en minutos desde las 00:00; si cierra pasada la medianoche, c > 1440.
-   Cualquier renglón que no entienda anula todo: mejor callar que adivinar. */
-function hrParse(horas){
-  if(!Array.isArray(horas) || !horas.length) return null;
-  if(_hrCache.has(horas)) return _hrCache.get(horas);
-  const r = { siempre:false, aviso:false, cierraFestivo:false, franjas:[] };
-  let ok = true;
-  for(const it of horas){
-    if(it === '24h'){ r.siempre = true; continue; }
-    if(it === 'aviso'){ r.aviso = true; continue; }
-    if(it === 'fe cierra'){ r.cierraFestivo = true; continue; }
-    const m = /^(\S+) (?:\?|(\d\d):(\d\d)-(\d\d):(\d\d))$/.exec(String(it));
-    if(!m){ ok = false; break; }
-    const f = { dias:new Set(), fe:false };
-    for(const tok of m[1].split(',')){
-      if(tok === 'todos'){ for(let i = 0; i < 7; i++) f.dias.add(i); continue; }
-      if(tok === 'fe'){ f.fe = true; continue; }
-      const par = tok.split('-');
-      const x = HR_DIAS.indexOf(par[0]), y = par.length > 1 ? HR_DIAS.indexOf(par[1]) : x;
-      if(x < 0 || y < 0 || par.length > 2){ ok = false; break; }
-      // los rangos corren de lunes a domingo: «vi-do» es viernes, sábado y domingo
-      for(let k = (x + 6) % 7; ; k = (k + 1) % 7){ f.dias.add((k + 1) % 7); if(k === (y + 6) % 7) break; }
-    }
-    if(!ok) break;
-    if(m[2] === undefined) f.sinHora = true;
-    else {
-      f.a = +m[2] * 60 + +m[3];
-      f.c = +m[4] * 60 + +m[5];
-      if(f.c <= f.a) f.c += 1440;
-    }
-    r.franjas.push(f);
-  }
-  const out = ok ? r : null;
-  _hrCache.set(horas, out);
-  return out;
-}
-
-/* Festivos de Colombia: los de fecha fija, los que la Ley Emiliani (Ley 51
-   de 1983) corre al lunes siguiente y los que dependen de la Pascua. */
-const _hrFest = {};
-function hrFestivos(y){
-  if(_hrFest[y]) return _hrFest[y];
-  const fecha = (mes, d) => new Date(Date.UTC(y, mes - 1, d));
-  const mas = (t, n) => new Date(t.getTime() + n * 864e5);
-  const aLunes = t => mas(t, (8 - t.getUTCDay()) % 7);
-  // Pascua: algoritmo de Meeus/Jones/Butcher
-  const qa = y % 19, qb = Math.floor(y / 100), qc = y % 100, qd = Math.floor(qb / 4), qe = qb % 4,
-        qf = Math.floor((qb + 8) / 25), qg = Math.floor((qb - qf + 1) / 3),
-        qh = (19 * qa + qb - qd - qg + 15) % 30, qi = Math.floor(qc / 4), qk = qc % 4,
-        ql = (32 + 2 * qe + 2 * qi - qh - qk) % 7, qm = Math.floor((qa + 11 * qh + 22 * ql) / 451);
-  const pascua = fecha(Math.floor((qh + ql - 7 * qm + 114) / 31), ((qh + ql - 7 * qm + 114) % 31) + 1);
-  const dias = [
-    ...[[1,1],[5,1],[7,20],[8,7],[12,8],[12,25]].map(([mes, d]) => fecha(mes, d)),
-    ...[[1,6],[3,19],[6,29],[8,15],[10,12],[11,1],[11,11]].map(([mes, d]) => aLunes(fecha(mes, d))),
-    // 9 de julio, Virgen de Chiquinquirá: Ley 2578 de 2026, que también se corre al lunes
-    ...(y >= 2026 ? [aLunes(fecha(7, 9))] : []),
-    // Jueves y Viernes Santo; Ascensión, Corpus Christi y Sagrado Corazón, ya corridos al lunes
-    ...[-3, -2, 43, 64, 71].map(n => mas(pascua, n)),
-  ];
-  return (_hrFest[y] = new Set(dias.map(t => t.toISOString().slice(0, 10))));
-}
-function hrEsFestivo(t){ return hrFestivos(t.getUTCFullYear()).has(t.toISOString().slice(0, 10)); }
-
-/* Las franjas que rigen en una fecha. Si el lugar dice «fe cierra», el
-   festivo no abre; si alguna franja dice «fe», el festivo rigen solo esas;
-   si no dice nada, el festivo cuenta como el día de la semana que es (y
-   la página avisa que ese día el horario puede cambiar). */
-function hrDelDia(h, t){
-  const fest = hrEsFestivo(t);
-  if(fest && h.cierraFestivo) return [];
-  if(fest && h.franjas.some(f => f.fe)) return h.franjas.filter(f => f.fe);
-  const w = t.getUTCDay();
-  return h.franjas.filter(f => f.dias.has(w));
-}
-
-/* Estado en un momento (por defecto, ahora en Colombia):
-     { k:'siempre' } · { k:'aviso' } · { k:'sinhora' }       (atiende hoy, hora sin confirmar)
-     { k:'abierto', cierra, pronto }                         cierra: minutos desde las 00:00 de hoy
-     { k:'cerrado', dias, dia, abre, porFestivo }            dias: cuántos faltan para abrir */
-function hrEstado(horas, ahora){
-  const h = hrParse(horas);
-  if(!h) return null;
-  if(h.siempre) return { k:'siempre', abierto:true };
-  if(h.aviso)   return { k:'aviso' };
-  ahora = ahora || hrAhora();
-  const min = ahora.getUTCHours() * 60 + ahora.getUTCMinutes();
-  const hoy = new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate()));
-  const deHoy = hrDelDia(h, hoy);
-  const cierres = deHoy.filter(f => !f.sinHora && min >= f.a && min < f.c).map(f => f.c)
-    .concat(hrDelDia(h, new Date(hoy.getTime() - 864e5))          // lo de anoche que pasó la medianoche
-      .filter(f => !f.sinHora && f.c > 1440 && min < f.c - 1440).map(f => f.c - 1440));
-  if(cierres.length){
-    let cierra = Math.max(...cierres), sigue;
-    while((sigue = deHoy.find(f => !f.sinHora && f.a === cierra && f.c > cierra))) cierra = sigue.c;
-    return { k:'abierto', abierto:true, cierra, pronto: cierra - min <= 60 };
-  }
-  if(deHoy.some(f => f.sinHora)) return { k:'sinhora' };
-  const porFestivo = h.cierraFestivo && hrEsFestivo(hoy);
-  for(let n = 0; n <= 14; n++){
-    const t = new Date(hoy.getTime() + n * 864e5);
-    const fr = hrDelDia(h, t);
-    const aperturas = fr.filter(f => !f.sinHora && (n > 0 || f.a > min)).map(f => f.a);
-    if(aperturas.length) return { k:'cerrado', dias:n, dia:t.getUTCDay(), abre:Math.min(...aperturas), porFestivo };
-    if(n > 0 && fr.some(f => f.sinHora)) return { k:'cerrado', dias:n, dia:t.getUTCDay(), abre:null, porFestivo };
-  }
-  return { k:'cerrado', dias:null, porFestivo };
-}
-
-function _hrPisa(h, desde, hasta){
-  let mx = 0;
-  for(const f of h.franjas) if(!f.sinHora) mx = Math.max(mx, Math.min(f.c, hasta) - Math.max(f.a, desde));
-  return mx;
-}
-/* «De día»: atiende por lo menos una hora entre las 6 a. m. y las 6 p. m.
-   «De noche»: por lo menos una hora entre las 6 p. m. y las 6 a. m. */
-function hrDeDia(horas){
-  const h = hrParse(horas);
-  return !!h && (h.siempre || h.aviso || _hrPisa(h, 6 * 60, HR_NOCHE) >= HR_MIN);
-}
-function hrDeNoche(horas){
-  const h = hrParse(horas);
-  return !!h && (h.siempre || h.aviso || Math.max(_hrPisa(h, HR_NOCHE, 30 * 60), _hrPisa(h, 0, 6 * 60)) >= HR_MIN);
-}
-/* «Solo fines de semana»: todas sus franjas caen en viernes, sábado o
-   domingo (para José, el fin de semana del pueblo empieza el viernes). */
-function hrSoloFinde(horas){
-  const h = hrParse(horas);
-  if(!h || h.siempre || h.aviso) return false;
-  const fr = h.franjas.filter(f => f.dias.size);
-  return fr.length > 0 && fr.every(f => [...f.dias].every(d => d === 5 || d === 6 || d === 0));
-}
-/* Para ordenar «De noche»: la hora de cierre más tarde de la semana. */
-function hrCierreNoche(horas){
-  const h = hrParse(horas);
-  if(!h) return -2;
-  if(h.aviso) return -1;
-  if(h.siempre) return 0;
-  return Math.max(0, ...h.franjas.filter(f => !f.sinHora).map(f => f.c));
-}
-
-function hrHora(m, lg){
-  m = ((m % 1440) + 1440) % 1440;
-  const h = Math.floor(m / 60), mi = m % 60, mm = mi ? ':' + String(mi).padStart(2, '0') : '';
-  if(lg === 'en') return m === 0 ? 'midnight' : m === 720 ? 'noon' : (h % 12 || 12) + mm + (h < 12 ? ' am' : ' pm');
-  return m === 720 ? '12 m.' : (h % 12 || 12) + mm + (h < 12 ? ' a. m.' : ' p. m.');
-}
-/* → { c, txt }.  c: 'ab' abierto · 'pr' cierra pronto · 'av' con aviso o sin hora · 'ce' cerrado */
-function hrEtiqueta(e, lg){
-  const en = lg === 'en';
-  if(e.k === 'siempre') return { c:'ab', txt: en ? 'Open 24 hours' : 'Abierto 24 horas' };
-  if(e.k === 'aviso')   return { c:'av', txt: en ? 'Call ahead before you go' : 'Abre con aviso previo' };
-  if(e.k === 'sinhora') return { c:'av', txt: en ? 'Open today · hours not confirmed' : 'Atiende hoy · hora sin confirmar' };
-  if(e.k === 'abierto') return e.pronto
-    ? { c:'pr', txt: (en ? 'Closing soon · ' : 'Cierra pronto · ') + hrHora(e.cierra, lg) }
-    : { c:'ab', txt: (en ? 'Open · closes ' : 'Abierto · cierra ') + hrHora(e.cierra, lg) };
-  let txt = e.porFestivo ? (en ? 'Closed for the holiday' : 'Cerrado por festivo') : (en ? 'Closed' : 'Cerrado');
-  if(e.dias != null){
-    const cuando = e.dias === 0 ? (en ? 'opens today' : 'abre hoy')
-                 : e.dias === 1 ? (en ? 'opens tomorrow' : 'abre mañana')
-                 : (en ? 'opens ' : 'abre el ') + HR_DN[en ? 'en' : 'es'][e.dia];
-    txt += ' · ' + cuando + (e.abre != null ? (en ? ' at ' : ' ') + hrHora(e.abre, lg) : '');
-  }
-  return { c:'ce', txt };
-}
-/* HORAS:FIN */
+/* El cálculo de horarios se mudó a horario.js (v219): lo comparten esta
+   página y las 232 fichas generadas, que no cargan app.js. Esta página lo
+   carga ANTES que app.js; aun así, aquí se usa con guarda —si no llegó, la
+   fila de filtros no se pinta y el resto del directorio sigue funcionando—. */
 
 /* ── La segunda fila de filtros: por horario (v217) ─────────────────
    Se suma a la de categorías: «Gastronomía» + «De noche». */
@@ -880,6 +698,7 @@ function _pasaCategoria(p){
   return activeFilter==="all" || (p.categoria||p.cat)===activeFilter;
 }
 function _pasaCuando(p, w){
+  if(typeof hrEstado !== 'function') return w === 'todos';   // no llegó horario.js
   if(w==='ahora'){ const e = hrEstado(p.horas); return !!e && (!!e.abierto || e.k==='aviso'); }
   if(w==='dia')   return hrDeDia(p.horas);
   if(w==='noche') return hrDeNoche(p.horas);
@@ -901,7 +720,7 @@ function _listaLugares(){
 /* Arriba, si hoy es festivo; abajo, cuántos lugares de la categoría se
    quedaron por fuera por no tener horario confirmado. */
 function _hrNotas(){
-  if(activeWhen==='todos') return { antes:'', despues:'' };
+  if(activeWhen==='todos' || typeof hrParse !== 'function') return { antes:'', despues:'' };
   const antes = hrEsFestivo(hrAhora()) ? `<p class="hr-nota fest">${t('when_festivo')}</p>` : '';
   const sin = PLACES.filter(p=>_pasaCategoria(p) && !hrParse(p.horas)).length;
   const despues = sin ? `<p class="hr-nota">${t(sin===1?'when_sin1':'when_sin').replace('{n}', sin)}</p>` : '';
@@ -909,7 +728,7 @@ function _hrNotas(){
 }
 function pintarFiltroHorario(){
   const wrap = document.getElementById("filtersWhen");
-  if (!wrap) return;
+  if (!wrap || typeof hrEstado !== 'function') return;
   const ic = { todos:'', ahora:IC.clock, dia:IC.sun, noche:IC.moon, finde:IC.cal };
   wrap.innerHTML = WHEN.map(w=>{
     const n = PLACES.filter(p=>_pasaCategoria(p) && _pasaCuando(p, w)).length;
@@ -929,7 +748,7 @@ function _hrArrancar(){
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) _hrTick(); });
 }
 function _hrTick(){
-  if(document.hidden || !PLACES.length) return;
+  if(document.hidden || !PLACES.length || typeof hrEstado !== 'function') return;
   if(activeWhen!=='todos' && _listaLugares().map(p=>p.id).join() !== _hrUltimaClave){ renderFilters(); renderPlaces(); return; }
   const cts = document.querySelectorAll('#filtersWhen .ct');
   WHEN.forEach((w,i)=>{ if(cts[i]) cts[i].textContent = PLACES.filter(p=>_pasaCategoria(p) && _pasaCuando(p, w)).length; });
@@ -1023,7 +842,7 @@ function renderPlaces(){
     const dific    = escHtml((p.dificultad||p.diff||{})[lang] || '');
     // Estado de ahora mismo (v217). Sin `horas` no se pinta nada: mejor
     // callar que decir «abierto» sin saberlo.
-    const hrEst    = hrEstado(p.horas);
+    const hrEst    = typeof hrEstado === 'function' ? hrEstado(p.horas) : null;
     const hrEti    = hrEst ? hrEtiqueta(hrEst, lang) : null;
     const pill     = hrEti ? `<div class="pc-hora ${hrEti.c}" data-hora="${escHtml(p.id)}">${escHtml(hrEti.txt)}</div>` : '';
 
@@ -2922,8 +2741,13 @@ function _forAI(p){
   // "Todos los días" es obvio para una persona, no para el modelo: al preguntarle
   // "¿abre los domingos?" respondía que no sabía. Se lo dejamos explícito.
   const hora = _horaClara(p);
+  /* Y el estado de AHORA, si horario.js está cargado: «¿qué hay abierto?» es
+     la pregunta más común y el modelo no sabe qué hora es en Labateca. */
+  const est  = typeof hrEstado === 'function' ? hrEstado(p.horas) : null;
+  const ya   = est ? (lang==='es' ? 'Ahora: ' : 'Right now: ') + hrEtiqueta(est, lang).txt + '. ' : '';
   const tel  = p.telefono ? String(p.telefono).replace(/^57/, '') : '';
   const cab  = (hora ? (lang==='es' ? 'Horario: ' : 'Hours: ') + hora + ' ' : '')
+             + ya
              + (tel  ? 'WhatsApp: ' + tel + '. ' : '');
   const o = Object.assign({}, p);
   o.desc = Object.assign({}, p.desc || {});

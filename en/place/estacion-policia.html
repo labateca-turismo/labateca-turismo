@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,12 +269,13 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Always staffed · quadrant line +57 318 630 4751 · emergencies 123</dd>
+      <dt>Hours</dt><dd>Always staffed · quadrant line +57 318 630 4751 · emergencies 123 <span class="est-hora" data-horas='[&quot;24h&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>Half a block from the Main Square</dd>
       <dt>Access</dt><dd>Public institution · easy access</dd>
       <dt>Getting there</dt><dd>Half a block from the Main Square, on the street going uphill. Recognisable by the relief lettering &#39;Estación de Policía Labateca&#39; and the white star on the wall.</dd>
       <dt>Phone</dt><dd>&lt;a href=&quot;tel:+573186304751&quot;&gt;+573186304751&lt;/a&gt;</dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> Save the quadrant number — +57 318 630 4751 — before setting off to the hamlets or the waterfalls: it is the direct line to the town patrol and answers faster than anything else. For emergencies, dial 123. The photographs on this page show only the façade from public space, which is what the municipal resolution authorises.</p>
     

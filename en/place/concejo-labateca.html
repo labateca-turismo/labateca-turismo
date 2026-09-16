@@ -80,6 +80,13 @@ main{padding:26px 0 56px}
 .lista h3 a:hover{text-decoration:underline}
 .lista p{margin:0;font-size:14.5px;color:var(--ink-mut)}
 .lista .horario{margin-top:9px;font-size:13.5px;color:var(--forest-3);font-weight:600}
+/* Estado de ahora mismo; lo pinta horario.js y hasta entonces va oculto */
+.est-hora{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;
+ border-radius:999px;font:700 12.5px/1.35 system-ui,sans-serif;vertical-align:middle}
+.est-hora::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.est-hora.ab{background:#e1efe4;color:#1b5e33}
+.est-hora.pr,.est-hora.av{background:#f8ebcf;color:#7a4e08}
+.est-hora.ce{background:#f1ece1;color:#63604f}
 h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest);margin:14px 0 0}
 .lead{font-size:19px;margin:16px 0 0}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -262,11 +269,12 @@ ol.paradas h3 a:hover{text-decoration:underline}
     </div>
 
     <dl class="datos">
-      <dt>Hours</dt><dd>Monday to Friday, 8:00 a.m.–12:00 noon and 2:00–6:00 p.m. · sessions open to the public</dd>
+      <dt>Hours</dt><dd>Monday to Friday, 8:00 a.m.–12:00 noon and 2:00–6:00 p.m. · sessions open to the public <span class="est-hora" data-horas='[&quot;lu-vi 08:00-12:00&quot;,&quot;lu-vi 14:00-18:00&quot;,&quot;fe cierra&quot;]' hidden></span></dd>
       <dt>Where it is</dt><dd>In town center</dd>
       <dt>Access</dt><dd>Public institution · easy access</dd>
       <dt>Getting there</dt><dd>In Labateca&#39;s town center, at the Municipal Palace (Cra. 2 # 4-37), on the main square. The exact location is shown on the map; follow the pin.</dd>
     </dl>
+    <script src="/horario.js" defer></script>
 
     <p class="tip"><b>Tip:</b> Council sessions are public: any citizen may attend and take part. Check agreements, minutes and the board at the official site: concejomunicipal-labateca-nortedesantander.gov.co</p>
     <p class="aviso">The exact location is still to be confirmed; the coordinate is approximate.</p>
