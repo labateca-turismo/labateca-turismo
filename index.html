@@ -13,6 +13,16 @@
 <meta name="theme-color" content="#16352a" />
 <link rel="canonical" href="https://labateca-turismo.labatecacolombia.workers.dev/" />
 
+<!-- Verificación de Google Search Console (v220). NO BORRAR: si se quita, la
+     propiedad se desverifica y se pierden los informes de consultas.
+     Va solo aquí y no en CABEZA_COMUN de gen_seo.js: la raíz es la única
+     página que Google mira para verificar, y en las otras 255 sería un token
+     inútil. Es propiedad de PREFIJO DE URL, no de Dominio: workers.dev está
+     en la Public Suffix List, así que su DNS no es nuestro. Y se usa la meta
+     y no el archivo googleXXXX.html porque Workers Assets responde 307 a las
+     rutas que terminan en .html. -->
+<meta name="google-site-verification" content="OsXejql_DBsi8UwvsfsaI0cKc0Ml9MJYLW58kdBOAZY" />
+
 <!-- ====== OPEN GRAPH (al compartir en WhatsApp / Facebook) ====== -->
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_CO" />
@@ -84,7 +94,7 @@
 <!-- ====== PDF (jsPDF — carga diferida, solo cuando el usuario pide el PDF) ====== -->
 <!-- Se inyecta dinámicamente en generatePDF() para no afectar la carga inicial -->
 
-<link rel="stylesheet" href="/styles.css?v=219">
+<link rel="stylesheet" href="/styles.css?v=220">
 </head>
 <body data-title-key="head_home">
 

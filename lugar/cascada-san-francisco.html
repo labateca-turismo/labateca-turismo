@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">Ficha en preparación. Este lugar todavía no tiene información verificada: falta levantar en campo la ubicación exacta, el tiempo de recorrido, la dificultad y las fotografías. Se publica ahora para dejar constancia de que existe; el contenido se completa apenas se confirme.</p>
 
     <div class="acciones">
-      <a class="btn w" href="https://wa.me/573212737469?text=Hola%2C%20lo%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca.%20Quisiera%20saber%20c%C3%B3mo%20llegar%20a%20Cascada%20San%20Francisco." target="_blank" rel="noopener">Preguntarle al guía local</a>
+      <a class="btn w" href="https://wa.me/573212737469?text=Hola%2C%20lo%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca.%20Quisiera%20saber%20c%C3%B3mo%20llegar%20a%20Cascada%20San%20Francisco." target="_blank" rel="noopener" data-medir="whatsapp:guia-local">Preguntarle al guía local</a>
       
       
       <a class="btn s" href="/?lugar=cascada-san-francisco">Verlo en el mapa</a>
@@ -318,6 +318,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

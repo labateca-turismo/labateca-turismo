@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="El samán completo desde la vía: la copa abierta en paraguas, el puente al lado y las montañas al fondo.">
       <p class="par-guion">Queda justo sobre la vía, a 2,7 km del pueblo, así que no es un desvío: es una parada de cinco minutos. Un samán enorme y viejo al borde del puente, con la copa abierta como un paraguas sobre la carretera. En sus ramas viven quiches, orquídeas, helechos y barbas de viejo: un jardín colgante encima de la vía.</p>
-      <p class="par-meta"><a href="/lugar/el-saman">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/el-saman">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener" data-medir="ruta:el-saman">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol focal">Parada principal</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="El portal de llegada: dos horcones y un travesaño de madera con «Cascada El Chorrerón» tallado, y el salto justo detrás.">
       <p class="par-guion">Ocho kilómetros desde el puente de Zambrano y 466 metros de subida. Se ve desde lejos como un hilo blanco sobre el verde y, de cerca, cae por una pared de roca levantando una neblina permanente. La llegada está marcada con un portal de dos horcones y un travesaño de madera con el nombre tallado, justo con la cascada al fondo. Hazla primero, con las piernas frescas.</p>
-      <p class="par-meta"><a href="/lugar/chorreron">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.202502,-72.44331" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/chorreron">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.202502,-72.44331" target="_blank" rel="noopener" data-medir="ruta:chorreron">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol focal">Parada principal</span>
@@ -303,7 +303,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="El estadero visto desde arriba: los techos rojos, las sombrillas en el prado, el río de piedras y las montañas de San Bernardo.">
       <p class="par-guion">El remate del día, y está pensado así: la propia ficha de El Chorrerón lo recomienda. Del portal al pozo hay unos 740 metros por un sendero de tierra con baranda de guadua. El pozo es agua tibia entre piedras enormes pulidas por el río. Arriba, en el estadero, hay carnes al asador, kioscos de guadua, zona de fogata y un mirador con pufs. La atiende Sofía Parada.</p>
-      <p class="par-meta"><a href="/lugar/soma-aguascalientes">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.214763,-72.446588" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/soma-aguascalientes">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.214763,-72.446588" target="_blank" rel="noopener" data-medir="ruta:soma-aguascalientes">Cómo llegar</a></p>
     </li>
   </ol>
 
@@ -342,6 +342,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

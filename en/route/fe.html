@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Our Lady of Sorrows Parish, the most significant landmark for the people of Labateca. It was granted parish status in 1719.">
       <p class="par-guion">Begin where she is. The patron&#39;s image is venerated in the niche above the main altar, on a carved wooden throne, surrounded by hanging gold «milagros»: small figures devotees offer when a favour is granted. Each one is a thank-you with a name and a date, even if neither is written on it.</p>
-      <p class="par-meta"><a href="/en/place/templo">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/templo">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener" data-medir="ruta:templo">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol focal">Main stop</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The wooden cross planted among the stones at the top, with the valley and low clouds behind.">
       <p class="par-guion">Nine hundred metres uphill with seven stations for the Seven Sorrows of Mary: Simeon&#39;s prophecy, the flight into Egypt, the child lost in the temple, and on to the burial. Each station is a carved relief with its plaque, its scripture and its prayer. Climb slowly: it was made to be read, not covered.</p>
-      <p class="par-meta"><a href="/en/place/sendero-mariano">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.29735,-72.498102" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/sendero-mariano">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.29735,-72.498102" target="_blank" rel="noopener" data-medir="ruta:sendero-mariano">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol principal">Stop</span>
@@ -303,7 +303,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Entrance of the cemetery, crowned by the cross and the inscription &#39;We await the resurrection of the dead.&#39;">
       <p class="par-guion">The churchyard has been tied to the parish from the start. The parish keeps burial records dating to 1712: three centuries of Labateca surnames in order. It is the town&#39;s oldest and most consulted archive, and the reason an entire family can be reconstructed here.</p>
-      <p class="par-meta"><a href="/en/place/cementerio">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.3002463,-72.4963025" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/cementerio">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.3002463,-72.4963025" target="_blank" rel="noopener" data-medir="ruta:cementerio">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol complementario">If you have time</span>
@@ -313,7 +313,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The roadside chapel of Our Lady of Mount Carmel: wrought-iron gate, tiled roof and the image surrounded by fresh flowers.">
       <p class="par-guion">The last stop before leaving town, beside the bullring. In Colombia the Virgin of Carmen is the patron of drivers, which is why her chapel sits right at the roadside: those leaving cross themselves as they pass and commend the journey to her. On 16 July cars and motorbikes are blessed here.</p>
-      <p class="par-meta"><a href="/en/place/virgen-conductores">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.295545,-72.493841" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/virgen-conductores">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.295545,-72.493841" target="_blank" rel="noopener" data-medir="ruta:virgen-conductores">Get directions</a></p>
     </li>
   </ol>
 
@@ -365,6 +365,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

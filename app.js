@@ -36,6 +36,20 @@ const CONFIG = {
   }
 };
 
+/* La dirección que se imprime en el PDF de la guía, sacada de donde el sitio
+   se está viendo de verdad.
+
+   Antes estaba escrita a mano como 'labateca-turismo.co', un dominio que NO
+   EXISTE (NXDOMAIN): la portada y el pie de CADA página del PDF descargable
+   llevaban a la nada. El mismo error se arregló en qr.html —donde los
+   carteles impresos del pueblo llevaban ahí— y el PDF se quedó sin el
+   arreglo. Así se ajusta solo el día que haya dominio propio, sin que nadie
+   tenga que acordarse. Va el host pelado, sin https://, que es como se lee
+   en un pie impreso. */
+const DIRECCION_SITIO = (typeof location !== "undefined" && location.host)
+  ? location.host
+  : "labateca-turismo.labatecacolombia.workers.dev";
+
 /* ============================================================
    🖼️ CLOUDINARY HELPER
    cldUrl(publicId, transform) → URL optimizada lista para <img>
@@ -2467,7 +2481,7 @@ function generatePDF() {
     const fecha = new Date().toLocaleDateString(lang === 'es' ? 'es-CO' : 'en-US', { year:'numeric', month:'long' });
     setFont('normal', 9, [130, 120, 110]);
     doc.text(fecha, W/2, H - 20, { align: 'center' });
-    doc.text('labateca-turismo.co', W/2, H - 14, { align: 'center' });
+    doc.text(DIRECCION_SITIO, W/2, H - 14, { align: 'center' });
 
     // ── ORGANIZAR LUGARES POR CATEGORÍA ──────────────────────
     const cats = ['naturaleza', 'cultura', 'gastronomia', 'hospedaje', 'comercio', 'servicios'];
@@ -2586,7 +2600,7 @@ function generatePDF() {
       if (i > 1) { // no en portada
         fillRect(0, H - 10, W, 10, FOREST);
         setFont('normal', 7, [180, 170, 155]);
-        doc.text('Labateca · Volcanes de Dios · labateca-turismo.co', ML, H - 4);
+        doc.text('Labateca · Volcanes de Dios · ' + DIRECCION_SITIO, ML, H - 4);
         doc.text(`${i} / ${total}`, W - MR, H - 4, { align: 'right' });
       }
     }

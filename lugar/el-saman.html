@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">Un samán enorme y muy viejo, plantado al borde del camino junto al puente, con la copa abierta como un paraguas sobre la vía y el río corriendo abajo. Los samanes (Samanea saman, también llamados «árbol de la lluvia») son de los árboles de copa más ancha de América tropical y pueden pasar los 25 metros de alto. Este está vivo por dentro y por fuera: en sus ramas viven quiches, orquídeas, helechos y barbas de viejo, como un jardín colgante. La tradición del pueblo cuenta que se sembró a la par con el samán de Bochalema —que fue plantado en 1888 y es, según los cronistas de aquel municipio, hijo del Samán de Táriba y nieto del Samán de Güere—, lo que le daría a este árbol cerca de 140 años. Al pie tiene una cruz de madera y materas hechas con llantas pintadas de amarillo, que los vecinos mantienen con flores.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener" data-medir="ruta:el-saman">Cómo llegar</a>
       
       
       <a class="btn s" href="/?lugar=el-saman">Verlo en el mapa</a>
@@ -380,6 +380,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

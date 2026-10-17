@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">El estadio municipal de Labateca, encajado entre los árboles en la parte baja del pueblo. Tiene cancha reglamentaria con la grama rayada al corte, graderías de concreto a un costado, cerramiento en malla y —lo que lo cambió todo— torres de iluminación: se juega de noche, y de noche es cuando se llena. Es el escenario de los campeonatos veredales e intermunicipales y el sitio donde el pueblo se junta los fines de semana. Las fotografías de esta ficha se publican con autorización del Municipio de Labateca (Resolución 322 del 25 de agosto de 2026).</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.2967226,-72.4966247" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.2967226,-72.4966247" target="_blank" rel="noopener" data-medir="ruta:estadio-jesus-nunez">Cómo llegar</a>
       
       
       <a class="btn s" href="/?lugar=estadio-jesus-nunez">Verlo en el mapa</a>
@@ -370,6 +370,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

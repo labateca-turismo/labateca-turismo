@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">At the edge of Labateca, next to the bullring, stands the shrine of Our Lady of Mount Carmel, known locally as the Virgin of the Drivers. It is a small white chapel with a brick base, a tiled roof and a wrought-iron gate; inside, the image of the Virgin with the Child, surrounded by fresh flowers and garlands that neighbours keep renewing. In Colombia Our Lady of Mount Carmel is the patron saint of drivers, which is why these altars are built right at the roadside: those leaving town cross themselves as they pass and commend their journey to her. Her feast day is 16 July, when cars and motorbikes are blessed.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.295545,-72.493841" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.295545,-72.493841" target="_blank" rel="noopener" data-medir="ruta:virgen-conductores">Get directions</a>
       
       
       <a class="btn s" href="/?lugar=virgen-conductores&amp;lang=en">See it on the map</a>
@@ -344,6 +344,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

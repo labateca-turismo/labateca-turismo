@@ -44,9 +44,9 @@ const VISITS_SCHEMA = `CREATE TABLE IF NOT EXISTS visits (
   total INTEGER NOT NULL DEFAULT 0
 )`;
 
-/* Contador por lugar: cuántas veces tocaron "Cómo llegar" (ruta) o
-   "WhatsApp" (whatsapp) de cada lugar/empresa, agrupado por día para
-   poder ver tendencias (hoy, últimos 7 días, total). */
+/* Contador por lugar: cuántas veces tocaron "Cómo llegar" (ruta),
+   "WhatsApp" (whatsapp) o "Llamar" (llamar) de cada lugar/empresa,
+   agrupado por día para poder ver tendencias (hoy, últimos 7 días, total). */
 const EVENTS_SCHEMA = `CREATE TABLE IF NOT EXISTS place_events (
   place TEXT NOT NULL,
   type  TEXT NOT NULL,
@@ -54,7 +54,24 @@ const EVENTS_SCHEMA = `CREATE TABLE IF NOT EXISTS place_events (
   count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (place, type, day)
 )`;
-const EVENT_TYPES = ['ruta', 'whatsapp'];
+
+/* Los tipos que /api/track acepta. Esta lista es la ÚNICA fuente de verdad:
+   el panel /stats arma sus columnas desde aquí, así que añadir un tipo es
+   editar solo esta línea. Antes los dos tipos estaban escritos a mano en
+   cinco sitios del panel y este archivo se actualiza PEGÁNDOLO en el panel
+   de Cloudflare, así que cada tipo nuevo costaba cinco ediciones.
+
+   'llamar' llevaba meses llegando y se descartaba con un 400: lo mandan
+   app.js y lugares.html desde el botón del teléfono fijo, y como trackEvent
+   es fire-and-forget con el catch vacío, nadie se enteraba. Son los 7
+   lugares con telFijo, que son justo los servicios del pueblo: el centro de
+   salud, la alcaldía, la policía, el banco. */
+const EVENT_TYPES = ['ruta', 'whatsapp', 'llamar'];
+
+/* Cómo se llama cada tipo en el panel. Un tipo sin etiqueta sale con su
+   nombre crudo: el panel no se rompe por un tipo que no esté aquí. */
+const EVENT_LABEL = { ruta: 'Cómo llegar', whatsapp: 'WhatsApp', llamar: 'Llamar' };
+const etiqueta = t => EVENT_LABEL[t] || t;
 
 function json(data, status = 200, cors = {}) {
   return new Response(JSON.stringify(data), {
@@ -208,33 +225,63 @@ async function act(id, action){
       });
     }
 
-    /* ── Panel de estadísticas por lugar (requiere ADMIN_KEY) ── */
+    /* ── Panel de estadísticas por lugar (requiere ADMIN_KEY) ──
+       El pivote se hace en JavaScript, no en SQL. Antes los dos tipos
+       estaban escritos a mano en cinco sitios —los CASE WHEN, el ORDER BY,
+       los acumuladores, los <td> con su colspan, y la cabecera con el pie—,
+       así que añadir un tipo costaba cinco ediciones y otra pegada de este
+       archivo en el panel de Cloudflare. Ahora las columnas salen de
+       EVENT_TYPES y no hay que volver a tocar esto.
+
+       Traer la tabla entera no cuesta nada: son 116 lugares por unos pocos
+       tipos por día, y a 14 visitas diarias eso crece despacio. Y así no
+       hay que armar SQL pegando valores de 'type' en una cadena. */
     if (url.pathname === '/stats') {
       if (!isAdmin) return new Response('Acceso denegado. Usa /stats?key=TU_ADMIN_KEY', { status: 403 });
       await env.DB.prepare(EVENTS_SCHEMA).run();
-      const { results } = await env.DB.prepare(`
-        SELECT place,
-          SUM(CASE WHEN type='ruta'     THEN count ELSE 0 END) AS rutas,
-          SUM(CASE WHEN type='whatsapp' THEN count ELSE 0 END) AS wa,
-          SUM(CASE WHEN type='ruta'     AND day > date('now','-7 day') THEN count ELSE 0 END) AS rutas7,
-          SUM(CASE WHEN type='whatsapp' AND day > date('now','-7 day') THEN count ELSE 0 END) AS wa7
-        FROM place_events
-        GROUP BY place
-        ORDER BY (rutas + wa) DESC`).all();
-      let totR = 0, totW = 0;
-      const rows = results.map(r => {
-        totR += r.rutas; totW += r.wa;
-        return `<tr>
-          <td><code>${esc(r.place)}</code></td>
-          <td class="n">${r.rutas}<span class="s">${r.rutas7 ? ' · +' + r.rutas7 + ' (7d)' : ''}</span></td>
-          <td class="n">${r.wa}<span class="s">${r.wa7 ? ' · +' + r.wa7 + ' (7d)' : ''}</span></td>
-          <td class="n b">${r.rutas + r.wa}</td>
-        </tr>`;
-      }).join('') || '<tr><td colspan="4" style="text-align:center;color:#888;padding:24px">Aún no hay datos. Aparecerán cuando la gente toque “Cómo llegar” o “WhatsApp”.</td></tr>';
+      const { results } = await env.DB
+        .prepare('SELECT place, type, day, count FROM place_events').all();
+
+      /* Igual que el date('now','-7 day') de antes: en UTC, no en hora de
+         Colombia. La ventana es orientativa, no contable. */
+      const corte = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+
+      /* Los tipos declarados, más cualquiera que ya esté en la base: así
+         retirar un tipo de EVENT_TYPES no le borra la historia al panel. */
+      const tipos = EVENT_TYPES.slice();
+      for (const r of results) if (!tipos.includes(r.type)) tipos.push(r.type);
+
+      const porLugar = new Map();
+      const tot = {}, tot7 = {};
+      for (const t of tipos) { tot[t] = 0; tot7[t] = 0; }
+      for (const r of results) {
+        let f = porLugar.get(r.place);
+        if (!f) { f = { total: 0 }; porLugar.set(r.place, f); }
+        f[r.type] = (f[r.type] || 0) + r.count;
+        f.total += r.count;
+        tot[r.type] = (tot[r.type] || 0) + r.count;
+        if (r.day > corte) {
+          f[r.type + ':7'] = (f[r.type + ':7'] || 0) + r.count;
+          tot7[r.type] = (tot7[r.type] || 0) + r.count;
+        }
+      }
+
+      const lugares = [...porLugar.entries()].sort((a, b) => b[1].total - a[1].total);
+      const nCols = tipos.length + 2;
+      const granTotal = tipos.reduce((s, t) => s + (tot[t] || 0), 0);
+      const sie = n => n ? '<span class="s"> · +' + n + ' (7d)</span>' : '';
+
+      const rows = lugares.map(([place, f]) => `<tr>
+          <td><code>${esc(place)}</code></td>
+          ${tipos.map(t => `<td class="n">${f[t] || 0}${sie(f[t + ':7'])}</td>`).join('')}
+          <td class="n b">${f.total}</td>
+        </tr>`).join('')
+        || `<tr><td colspan="${nCols}" style="text-align:center;color:#888;padding:24px">Aún no hay datos. Aparecerán cuando alguien toque un botón de contacto.</td></tr>`;
+
       return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Estadísticas · Labateca</title>
 <style>
-body{font-family:system-ui;background:#f5efe3;color:#16352a;max-width:760px;margin:0 auto;padding:24px}
+body{font-family:system-ui;background:#f5efe3;color:#16352a;max-width:860px;margin:0 auto;padding:24px}
 h1{font-size:1.4rem;margin-bottom:4px}p.sub{color:#666;margin:0 0 18px;font-size:.9rem}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(22,53,42,.08)}
 th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #f0eae0}
@@ -244,11 +291,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}td.b{font-weight:800}
 tfoot td{font-weight:800;background:#faf6ee}
 </style></head><body>
 <h1>📊 Estadísticas por lugar</h1>
-<p class="sub">Cuántas veces tocaron <b>Cómo llegar</b> (ruta) y <b>WhatsApp</b> en cada lugar. El “+N (7d)” es lo de los últimos 7 días.</p>
+<p class="sub">Cuántas <b>visitas</b> tocaron cada botón de contacto: una por visita y por botón, no por clic. El “+N (7d)” es lo de los últimos 7 días.</p>
 <table>
-<thead><tr><th>Lugar</th><th style="text-align:right">Cómo llegar</th><th style="text-align:right">WhatsApp</th><th style="text-align:right">Total</th></tr></thead>
+<thead><tr><th>Lugar</th>${tipos.map(t => `<th style="text-align:right">${esc(etiqueta(t))}</th>`).join('')}<th style="text-align:right">Total</th></tr></thead>
 <tbody>${rows}</tbody>
-<tfoot><tr><td>TOTAL (${results.length} lugares)</td><td class="n">${totR}</td><td class="n">${totW}</td><td class="n">${totR + totW}</td></tr></tfoot>
+<tfoot><tr><td>TOTAL (${lugares.length} lugares)</td>${tipos.map(t => `<td class="n">${tot[t] || 0}${sie(tot7[t])}</td>`).join('')}<td class="n">${granTotal}</td></tr></tfoot>
 </table>
 </body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }

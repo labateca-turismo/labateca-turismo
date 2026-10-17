@@ -266,8 +266,8 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p>La atiende don Óscar Rozo.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.2991571,-72.5043657" target="_blank" rel="noopener">Cómo llegar</a>
-      <a class="btn w" href="https://wa.me/573112327066?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Mirador%20El%20Pedregal." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.2991571,-72.5043657" target="_blank" rel="noopener" data-medir="ruta:pedregal">Cómo llegar</a>
+      <a class="btn w" href="https://wa.me/573112327066?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Mirador%20El%20Pedregal." target="_blank" rel="noopener" data-medir="whatsapp:pedregal">WhatsApp</a>
       <a class="btn s" href="https://loc.wiki/t/269295597?h=2m4va5w5om&amp;wa=sd&amp;la=es" target="_blank" rel="noopener">Ver el sendero</a>
       <a class="btn s" href="/?lugar=pedregal">Verlo en el mapa</a>
     </div>
@@ -277,7 +277,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <dt>Dónde está</dt><dd>1,5 km del parque</dd>
       <dt>Acceso</dt><dd>Acceso fácil, vía destapada</dd>
       <dt>Cómo llegar</dt><dd>Desde la parroquia Nuestra Señora de las Angustias, kilómetro y medio hacia el occidente por la vía destapada. Se llega en carro o en moto, y a pie son unos veinte minutos largos. La finca está a 1.550 m, casi a la misma altura del pueblo: lo que da la vista no es subir, es que el valle se cae de un lado. El recorrido está dibujado en el mapa y el track completo está en Wikiloc.</dd>
-      <dt>WhatsApp</dt><dd><a href="https://wa.me/573112327066?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Mirador%20El%20Pedregal." rel="noopener">+573112327066</a></dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/573112327066?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Mirador%20El%20Pedregal." rel="noopener" data-medir="whatsapp:pedregal">+573112327066</a></dd>
     </dl>
     <script src="/horario.js" defer></script>
 
@@ -475,6 +475,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

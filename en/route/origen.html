@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The Main Square with the &#39;Yo ♥ Labateca&#39; sign, palm trees and, in the background, Our Lady of Sorrows Parish.">
       <p class="par-guion">You are standing on the site the 1623 order chose. «Labateca» is a Chitarero word that the town translates as «God&#39;s volcanoes». Look around before entering the church: the square, the church and the steep streets are the mould imposed by colonial resettlement, repeated in dozens of Indian towns along this range.</p>
-      <p class="par-meta"><a href="/en/place/parque">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.2996816,-72.49452" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/parque">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.2996816,-72.49452" target="_blank" rel="noopener" data-medir="ruta:parque">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol principal">Stop</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Our Lady of Sorrows Parish, the most significant landmark for the people of Labateca. It was granted parish status in 1719.">
       <p class="par-guion">The church put an official date on what already existed: in 1719 the site became the Parish of Our Lady of Sorrows. Look for the colonial baptismal font — the piece of furniture where the families&#39; names were first written down — and the niche above the main altar, with the gold «milagros» devotees still offer.</p>
-      <p class="par-meta"><a href="/en/place/templo">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/templo">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener" data-medir="ruta:templo">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol complementario">If you have time</span>
@@ -303,7 +303,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The name hand-painted on the façade: &#39;Biblioteca Pública María Isaura Cardona Z.&#39;.">
       <p class="par-guion">It opened in 1983 with 1,500 books donated by the Ministry of Education and carries the name of Sister María Isaura Cardona Zapata, in gratitude to the nuns who taught here for 58 years. It is where the town&#39;s oral memory became paper.</p>
-      <p class="par-meta"><a href="/en/place/biblioteca-publica">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299768,-72.493641" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/biblioteca-publica">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299768,-72.493641" target="_blank" rel="noopener" data-medir="ruta:biblioteca-publica">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol focal">Main stop</span>
@@ -313,7 +313,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The whole tomb: a moss-covered stone-and-lime structure with its iron grate and the plaques of thanks around the opening.">
       <p class="par-guion">The route ends here, and what does not fit in a document begins. On the old royal road, a tomb of stone and lime closed with an iron grate. Around the opening hang cast-metal plaques: «I thank Cacique Bateca for a favour received». This is not a ruin: it is a living place of devotion. The authority the 1623 order set out to replace is still being thanked four centuries later.</p>
-      <p class="par-meta"><a href="/en/place/tumba-cacique-bateca">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/tumba-cacique-bateca">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener" data-medir="ruta:tumba-cacique-bateca">Get directions</a></p>
     </li>
   </ol>
 
@@ -366,6 +366,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

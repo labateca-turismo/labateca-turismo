@@ -262,8 +262,8 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">Casa de patio de las de antes —corredor con columnas, piso de baldosa roja, plantas y habitaciones alrededor— donde doña María Concepción Parada, «doña Conchita», atiende restaurante y hospedaje todos los días. Lo que la hace distinta es el fin de semana: saca arepas, morcillas y tamales, tanto de mazorca como de masa, hechos en la casa. Entre semana funciona el restaurante de corriente y las habitaciones, que dan al mismo corredor. Es comida de casa y cama de casa, en el centro del pueblo.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.298724,-72.495402" target="_blank" rel="noopener">Cómo llegar</a>
-      <a class="btn w" href="https://wa.me/573106011566?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Restaurante%20y%20Hospedaje%20Donde%20Conchita." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.298724,-72.495402" target="_blank" rel="noopener" data-medir="ruta:donde-conchita">Cómo llegar</a>
+      <a class="btn w" href="https://wa.me/573106011566?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Restaurante%20y%20Hospedaje%20Donde%20Conchita." target="_blank" rel="noopener" data-medir="whatsapp:donde-conchita">WhatsApp</a>
       
       <a class="btn s" href="/?lugar=donde-conchita">Verlo en el mapa</a>
     </div>
@@ -273,7 +273,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <dt>Dónde está</dt><dd>En el casco urbano</dd>
       <dt>Acceso</dt><dd>Acceso fácil</dd>
       <dt>Cómo llegar</dt><dd>En el casco urbano de Labateca, a un par de cuadras del Parque Principal. Se entra por la puerta de la casa que da a la calle; el corredor de columnas está apenas se pasa.</dd>
-      <dt>WhatsApp</dt><dd><a href="https://wa.me/573106011566?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Restaurante%20y%20Hospedaje%20Donde%20Conchita." rel="noopener">+573106011566</a></dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/573106011566?text=Hola%2C%20te%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca%20sobre%20Restaurante%20y%20Hospedaje%20Donde%20Conchita." rel="noopener" data-medir="whatsapp:donde-conchita">+573106011566</a></dd>
     </dl>
     <script src="/horario.js" defer></script>
 
@@ -389,6 +389,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

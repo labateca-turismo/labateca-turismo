@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">It is, without a doubt, the most significant attraction for the people of Labateca. Its history dates back to the 17th century, when the first settlers inhabited the territory; in 1719 it was granted the status of Parish of Our Lady of Sorrows. For its deep religious meaning and the miracles attributed to our patroness, the Virgin of Sorrows, throughout several months of the year it welcomes a considerable number of pilgrims and visitors who come to pray and give thanks for the favors received daily from &#39;la Morenita.&#39; Inside, the image of the Patroness is venerated in the shrine of the main altar, and a baptismal font carved from a single stone by the Bateca indigenous people in 1654 is preserved.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener" data-medir="ruta:templo">Get directions</a>
       
       
       <a class="btn s" href="/?lugar=templo&amp;lang=en">See it on the map</a>
@@ -427,6 +427,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Parroquia Nuestra Señora de las Angustias, el atractivo de mayor relevancia para los labatequenses. En 1719 adquirió la categoría de parroquia.">
       <p class="par-guion">Empieza donde está ella. La imagen de la Patrona se venera en el camarín del altar mayor, sobre un trono tallado en madera, y a su alrededor cuelgan los «milagros» de oro: pequeñas figuras que los devotos ofrendan cuando reciben un favor. Cada una es un agradecimiento con nombre y fecha aunque no los lleve escritos.</p>
-      <p class="par-meta"><a href="/lugar/templo">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/templo">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener" data-medir="ruta:templo">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol focal">Parada principal</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="La cruz de madera plantada entre las piedras de la cima, con el valle y las nubes bajas al fondo.">
       <p class="par-guion">Novecientos metros cuesta arriba con siete estaciones dedicadas a los Siete Dolores de María: la profecía de Simeón, la huida a Egipto, el Niño perdido en el templo, y así hasta el sepulcro. Cada estación es una talla en relieve con su placa, su cita bíblica y su oración. Súbelo despacio: está hecho para leerse, no para recorrerse.</p>
-      <p class="par-meta"><a href="/lugar/sendero-mariano">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.29735,-72.498102" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/sendero-mariano">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.29735,-72.498102" target="_blank" rel="noopener" data-medir="ruta:sendero-mariano">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol principal">Parada</span>
@@ -303,7 +303,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Portada del camposanto, coronada por la cruz y la inscripción «Esperamos la resurrección de los muertos».">
       <p class="par-guion">El camposanto está ligado a la parroquia desde el origen. La Parroquia conserva los libros de defunciones desde 1712: tres siglos de apellidos labatequenses en orden. Es el archivo más antiguo y más consultado del municipio, y la razón por la que aquí se puede reconstruir una familia entera.</p>
-      <p class="par-meta"><a href="/lugar/cementerio">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.3002463,-72.4963025" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/cementerio">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.3002463,-72.4963025" target="_blank" rel="noopener" data-medir="ruta:cementerio">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol complementario">Si te queda tiempo</span>
@@ -313,7 +313,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="La capilla de la Virgen del Carmen a la orilla de la vía: reja de hierro forjado, techo de teja y la imagen rodeada de flores frescas.">
       <p class="par-guion">La última parada antes de salir del pueblo, junto a la plaza de toros. En Colombia la Virgen del Carmen es la patrona de los conductores, y por eso su capilla está justo a la orilla de la vía: quien sale se persigna al pasar y le encomienda el viaje. El 16 de julio se bendicen aquí los carros y las motos.</p>
-      <p class="par-meta"><a href="/lugar/virgen-conductores">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.295545,-72.493841" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/virgen-conductores">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.295545,-72.493841" target="_blank" rel="noopener" data-medir="ruta:virgen-conductores">Cómo llegar</a></p>
     </li>
   </ol>
 
@@ -365,6 +365,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

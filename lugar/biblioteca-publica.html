@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">La biblioteca del pueblo cumple 42 años. Nació por el Acuerdo Municipal 007 del 19 de noviembre de 1983, adscrita a la casa de la cultura, con una donación de 1.500 libros del Ministerio de Educación Nacional. En 2004, por el Acuerdo 019, tomó el nombre de la hermana María Isaura Cardona Zapata, en agradecimiento a las religiosas del Instituto Misionero de Santa Teresita, que estuvieron 58 años educando a la niñez y la juventud labatequense. Anduvo por medio pueblo antes de tener casa propia: primero en el primer piso del edificio municipal, luego en la parte baja del parque —la antigua escuela de niños—, después en la planta vieja del colegio sobre la carrera 3.ª. En 2005 se presentó un proyecto a la Embajada del Japón, fue aprobado, y el 17 de septiembre de 2006 se inauguró la sede actual en el barrio Quinta Real, contigua a la emisora comunitaria y al santuario. Hoy pertenece a la Red Nacional y Departamental de Bibliotecas Públicas, se rige por la Ley 1379 de 2010 y presta los diez servicios bibliotecarios básicos, incluida la extensión rural con los «morrales viajeros». Las fotografías de esta ficha se publican con autorización del Municipio de Labateca (Resolución 322 del 25 de agosto de 2026).</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.299768,-72.493641" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.299768,-72.493641" target="_blank" rel="noopener" data-medir="ruta:biblioteca-publica">Cómo llegar</a>
       
       
       <a class="btn s" href="/?lugar=biblioteca-publica">Verlo en el mapa</a>
@@ -273,7 +273,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <dt>Dónde está</dt><dd>A un costado del templo, en el casco urbano</dd>
       <dt>Acceso</dt><dd>Entrada libre · acceso fácil</dd>
       <dt>Cómo llegar</dt><dd>En el barrio Quinta Real, contigua al Templo Parroquial y al Santuario de Nuestra Señora de las Angustias, al lado de la emisora comunitaria. Es la casa de ladrillo con techo de teja roja y el nombre pintado a mano en el muro.</dd>
-      <dt>Teléfono</dt><dd><a href="tel:+573144798925">+573144798925</a></dd>
+      <dt>Teléfono</dt><dd><a href="tel:+573144798925" data-medir="llamar:biblioteca-publica">+573144798925</a></dd>
       <dt>Correo</dt><dd><a href="mailto:secretariadegobierno@labateca-nortedesantander.gov.co">secretariadegobierno@labateca-nortedesantander.gov.co</a></dd>
     </dl>
     <script src="/horario.js" defer></script>
@@ -427,6 +427,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

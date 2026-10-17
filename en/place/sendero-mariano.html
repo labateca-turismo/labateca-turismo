@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">A devotional path climbing from the edge of town along the road to the La Laguna hamlet. Seven stations dedicated to the Seven Sorrows of the Virgin Mary line the route; each is a painted relief carving mounted on a post inside a metal ring, with a plaque giving the title of the Sorrow, the scripture reference and a prayer. In order: the prophecy of Simeon (Luke 2:22-35), the flight into Egypt (Matthew 2:13-15), the loss of Jesus in the temple (Luke 2:41-50), the meeting with Jesus carrying the cross (fourth Station of the Cross), the crucifixion (John 19:17-39), Mary receiving the body of Jesus (Mark 15:42-46), and the burial and the solitude of Mary (John 19:38-42). At the top, where the path ends, stand an iron cross, an image of the Virgin, a wooden cross planted among the stones, and a stone tomb with a painted boulder beside it reading: &#39;He is not here; he has risen, just as he said&#39; (Matthew 28:6). From there you can see the whole town and the valley.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.29735,-72.498102" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.29735,-72.498102" target="_blank" rel="noopener" data-medir="ruta:sendero-mariano">Get directions</a>
       
       
       <a class="btn s" href="/?lugar=sendero-mariano&amp;lang=en">See it on the map</a>
@@ -452,6 +452,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

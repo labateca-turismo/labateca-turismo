@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The whole samán from the road: its umbrella-shaped crown, the bridge alongside and the mountains behind.">
       <p class="par-guion">It sits right on the road, 2.7 km from town, so it is not a detour: it is a five-minute stop. A huge old saman tree at the edge of the bridge, its crown spread like an umbrella over the road. Bromeliads, orchids, ferns and old-man&#39;s-beard live in its branches: a hanging garden above the roadway.</p>
-      <p class="par-meta"><a href="/en/place/el-saman">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/el-saman">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener" data-medir="ruta:el-saman">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol focal">Main stop</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The arrival gate: two posts and a wooden beam with &#39;Cascada El Chorrerón&#39; carved into it, the falls right behind.">
       <p class="par-guion">Eight kilometres from the Zambrano bridge and 466 metres of climb. From afar it looks like a white thread on the green; up close it falls down a rock wall throwing up permanent spray. The arrival is marked by a gateway of two posts and a wooden crossbeam with the name carved into it, the waterfall right behind. Do this first, on fresh legs.</p>
-      <p class="par-meta"><a href="/en/place/chorreron">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.202502,-72.44331" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/chorreron">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.202502,-72.44331" target="_blank" rel="noopener" data-medir="ruta:chorreron">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol focal">Main stop</span>
@@ -303,7 +303,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The site seen from above: red roofs, umbrellas on the lawn, the stony river and the mountains of San Bernardo.">
       <p class="par-guion">The end of the day, and it is meant that way: the El Chorrerón entry itself recommends it. From the gate to the pool is about 740 metres along a dirt path with a bamboo handrail. The pool is warm water among huge boulders polished by the river. Up at the grill there are meats on the fire, bamboo shelters, a fire pit and a lookout with beanbags. Run by Sofía Parada.</p>
-      <p class="par-meta"><a href="/en/place/soma-aguascalientes">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.214763,-72.446588" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/soma-aguascalientes">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.214763,-72.446588" target="_blank" rel="noopener" data-medir="ruta:soma-aguascalientes">Get directions</a></p>
     </li>
   </ol>
 
@@ -342,6 +342,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

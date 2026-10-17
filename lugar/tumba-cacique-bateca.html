@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">Sobre el camino real, a unos 3,6 km al suroccidente del pueblo, hay un sepulcro de piedra y cal que los labatequenses conocen como la tumba del Cacique Bateca. La cámara está cerrada con una reja de hierro y, alrededor de la abertura, hay placas de metal fundido con agradecimientos: «Doy gracias al Cacique Bateca por favor recibido». No es solo un vestigio: es un sitio de devoción vivo, donde la gente todavía deja flores y placas. El nombre no es invención: en los archivos de la Real Audiencia consta que el 4 de mayo de 1560 el Oidor Tomás López interrogó en los aposentos de Labateca a «Batecabala, cacique» del pueblo, encomienda del Capitán Andrés de Acevedo, a través de un intérprete. Que este sepulcro sea el suyo es tradición del pueblo, no un hecho comprobado por arqueólogos; lo que sí es cierto es que el nombre del cacique quedó escrito en los papeles del siglo XVI y sigue vivo en la memoria de Labateca.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener" data-medir="ruta:tumba-cacique-bateca">Cómo llegar</a>
       
       
       <a class="btn s" href="/?lugar=tumba-cacique-bateca">Verlo en el mapa</a>
@@ -403,6 +403,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

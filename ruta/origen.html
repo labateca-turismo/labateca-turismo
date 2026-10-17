@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="El Parque Principal con el letrero «Yo ♥ Labateca», las palmeras y, al fondo, la Parroquia Nuestra Señora de las Angustias.">
       <p class="par-guion">Estás parado en el sitio que la orden de 1623 escogió. «Labateca» es palabra chitarera y el pueblo la traduce como «volcanes de Dios». Mira alrededor antes de entrar al templo: la plaza, la iglesia y las calles empinadas son el molde que impuso el reordenamiento colonial, repetido en decenas de pueblos de indios de esta cordillera.</p>
-      <p class="par-meta"><a href="/lugar/parque">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.2996816,-72.49452" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/parque">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.2996816,-72.49452" target="_blank" rel="noopener" data-medir="ruta:parque">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol principal">Parada</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Parroquia Nuestra Señora de las Angustias, el atractivo de mayor relevancia para los labatequenses. En 1719 adquirió la categoría de parroquia.">
       <p class="par-guion">El templo le puso fecha oficial a lo que ya existía: en 1719 el sitio pasó a ser Parroquia Nuestra Señora de las Angustias. Fíjate en la pila bautismal colonial —es el mueble donde quedaron inscritos los nombres de las familias— y en el camarín del altar mayor, con los «milagros» de oro que los devotos siguen ofrendando.</p>
-      <p class="par-meta"><a href="/lugar/templo">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/templo">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299582,-72.4938511" target="_blank" rel="noopener" data-medir="ruta:templo">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol complementario">Si te queda tiempo</span>
@@ -303,7 +303,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="El nombre pintado a mano en la fachada: «Biblioteca Pública María Isaura Cardona Z.».">
       <p class="par-guion">Nació en 1983 con 1.500 libros donados por el Ministerio de Educación y lleva el nombre de la hermana María Isaura Cardona Zapata, en agradecimiento a las religiosas que educaron al pueblo durante 58 años. Es el lugar donde la memoria oral del municipio se volvió papel.</p>
-      <p class="par-meta"><a href="/lugar/biblioteca-publica">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299768,-72.493641" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/biblioteca-publica">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.299768,-72.493641" target="_blank" rel="noopener" data-medir="ruta:biblioteca-publica">Cómo llegar</a></p>
     </li>
     <li>
       <span class="par-rol focal">Parada principal</span>
@@ -313,7 +313,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="El sepulcro completo: la estructura de piedra y cal cubierta de musgo, con la reja de hierro y las placas de agradecimiento alrededor de la abertura.">
       <p class="par-guion">Aquí termina la ruta y empieza lo que no cabe en un documento. Sobre el camino real, un sepulcro de piedra y cal cerrado con reja. Alrededor de la abertura hay placas de metal fundido: «Doy gracias al Cacique Bateca por favor recibido». No es una ruina: es un sitio de devoción vivo. La autoridad que el Auto de 1623 quiso reemplazar sigue recibiendo agradecimientos cuatro siglos después.</p>
-      <p class="par-meta"><a href="/lugar/tumba-cacique-bateca">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p class="par-meta"><a href="/lugar/tumba-cacique-bateca">Ver la ficha completa</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener" data-medir="ruta:tumba-cacique-bateca">Cómo llegar</a></p>
     </li>
   </ol>
 
@@ -366,6 +366,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

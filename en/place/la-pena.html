@@ -262,8 +262,8 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">An ecotourism farm southwest of Labateca (Tencalá area). It offers hiking to the top of La Peña —with the option to go up one way and come down by the lagoon—, Andean condor and birdwatching, contact with local animals (goats and sheep), and a visit to Indigenous tombs and remains with local historical background. It has a camping area and meal service, with lamb (ovejo) as the specialty. Hosted by Mr. Víctor Antonio Daza.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.281153,-72.530685" target="_blank" rel="noopener">Get directions</a>
-      <a class="btn w" href="https://wa.me/573114804352?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Centro%20Tur%C3%ADstico%20La%20Pe%C3%B1a." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.281153,-72.530685" target="_blank" rel="noopener" data-medir="ruta:la-pena">Get directions</a>
+      <a class="btn w" href="https://wa.me/573114804352?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Centro%20Tur%C3%ADstico%20La%20Pe%C3%B1a." target="_blank" rel="noopener" data-medir="whatsapp:la-pena">WhatsApp</a>
       
       <a class="btn s" href="/?lugar=la-pena&amp;lang=en">See it on the map</a>
     </div>
@@ -273,7 +273,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
       <dt>Where it is</dt><dd>Tencalá area (SW of Labateca)</dd>
       <dt>Access</dt><dd>Moderate–hard (customizable route)</dd>
       <dt>Getting there</dt><dd>The main trail starts at the Tencalá school and climbs to the top of La Peña; the route adapts to the group&#39;s fitness. Arrange access and a guide in advance via WhatsApp. Follow the map pin.</dd>
-      <dt>WhatsApp</dt><dd><a href="https://wa.me/573114804352?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Centro%20Tur%C3%ADstico%20La%20Pe%C3%B1a." rel="noopener">+573114804352</a></dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/573114804352?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Centro%20Tur%C3%ADstico%20La%20Pe%C3%B1a." rel="noopener" data-medir="whatsapp:la-pena">+573114804352</a></dd>
       <dt>Email</dt><dd><a href="mailto:antonioaza38@hotmail.es">antonioaza38@hotmail.es</a></dd>
     </dl>
     <script src="/horario.js" defer></script>
@@ -368,6 +368,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

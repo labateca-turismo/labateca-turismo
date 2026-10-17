@@ -283,7 +283,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="The whole tomb: a moss-covered stone-and-lime structure with its iron grate and the plaques of thanks around the opening.">
       <p class="par-guion">3.6 km from town, on the old royal road, a tomb of stone and lime with an iron grate. The metal plaques around the opening are thank-yous: «I thank Cacique Bateca for a favour received». Pause before moving on: the road you are climbing is the one that appears in the chronicles.</p>
-      <p class="par-meta"><a href="/en/place/tumba-cacique-bateca">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/tumba-cacique-bateca">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.277147,-72.518257" target="_blank" rel="noopener" data-medir="ruta:tumba-cacique-bateca">Get directions</a></p>
     </li>
     <li>
       <span class="par-rol focal">Main stop</span>
@@ -293,7 +293,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
            width="760" height="420" loading="lazy" decoding="async"
            alt="Lirgua Falls seen head-on from the end of the trail, the main drop falling between rock walls and forest.">
       <p class="par-guion">Two waterfalls on the same stream. The first, Lirgua, drops high and strong into a rock pool; upstream, Dos Brazos splits into two parallel jets over a moss-covered wall. The trail between them runs 1.6 km and climbs 140 metres, from 1,620 to 1,760 m above sea level. The stone steps, gardens and hand-painted signs were made by the owning family: you are walking on someone&#39;s work.</p>
-      <p class="par-meta"><a href="/en/place/lirgua">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.272325,-72.544543" target="_blank" rel="noopener">Get directions</a></p>
+      <p class="par-meta"><a href="/en/place/lirgua">See the full entry</a> · <a href="https://www.google.com/maps/search/?api=1&query=7.272325,-72.544543" target="_blank" rel="noopener" data-medir="ruta:lirgua">Get directions</a></p>
     </li>
   </ol>
 
@@ -339,6 +339,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Created by <strong>José Rafael Cáceres Garavito</strong> with the Labateca community.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>

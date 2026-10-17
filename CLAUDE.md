@@ -8,9 +8,11 @@ Bilingüe español/inglés. Sin frameworks, sin bundler, sin paso de compilació
 > corregirlo**. Estuvo desactualizado desde junio hasta el 2 de septiembre de
 > 2026 y en ese lapso hizo más daño que bien.
 
-**Estado al 5 de septiembre de 2026 (v202):** 116 lugares · 610 fotos ·
-6 rutas temáticas · 12 conductores · 2 videos · 292 páginas HTML · 286 URLs
-en el sitemap. **8 fichas pendientes**, todas de naturaleza.
+**Estado al 17 de octubre de 2026 (v220):** 116 lugares · 614 fotos ·
+6 rutas temáticas · 12 conductores · 2 videos · 305 páginas HTML · 299 URLs
+en el sitemap. **8 fichas pendientes**, todas de naturaleza. Desde la v220 las
+244 páginas de aterrizaje miden contactos y 92 lugares declaran su horario en
+schema.org.
 
 ---
 
@@ -1070,6 +1072,117 @@ ficha, no a la pestaña Lugares. Por eso el cálculo salió de `app.js` a
   `gen_seo.js`; reventó al correrlo. **Si un parche toca un `.js`, que lo
   compile.**
 
+### Las páginas de aterrizaje medían visitas y CERO contacto (v220)
+
+La pregunta era si poner Google Analytics. La respuesta fue no —el sitio ya
+tiene el beacon de Cloudflare en 301 páginas y su propio contador en D1—, pero
+la pregunta destapó algo peor: **las 232 fichas y las 12 páginas de ruta no
+contaban ni un solo contacto.** `trackEvent` vive en `app.js`, esas páginas no
+cargan `app.js` a propósito (190 KB), y sus botones salían sin `onclick`. Todo
+lo que había en `/stats` venía de la portada, `lugares.html` y el visor: justo
+las páginas donde **no** aterriza Google.
+
+- **La medición va EN LÍNEA**, en la constante `MEDIR` de `gen_seo.js`, al lado
+  de `BEACON` y por el mismo motivo. No en `horario.js` —que las rutas no
+  cargan, y donde un `function trackEvent` quedaría pisado por el de `app.js`
+  en la portada— ni en un `/medir.js` nuevo: **el HTML va `network-first` y el
+  JS va `cache-first`**, así que un archivo nuevo solo empezaría a medir cuando
+  el service worker renovara su copia. En línea mide desde que aterriza el
+  despliegue.
+- **Delegación de eventos, no `onclick` por enlace.** Un solo listener sobre
+  `[data-medir="tipo:id"]` con un objeto `visto` que deduplica por carga de
+  página. Hace falta porque **el WhatsApp sale dos veces en la misma ficha**
+  (el botón y la fila del `<dl>`): los dos abren pestaña nueva, así que quien
+  vuelve y toca el otro sumaría 2 por una sola intención. Con la deduplicación
+  el número de `/stats` significa **«visitas que quisieron contactar»**, no
+  clics, que es la cifra útil con 14 visitas al día.
+- **Tres tipos y ni uno más:** `ruta`, `whatsapp`, `llamar`. Se descartaron
+  `correo` (5 lugares lo tienen), `wikiloc` (2) y `mapa` (es interno, y
+  Cloudflare Web Analytics ya lo cuenta como vista). Con ~150-400 eventos al
+  año repartidos entre 116 lugares, una columna que reporta anécdotas hace la
+  tabla más difícil de leer para los tipos que sí dicen algo.
+- **`llamar` llevaba meses perdiéndose en silencio.** `app.js` y
+  `lugares.html` lo mandaban desde el botón del teléfono fijo, pero
+  `EVENT_TYPES` en `worker-reviews.js` solo admitía dos tipos y el worker
+  respondía 400; como `trackEvent` es fire-and-forget con el `catch` vacío,
+  nadie se enteró. Son los 7 lugares con `telFijo`, que son los servicios del
+  pueblo: centro de salud, alcaldía, policía, banco.
+- **`EVENT_TYPES` es ahora la única fuente de verdad.** `/stats` pivota en
+  JavaScript y arma sus columnas, totales, ventana de 7 días y `colspan` desde
+  esa lista. Antes los dos tipos estaban escritos a mano en cinco sitios del
+  panel, y **este worker se actualiza pegándolo a mano** en el panel de
+  Cloudflare: cada tipo nuevo costaba cinco ediciones y otra pegada.
+- **Las categorías no llevan `MEDIR`, y es a propósito**: sus tarjetas solo
+  enlazan a la ficha, así que no hay enlace saliente que contar. Queda dicho
+  en un comentario sobre `paginaGrupo()`.
+- **La CSP lo permite, comprobado en vivo con `curl -I`:** `script-src` tiene
+  `'unsafe-inline'` y `connect-src` tiene el worker de reseñas. Y **no hay que
+  tocar `sw.js`**: la línea `if (url.hostname !== self.location.hostname)
+  return;` ya deja pasar todo host externo, así que las excepciones por
+  dominio de más arriba son documentales.
+
+**Pendiente del mismo fallo:** `/transporte` y `/en/transport` **siguen sin
+medir**, y ahí están los WhatsApp de los 12 conductores —el «¿cómo llego a
+Labateca?», que es la conversión más valiosa para un visitante—. No cargan
+`app.js`, pero ya tienen su propio `<script>` en línea (el lector de
+`conductores.json`), así que el arreglo entra ahí sin archivos nuevos.
+
+### La etiqueta de una fila no es una bandera (v220)
+
+`gen_seo.js` decidía si escapar cada celda del `<dl>` **olfateando la
+etiqueta** con `/Tel|Landline|Correo|Email|Horario|Hours/`. La etiqueta
+inglesa de `telFijo` se renombró de `Landline` a `Phone` y la regex se quedó
+con el nombre viejo: **las 7 fichas EN con teléfono mostraban el `<a>` crudo
+como texto** —`&lt;a href=&quot;tel:…`— y el número no era clicable. Estuvo así
+sin que nadie lo viera.
+
+Ahora cada fila es `[etiqueta, contenido, yaEsHtml]` y la condición es
+`f[2] ? f[1] : esc(f[1])`. **La etiqueta es texto para el visitante y cambia de
+idioma; no sirve para decidir nada.**
+
+### El horario sí se puede declarar en schema.org (v220)
+
+El JSON-LD no llevaba `openingHoursSpecification`, y el comentario que ocupaba
+su hueco decía que «el horario viene en prosa, no en el formato que pide
+schema.org». **Eso fue verdad hasta la v217**, que añadió el campo `horas`,
+legible por máquina. La premisa caducó y el comentario se quedó dos versiones
+de más. Hoy lo declaran **92 lugares, 184 páginas**.
+
+- **`gen_seo.js` se PRESTA `hrParse` de `horario.js` con `vm`**, con el mismo
+  patrón que ya usaba `check_horas.js` (que corre antes en el orden canónico,
+  así que el bloque llega probado). **No se copia la gramática:** la expansión
+  de rangos tiene una rareza que invita al error —`vi-do` es viernes, sábado y
+  domingo, porque corren de lunes a domingo— y una segunda copia se
+  desincroniza en silencio. Si el bloque `HORAS:INICIO`/`HORAS:FIN` no está
+  donde se espera, **el generador falla** en vez de escribir 232 fichas sin
+  horario y que nadie lo note.
+- **Lo que sobrevive del criterio viejo es la cautela, pero por lugar:**
+  `horasSchema()` devuelve `null` —y no se declara nada— cuando el horario no
+  se puede escribir con honestidad. `aviso` (2 lugares) se omite entero;
+  `"do ?"` omite esa franja, no el lugar; si `hrParse` no entiende el horario
+  devuelve `null` y esa prudencia se hereda gratis.
+- Los casos: `24h` → 00:00-23:59 los siete días; `fe cierra` →
+  `PublicHolidays` con `opens` y `closes` iguales, que es como schema.org dice
+  «cerrado»; franja que cruza medianoche → `hrParse` devuelve el cierre pasado
+  de 1440 (un bar que cierra a las 2 a. m. da 1560) y se baja con módulo.
+
+### El PDF llevaba a un dominio que no existe (v220)
+
+`app.js` imprimía `labateca-turismo.co` en la portada y en el pie de **cada
+página** del PDF descargable. Ese dominio es **NXDOMAIN**. El mismo error se
+había arreglado en `qr.html` —donde los carteles impresos del pueblo llevaban
+ahí— y el PDF se quedó sin el arreglo. Ahora sale de `DIRECCION_SITIO`, que
+deriva de `location.host`, así que se ajusta solo el día que haya dominio
+propio. Medido con `getTextWidth`: en producción el pie ocupa 85 mm de los
+166 disponibles, y la portada 67 de 174.
+
+**Trampa al comprobarlo, y costó un rato:** el navegador ejecutaba el `app.js`
+viejo **de su caché en memoria** aunque el disco, la red y el service worker ya
+tuvieran el nuevo —`fetch` con `cache:'reload'` devolvía el bueno y la página
+seguía corriendo el malo—. Desregistrar el SW y borrar los cachés **no basta**;
+hizo falta una pestaña nueva. La forma de saberlo con certeza es preguntarle al
+propio código: `generatePDF.toString().includes('DIRECCION_SITIO')`.
+
 ## 5. Principios del proyecto
 
 1. **Datos de campo y de la comunidad, no de internet.** Lo que hay en línea
@@ -1144,7 +1257,20 @@ ficha, no a la pestaña Lugares. Por eso el cálculo salió de `app.js` a
   `fotoTipo`** —con eso el pie desaparece solo—. Falta también la del carro
   de Javier Arturo, que es el único sin imagen.
 - **El formulario no llega por correo:** `web3formsKey` sigue en
-  `"TU_ACCESS_KEY"`, así que `app.js` cae al respaldo de WhatsApp.
+  `"TU_ACCESS_KEY"`, así que `app.js` cae al respaldo de WhatsApp. El plan
+  gratuito de Web3Forms son 250 envíos al mes; solo falta registrarse.
+- **Google Search Console sin verificar.** Es la única herramienta que dice
+  **con qué palabras** busca la gente para llegar al sitio, y es gratis. Dos
+  restricciones ya comprobadas: `workers.dev` está en la Public Suffix List,
+  así que la propiedad de **Dominio por DNS es imposible** y hay que usar
+  **prefijo de URL**; y Workers Assets responde **307** al pedir un `.html`,
+  así que el método del archivo `googleXXXX.html` es frágil. La vía es la
+  **meta `google-site-verification` en `index.html`** —solo ahí, no en
+  `CABEZA_COMUN`: la raíz es la única que la necesita—. El `sitemap.xml` ya
+  está correcto; solo falta enviarlo.
+- **`/transporte` y `/en/transport` no miden los WhatsApp de los 12
+  conductores.** Es el mismo fallo que la v220 arregló en las fichas. Ver «Las
+  páginas de aterrizaje medían visitas y CERO contacto».
 - **Reseñas en cero.** El sistema funciona; falta pedirlas. Revisar `/moderar`
   por si hay enviadas y sin aprobar.
 - **Hospedaje: solo 3**, y el hotel principal dijo que no. Es el hueco de

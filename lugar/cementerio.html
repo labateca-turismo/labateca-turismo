@@ -262,7 +262,7 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <p class="lead">El cementerio de Labateca es el camposanto tradicional del municipio, ligado desde sus orígenes a la vida parroquial. Más allá de su función, es parte del patrimonio y de la memoria de las familias labatequenses. La Parroquia Nuestra Señora de las Angustias conserva los libros de defunciones —fundamentales para la historia y la genealogía local—, con registros parroquiales que se remontan al año 1712.</p>
 
     <div class="acciones">
-      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.3002463,-72.4963025" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.3002463,-72.4963025" target="_blank" rel="noopener" data-medir="ruta:cementerio">Cómo llegar</a>
       
       
       <a class="btn s" href="/?lugar=cementerio">Verlo en el mapa</a>
@@ -371,6 +371,24 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="pie-creador">Creada por <strong>José Rafael Cáceres Garavito</strong> con la comunidad labatequense.</div>
   </div>
 </footer>
+<script>
+(function(){
+  var W = "https://labateca-reviews.labatecacolombia.workers.dev/api/track", visto = {};
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("[data-medir]");
+    if (!a) return;
+    var v = a.getAttribute("data-medir") || "", i = v.indexOf(":");
+    if (i < 1 || visto[v]) return;
+    visto[v] = 1;
+    try {
+      var b = JSON.stringify({ type: v.slice(0, i), place: v.slice(i + 1) });
+      /* text/plain evita el preflight CORS; el worker lo parsea como JSON. */
+      if (navigator.sendBeacon) navigator.sendBeacon(W, new Blob([b], { type: "text/plain" }));
+      else fetch(W, { method: "POST", body: b, headers: { "Content-Type": "text/plain" }, keepalive: true }).catch(function(){});
+    } catch (_) { /* silencioso a proposito: medir nunca debe estorbar el clic */ }
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ecb92be36c5f43bfa0edd6e338e2550f"}'></script>
 </body>
