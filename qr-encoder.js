@@ -287,10 +287,19 @@
       else if (i === 8) m[8][7] = bit;
       else              m[8][14 - i] = bit;      // i=9 → (8,5) … i=14 → (8,0)
       /* Copia 2: OCHO bits por la fila 8 desde el borde derecho y SIETE
-         subiendo por la columna 8 desde abajo. El módulo oscuro fijo de
-         (size-8, 8) queda fuera de ese recorrido, como debe. */
+         por la columna 8 de abajo. El módulo oscuro fijo de (size-8, 8)
+         queda fuera de ese recorrido, como debe.
+
+         OJO con el sentido del tramo vertical, que estuvo AL REVÉS hasta
+         la v221 y rompía el 22 % de los códigos. La norma manda el bit 8
+         en la fila size-7 y el 14 en la size-1 —hacia abajo—; aquí se
+         escribía el 8 abajo y el 14 arriba. La copia 1 estaba bien, así
+         que los lectores que la leen primero funcionaban y el fallo pasó
+         meses sin verse: solo caían los códigos cuyos 7 bits no son
+         simétricos. Con la URL del sitio salía bien por casualidad, y
+         con la de 26 de las 116 fichas, no. */
       if (i < 8) m[8][size - 1 - i] = bit;
-      else       m[size + 7 - i][8] = bit;       // i=8 → fila size-1 … i=14 → size-7
+      else       m[size - 15 + i][8] = bit;      // i=8 → fila size-7 … i=14 → size-1
     }
   }
 

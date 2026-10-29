@@ -1,5 +1,5 @@
 {
-  "version": "1.18",
+  "version": "1.19",
   "lugares": [
     {
       "id": "templo",
@@ -7715,40 +7715,114 @@
     {
       "id": "cascada-angelina",
       "categoria": "naturaleza",
-      "verified": false,
-      "pendiente": true,
-      "coordsApprox": true,
+      "verified": true,
+      "coordsApprox": false,
       "telefono": "",
       "nombre": {
         "es": "Cascada Angelina",
         "en": "Angelina Waterfall"
       },
       "desc": {
-        "es": "Ficha en preparación. Este lugar todavía no tiene información verificada: falta levantar en campo la ubicación exacta, el tiempo de recorrido, la dificultad y las fotografías. Se publica ahora para dejar constancia de que existe; el contenido se completa apenas se confirme.",
-        "en": "Entry in preparation. This place has no verified information yet: the exact location, walking time, difficulty and photographs are still to be recorded in the field. It is listed now so it is on record; the content will be completed once confirmed."
+        "es": "Cascada de alta montaña en la vereda alta del municipio, a 2.544 metros, en el filo del Páramo de Santurbán. El salto cae entero sobre una pared de roca tapizada de musgo y helechos, y abajo arma una poza entre piedras grandes.\n\nEl recorrido está medido en campo: se suben unos 18,7 km en carro por vía destapada, cerca de una hora, hasta donde se dejan los vehículos, a 2.470 metros. Desde ahí es poco más de un kilómetro a pie siguiendo la quebrada, con 61 metros de desnivel. En el camino se pasa una caída menor antes de llegar a la Angelina, y el puente del acueducto es buen mirador del cañón.\n\nSi miras la traza en Wikiloc verás 21,7 km y «dificultad difícil»: esa cifra suma el trayecto en carro y el rato de andar por el sitio. La caminata de verdad es la que está arriba.",
+        "en": "A high-mountain waterfall in the upper vereda of the municipality, at 2,544 m, on the edge of the Santurbán páramo. The drop falls full-length down a rock wall carpeted in moss and ferns, forming a pool among large boulders below.\n\nThe route has been measured on the ground: about 18.7 km up an unpaved road, roughly an hour, to where vehicles are left, at 2,470 m. From there it is a little over a kilometre on foot along the stream, climbing 61 m. A smaller fall appears on the way before the Angelina, and the aqueduct bridge makes a good lookout over the canyon.\n\nThe Wikiloc track shows 21.7 km and «difficult»: that figure includes the drive and the time spent moving around the falls. The actual walk is the one described above."
       },
       "comoLlegar": {
-        "es": "Por confirmar. Mientras tanto, no vayas por tu cuenta: pregúntale al guía local del municipio, que conoce el camino y su estado real. WhatsApp +57 321 273 7469.",
-        "en": "To be confirmed. In the meantime, do not go on your own: ask the town's local guide, who knows the route and its real condition. WhatsApp +57 321 273 7469."
+        "es": "Por vía destapada hacia el norte del municipio, unos 18 km desde el parque hasta el punto donde se dejan los carros, y de ahí a pie. El camino no está señalizado y termina a 2.545 metros, en terreno de páramo: no vayas por tu cuenta. Pregúntale al guía local, que conoce el camino y su estado real. WhatsApp +57 321 273 7469.",
+        "en": "Unpaved road north of the town, about 18 km from the main square to the parking point, then on foot. The path is unmarked and ends at 2,545 m, on páramo ground: do not go on your own. Ask the local guide, who knows the trail and its real condition. WhatsApp +57 321 273 7469."
       },
       "dist": {
-        "es": "Por confirmar",
-        "en": "To be confirmed"
+        "es": "18,7 km del parque en carro + 1,3 km a pie",
+        "en": "18.7 km by car from the square + 1.3 km on foot"
       },
       "tiempo": {
-        "es": "Por confirmar",
-        "en": "To be confirmed"
+        "es": "Unos 25 minutos de caminata, solo la ida",
+        "en": "About 25 minutes' walk, one way"
       },
       "dificultad": {
-        "es": "Por confirmar",
-        "en": "To be confirmed"
+        "es": "Moderada · 61 m de desnivel, a 2.500 m de altura",
+        "en": "Moderate · 61 m of climb, at 2,500 m altitude"
       },
       "recomendacion": {
-        "es": "Ficha pendiente por actualizar. Si conoces este lugar y quieres aportar datos o fotos, escríbenos desde la sección «Proponer un lugar». Para visitarlo con orientación, contacta al guía local: WhatsApp +57 321 273 7469.",
-        "en": "Entry pending update. If you know this place and want to contribute details or photos, write to us from the “Suggest a place” section. To visit it with guidance, contact the local guide: WhatsApp +57 321 273 7469."
+        "es": "Sube temprano: a 2.500 metros la tarde se cierra en neblina y enfría rápido. Lleva impermeable, agua y calzado que agarre, porque el último tramo va por la quebrada. Y ve con el guía local: el camino no está marcado y termina en terreno de páramo.",
+        "en": "Go up early: at 2,500 m the afternoon closes in with fog and cools down fast. Take a raincoat, water and shoes with grip, as the last stretch follows the stream. And go with the local guide: the path is unmarked and ends on páramo ground."
       },
-      "fotos": [],
-      "fotosCap": []
+      "fotos": [
+        "labateca/cascada-angelina-01",
+        "labateca/cascada-angelina-02",
+        "labateca/cascada-angelina-03",
+        "labateca/cascada-angelina-04",
+        "labateca/cascada-angelina-05",
+        "labateca/cascada-angelina-06",
+        "labateca/cascada-angelina-07",
+        "labateca/cascada-angelina-08",
+        "labateca/cascada-angelina-09",
+        "labateca/cascada-angelina-10",
+        "labateca/cascada-angelina-11",
+        "labateca/cascada-angelina-12",
+        "labateca/cascada-angelina-13"
+      ],
+      "fotosCap": [
+        {
+          "es": "El salto principal de la Cascada Angelina visto de frente desde la base, cayendo entero sobre la pared de roca entre el monte de páramo.",
+          "en": "The main drop of Angelina Falls seen head-on from the base, falling full-length down the rock wall amid páramo scrub."
+        },
+        {
+          "es": "La cascada de cerca desde el borde de musgo que cierra la poza; el agua se abre en velo antes de tocar la piedra.",
+          "en": "The falls up close from the mossy lip that closes off the pool; the water spreads into a veil before it hits the rock."
+        },
+        {
+          "es": "Un caminante al pie del salto, que da la medida real de la caída.",
+          "en": "A walker at the foot of the falls, giving the drop its real scale."
+        },
+        {
+          "es": "La pared del cañón en la base de la cascada, tapizada de musgo y helechos, con el rocío del agua en el aire.",
+          "en": "The canyon wall at the base of the falls, carpeted in moss and ferns, with spray hanging in the air."
+        },
+        {
+          "es": "El valle abierto desde la parte alta del recorrido, en la subida hacia la cascada.",
+          "en": "The valley opening up from the high part of the route, on the way up to the falls."
+        },
+        {
+          "es": "El punto donde termina la vía destapada y se dejan los carros para seguir a pie.",
+          "en": "The point where the unpaved road ends and vehicles are left to continue on foot."
+        },
+        {
+          "es": "El camino entre el monte alto, en el tramo que se hace a pie siguiendo la quebrada.",
+          "en": "The path through high forest, on the stretch walked along the stream."
+        },
+        {
+          "es": "Una caída menor sobre la pared de musgo, antes de llegar a la Angelina.",
+          "en": "A smaller fall down the mossy wall, before reaching the Angelina itself."
+        },
+        {
+          "es": "La quebrada bajando entre helechos y piedra cubierta de musgo.",
+          "en": "The stream coming down among ferns and moss-covered rock."
+        },
+        {
+          "es": "Otro tramo de la quebrada visto desde arriba, encajado entre el monte.",
+          "en": "Another stretch of the stream seen from above, hemmed in by the forest."
+        },
+        {
+          "es": "El cañón de la quebrada y la tubería del acueducto que lo cruza, vistos desde el puente del camino.",
+          "en": "The stream's canyon and the aqueduct pipes crossing it, seen from the bridge on the road."
+        },
+        {
+          "es": "El agua escurriendo del puente del acueducto, con el arcoíris que arma el rocío al sol.",
+          "en": "Water running off the aqueduct bridge, the spray throwing a rainbow in the sun."
+        },
+        {
+          "es": "La quebrada al fondo del cañón, vista desde el borde del camino.",
+          "en": "The stream at the bottom of the canyon, seen from the edge of the road."
+        }
+      ],
+      "lat": 7.358588,
+      "lng": -72.561418,
+      "trailhead": {
+        "lat": 7.360065,
+        "lng": -72.559461
+      },
+      "wikiloc": "https://loc.wiki/t/284164494?wa=share&og=BGFGMRVfWj0",
+      "mapaFuera": true
     },
     {
       "id": "sendero-ovejera-vista-hermosa",

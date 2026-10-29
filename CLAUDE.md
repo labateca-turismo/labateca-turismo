@@ -8,9 +8,9 @@ Bilingüe español/inglés. Sin frameworks, sin bundler, sin paso de compilació
 > corregirlo**. Estuvo desactualizado desde junio hasta el 2 de septiembre de
 > 2026 y en ese lapso hizo más daño que bien.
 
-**Estado al 17 de octubre de 2026 (v220):** 116 lugares · 614 fotos ·
+**Estado al 29 de octubre de 2026 (v221):** 116 lugares · 627 fotos ·
 6 rutas temáticas · 12 conductores · 2 videos · 305 páginas HTML · 299 URLs
-en el sitemap. **8 fichas pendientes**, todas de naturaleza. Desde la v220 las
+en el sitemap. **7 fichas pendientes**, todas de naturaleza. Desde la v220 las
 244 páginas de aterrizaje miden contactos y 92 lugares declaran su horario en
 schema.org.
 
@@ -134,7 +134,7 @@ Opcionales: `telFijo`, `correo`, `track`, `trailhead`, `wikiloc`, `fotosAviso`,
 - **`pendiente: true`** = ficha reportada pero **sin levantar en campo**. Entra
   **sin `lat`/`lng`, sin `mapaX`/`mapaY` y con `fotos: []` a propósito**: poner
   la coordenada del pueblo mandaría a la gente al parque a buscar una cascada.
-  El código ya lo soporta en los dos lados. Hoy hay 9.
+  El código ya lo soporta en los dos lados. Hoy hay 7.
 - **`verified: false`** pinta la etiqueta amarilla «por verificar».
 - **`mapaX` / `mapaY` NO se escriben a mano.** Los calcula `pines_mapa.js`
   desde `lat`/`lng` con la misma proyección con la que se dibujó el mapa
@@ -1127,6 +1127,46 @@ Labateca?», que es la conversión más valiosa para un visitante—. No cargan
 `app.js`, pero ya tienen su propio `<script>` en línea (el lector de
 `conductores.json`), así que el arreglo entra ahí sin archivos nuevos.
 
+### El 22 % de los códigos QR estaba mal hecho (v221)
+
+`qr-encoder.js` escribía **al revés el tramo vertical de la segunda copia de
+la información de formato**: ponía el bit 8 en la fila `size-1` y el 14 en la
+`size-7`, cuando la norma manda justo lo contrario. Son 4 módulos mal puestos
+de 2.401, todos en la columna 8.
+
+**Se descubrió de casualidad**, al generar el QR de una ficha para un afiche.
+Llevaba meses sin verse por dos motivos que conviene recordar:
+
+1. **La copia 1 estaba bien.** Un lector que la lea primero funciona, así que
+   el fallo solo se nota a veces.
+2. **`gen_qr.js` solo codifica la URL de la portada**, que por casualidad
+   tiene esos 7 bits simétricos y salía bien. El código que lleva años pegado
+   en los carteles del pueblo **nunca estuvo roto**; comprobado antes y
+   después del arreglo.
+
+Pero la página `/qr` genera los 116 carteles de lugar con ese mismo
+codificador. Medido con un decodificador real sobre los 116: **26 no se
+leían**. Después del arreglo, **0 de 116**.
+
+**Cómo se diagnosticó, por si vuelve a pasar:** se generó la misma URL con una
+implementación independiente (`qrcode` de Python) y se compararon las matrices
+módulo a módulo, forzando cada una de las 8 máscaras. Con la máscara 6 solo
+diferían 4 módulos, y los 4 caían en la franja de formato: eso descartó que los
+datos estuvieran mal y señaló la línea exacta. **Comparar contra otra
+implementación vale más que leer el código mirando.**
+
+**Dos trampas al verificar un QR, las dos reales:**
+
+- **El detector de OpenCV es inconsistente.** El mismo símbolo correcto lee a
+  4, 5 y 6 píxeles por módulo y **no** a 8 ni a 12. No sirve como juez
+  absoluto: si el código coincide con una implementación de referencia, está
+  bien aunque OpenCV no lo lea. **La prueba que manda es escanear con un
+  teléfono.**
+- **No reescales un PNG de QR.** Aunque la cuenta dé exacta, el reescalado
+  corre medio píxel algunos módulos y el código deja de leerse.
+  `gen_afiche_lugar.py` lo resuelve remuestreando a mano: mira el centro de
+  cada módulo y vuelve a pintarlo a tamaño entero.
+
 ### La etiqueta de una fila no es una bandera (v220)
 
 `gen_seo.js` decidía si escapar cada celda del `<dl>` **olfateando la
@@ -1182,6 +1222,102 @@ tuvieran el nuevo —`fetch` con `cache:'reload'` devolvía el bueno y la págin
 seguía corriendo el malo—. Desregistrar el SW y borrar los cachés **no basta**;
 hizo falta una pestaña nueva. La forma de saberlo con certeza es preguntarle al
 propio código: `generatePDF.toString().includes('DIRECCION_SITIO')`.
+
+### La primera ficha pendiente que se levantó entera (v221)
+
+La **Cascada Angelina** llevaba meses en `pendiente: true` con `fotos: []`.
+El 29 de octubre de 2026 entró completa: **13 fotos de campo** (lote 18),
+el recorrido medido sobre el track de Wikiloc —corregido, ver abajo— y la entrada marcada por José
+en Google Maps. Es la primera de las ocho pendientes de naturaleza que se
+cierra, y deja el patrón para las siete que quedan:
+
+1. Hornear con `bake_lote18.py` y subir con `subir_cloudinary_lugares.py`.
+2. `add_lote18.py` escribe `fotos`, `fotosCap`, `verified: true` y **borra la
+   clave `pendiente`** —no la pone en `false`—, que es como están las otras
+   seis fichas de naturaleza con contenido.
+3. `node gen_mapa.js && node pines_mapa.js` → `pines_mapa.js` le puso
+   `mapaFuera: true` solo (está a 9,9 km del centro).
+4. **`node medir_fotos.js` antes del último `gen_seo.js`.** El generador avisa
+   «OJO: 13 foto(s) sin medir; saldrán en caja 4:5» y hay que hacerle caso:
+   son 720×1280 y en caja 4:5 se recortan.
+
+**Dos coordenadas que se confirman entre sí.** El `trailhead` deducido del
+track (7.36021 / −72.558627) y la entrada que marcó José en Maps
+(7.360065 / −72.559461) quedaron a **94 m**. Manda la de José: la pone
+alguien que estuvo ahí. Si alguna vez discrepan de verdad, gana el humano y
+se anota por qué.
+
+**Lo que no se puede arreglar:** las 14 llegaron por WhatsApp a **720×1280,
+sin EXIF y sin GPS**. Es la mitad del `MAX_LADO` habitual (2400). No se
+reescalan hacia arriba —eso solo inventa píxeles—. Si aparecen los
+originales, se vuelve a hornear el lote entero.
+
+**De 14 se publicaron 13.** Dos tomas eran la misma vuelta de la quebrada con
+segundos de diferencia. Y la que lleva una persona entra porque es la única
+que da escala real del salto: está de espaldas y con gorra, no es
+reconocible. Queda anotado para confirmarlo con quien aparece.
+
+### Un track de GPS tambien mide el rato de estar alli (v221)
+
+Cazada por la auditoria previa al despliegue, y por poco se publica.
+
+De la traza de Wikiloc de la Angelina salié con «3 km a pie, 50 minutos,
+148 m de desnivel». La auditoría lo tumbó con una sola cuenta: **las propias
+coordenadas de la ficha dejan la cascada a 271 m en línea recta del sitio
+donde se dejan los carros**. 3.000 m de camino para 271 m de distancia es 11:1,
+y eso no es un sendero.
+
+Al volver a los 4.280 puntos quedó claro. Había partido el track **por
+velocidad** y llamado «caminata» a todo lo que iba a menos de 6 km/h. Pero
+llegan a la cascada en el **km 1,33** del tramo a pie, a los 26 minutos; los
+1,6 km y 24 minutos que siguen son **moverse por el sitio** tomando las fotos
+del lote 18. Nunca se alejan más de 278 m del carro.
+
+| | publicado (mal) | real |
+|---|---|---|
+| a pie | 3 km | **1,3 km** |
+| tiempo | 50 min | **26 min** |
+| desnivel | 148 m | **+61 m acumulado** |
+| altitud del parqueo | 2.488 m | **2.470 m** |
+
+Es **el mismo error dos veces, a dos escalas**. Ya habíamos cazado que Wikiloc
+anuncia «13,47 millas, dificultad difícil» porque suma el trayecto en carro.
+La suma de más que se escapó fue la de adentro: el rato de estar allí.
+
+**La regla:** un track no mide un recorrido, mide **lo que hizo el GPS**. Antes
+de publicar una distancia sacada de una traza hay que separar tres cosas
+distintas —llegar, recorrer y quedarse— y la prueba barata que las separa es
+**comparar la distancia del camino con la distancia en línea recta entre sus
+extremos**. Por encima de 3:1 o 4:1 en terreno abierto, algo sobra. También
+sirve mirar la distancia al punto final a lo largo del tramo: si baja a casi
+cero y luego vuelve a subir, ya llegaron y están dando vueltas.
+
+Publicar de más también hace daño: 3 km y 50 minutos espantan a quien habría
+hecho sin problema una caminata de 1,3 km y 26 minutos.
+
+**Y la entrada que marcó José en Google Maps cayó a 10 m del punto 2.833 del
+track**, justo donde la velocidad se desploma de 13,8 km/h a 2,1 km/h. El
+humano y el GPS coincidieron; el que se equivocó fue el análisis.
+
+### Una foto vertical en una caja apaisada pierde la mitad (v221)
+
+En el tríptico, `pedregal-17` (900×1600, vertical) caía en una caja de
+1017×889 (apaisada). `encaja()` tiene que tirar el **49 % del alto**, y con
+`foco=0.62` el borde superior cortaba justo por el caserío: desaparecía el
+pueblo, que era **toda la gracia de la foto** —el plato de la casa con
+Labateca al fondo—. Con `foco=0.45` entran la iglesia, el valle y las lomas,
+y lo que se cede es el filo de abajo del plato, que no cuenta nada.
+
+La regla general: **cuando la fuente es vertical y la caja es apaisada, el
+`foco` no es un ajuste fino, decide qué mitad de la foto se publica.** Antes
+de fijarlo conviene mirar la fuente entera y preguntarse dónde está el tema.
+Y si el pie dice lo que se ve —ahora dice «con el pueblo al fondo»—, el pie
+también es una prueba: si el recorte se lo come, el pie miente.
+
+El mismo `pedregal-17` sale en el mosaico de 12 del folleto A5 con `foco=0.45`
+compartido por las doce; ahí el pueblo queda pegado al borde de arriba, pero
+es una miniatura de 371×268 y no se toca, porque ese `foco` lo comparten las
+otras once.
 
 ## 5. Principios del proyecto
 
@@ -1259,15 +1395,20 @@ propio código: `generatePDF.toString().includes('DIRECCION_SITIO')`.
 - **El formulario no llega por correo:** `web3formsKey` sigue en
   `"TU_ACCESS_KEY"`, así que `app.js` cae al respaldo de WhatsApp. El plan
   gratuito de Web3Forms son 250 envíos al mes; solo falta registrarse.
-- **Google Search Console sin verificar.** Es la única herramienta que dice
-  **con qué palabras** busca la gente para llegar al sitio, y es gratis. Dos
-  restricciones ya comprobadas: `workers.dev` está en la Public Suffix List,
-  así que la propiedad de **Dominio por DNS es imposible** y hay que usar
-  **prefijo de URL**; y Workers Assets responde **307** al pedir un `.html`,
-  así que el método del archivo `googleXXXX.html` es frágil. La vía es la
-  **meta `google-site-verification` en `index.html`** —solo ahí, no en
-  `CABEZA_COMUN`: la raíz es la única que la necesita—. El `sitemap.xml` ya
-  está correcto; solo falta enviarlo.
+- **Google Search Console: VERIFICADO el 17 de octubre de 2026** (v220), por
+  **prefijo de URL** y con la meta `google-site-verification` que está en el
+  `<head>` de `index.html` —solo ahí, no en `CABEZA_COMUN`: la raíz es la
+  única que la necesita—. **Esa línea no se borra**: si se quita, la propiedad
+  se desverifica. Los otros métodos **no sirven aquí** y no hay que
+  intentarlos: la propiedad de Dominio exige DNS y `workers.dev` está en la
+  Public Suffix List; el archivo `googleXXXX.html` da 404 porque Workers
+  Assets responde 307 a las rutas terminadas en `.html`; y Analytics y Tag
+  Manager exigen instalar justo lo que se decidió no poner.
+  El `sitemap.xml` se envió el mismo día: 299 URLs, servido con
+  `Content-Type: application/xml` y sin redirecciones. **Queda esperar la
+  primera lectura de Google**; hasta que ocurra, el panel muestra «No se ha
+  podido obtener» con «Última lectura» vacía, que es lo normal y no es un
+  fallo. Los informes de consultas tardan días en llenarse.
 - **`/transporte` y `/en/transport` no miden los WhatsApp de los 12
   conductores.** Es el mismo fallo que la v220 arregló en las fichas. Ver «Las
   páginas de aterrizaje medían visitas y CERO contacto».
