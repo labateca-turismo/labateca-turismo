@@ -8,7 +8,7 @@ Bilingüe español/inglés. Sin frameworks, sin bundler, sin paso de compilació
 > corregirlo**. Estuvo desactualizado desde junio hasta el 2 de septiembre de
 > 2026 y en ese lapso hizo más daño que bien.
 
-**Estado al 29 de octubre de 2026 (v221):** 116 lugares · 627 fotos ·
+**Estado al 16 de diciembre de 2026 (v222):** 116 lugares · 627 fotos ·
 6 rutas temáticas · 12 conductores · 2 videos · 305 páginas HTML · 299 URLs
 en el sitemap. **7 fichas pendientes**, todas de naturaleza. Desde la v220 las
 244 páginas de aterrizaje miden contactos y 92 lugares declaran su horario en
@@ -1318,6 +1318,27 @@ El mismo `pedregal-17` sale en el mosaico de 12 del folleto A5 con `foco=0.45`
 compartido por las doce; ahí el pueblo queda pegado al borde de arriba, pero
 es una miniatura de 371×268 y no se toca, porque ese `foco` lo comparten las
 otras once.
+
+### La galería, la página y el mapa de un lugar ya se conectan (v222)
+
+Había dos puertas que no se comunicaban: la tarjeta abría las fotos y el
+buscador abría la página. Ahora la galería trae «Ver página del lugar», el
+nombre de la tarjeta es un enlace y el globo del mapa ilustrado también lleva.
+
+- **`rutaFicha(id)`** es la única que arma `/lugar/` o `/en/place/`. El
+  buscador tenía `/lugar/` fijo y sacaba del inglés.
+- **Tres parámetros distintos, no mezclarlos.** `?lugar=ID` abre la galería y
+  está IMPRESO en los QR: no se toca. `?lugar=ID&resenas=1` abre reseñas.
+  `?mapa=ID` lleva al mapa ilustrado con ese punto abierto.
+- El botón «Verlo en el mapa» solo sale si hay `mapaX` y no `mapaFuera`
+  (97 de 116). Antes salía en todos y abría las fotos.
+- **La galería ocupa una entrada del historial**, para que «Atrás» la cierre.
+  Para cerrarla por código se usa `closeLightbox()`; `_ocultarLightbox()` es
+  solo para cuando el historial ya se movió.
+- Al volver con «Atrás» el listado recupera filtro y altura (sessionStorage).
+- **`_irA()` usa un reloj, no ResizeObserver.** Las rutas cargan tarde y
+  empujan el mapa 1.800 px; ResizeObserver no avisa en una pestaña de fondo y
+  el salto quedaba en Rutas. Suelta en cuanto el visitante toca algo.
 
 ## 5. Principios del proyecto
 

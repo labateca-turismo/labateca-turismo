@@ -389,6 +389,9 @@ section{padding:clamp(70px,11vw,130px) 0;position:relative}
 .pc-body{padding:22px;display:flex;flex-direction:column;flex:1}
 .pc-cat{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
 .pc-title{font-size:1.32rem;color:var(--forest);margin-bottom:9px;line-height:1.1}
+.pc-title a{color:inherit;text-decoration:none}
+.pc-title a:hover{text-decoration:underline;text-underline-offset:3px}
+.pc-title a:focus-visible{outline:3px solid var(--forest-3);outline-offset:3px;border-radius:4px}
 .pc-desc{font-size:.93rem;color:var(--ink-mut);margin-bottom:16px;flex:1}
 .pc-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .pc-stat{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--forest-2);
@@ -783,7 +786,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
 .lb-inner>*{pointer-events:auto}
 
 #lbImg{
-  max-height:calc(100svh - 160px);max-width:100%;
+  max-height:calc(100svh - 235px);max-width:100%;
   object-fit:contain;border-radius:14px;
   box-shadow:0 24px 64px rgba(0,0,0,.55);
   display:block;transition:opacity .25s;
@@ -855,6 +858,16 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
 .lb-caption .lb-counter{
   font-size:.75rem;color:rgba(246,239,227,.4);letter-spacing:.06em;margin-top:2px;
 }
+
+.lb-ficha{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;margin-top:8px;padding:0 22px;
+  font-size:.92rem;font-weight:700;text-decoration:none;
+  color:var(--forest);background:var(--gold-soft);border-radius:999px;
+  transition:background .18s;
+}
+.lb-ficha:hover{background:var(--cream)}
+.lb-ficha:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 
 /* Botones nav y cerrar */
 .lb-close{
@@ -2539,6 +2552,7 @@ footer .solo-es{background:transparent;border-color:rgba(255,255,255,.28);color:
   box-shadow:0 2px 7px rgba(29,26,21,.42);
   transition:transform .18s var(--ease), box-shadow .18s var(--ease);
 }
+.pin-foco .pin-il{ transform:scale(1.7);box-shadow:0 0 0 5px rgba(212,162,63,.55),0 4px 14px rgba(29,26,21,.5) }
 .pin-wrap:hover .pin-il{ transform:scale(1.45); box-shadow:0 4px 14px rgba(29,26,21,.5) }
 .pin-grupo{
   display:grid;place-items:center;border-radius:50%;
@@ -2660,3 +2674,7 @@ footer .solo-es{background:transparent;border-color:rgba(255,255,255,.28);color:
     flex:0 1 calc(50% - .45rem);max-width:calc(50% - .45rem);
   }
 }
+
+/* v222 · globo del mapa ilustrado: dos enlaces, uno debajo del otro */
+#map-ilustrado .map-pop a{display:flex;align-items:center;min-height:36px;margin-top:4px}
+#map-ilustrado .map-pop a svg{width:18px;height:18px;flex:none}

@@ -444,7 +444,7 @@ const I18N = {
     msg_err:"Hubo un problema. Escríbenos por WhatsApp y con gusto te ayudamos.",
     ph_photo:"Tu foto aquí",
     lb_close:"Cerrar galería", lb_prev:"Foto anterior", lb_next:"Foto siguiente",
-    lb_of:"de", lb_no_photo:"Foto próximamente", lb_open:"Ver fotos",
+    lb_of:"de", lb_no_photo:"Foto próximamente", lb_open:"Ver fotos", lb_ficha:"Ver página del lugar",
     lb_aviso_tit:"Contenido sensible", lb_aviso_btn:"Ver la foto", lb_aviso_pie:"Toca fuera o pasa a la siguiente si prefieres no verla.",
     gal_click_hint:"Toca para ver la ficha del lugar",
     chat_title:"Guía Labateca IA", chat_subtitle:"Pregúntame lo que quieras",
@@ -625,7 +625,7 @@ const I18N = {
     msg_err:"Something went wrong. Reach us on WhatsApp and we'll gladly help.",
     ph_photo:"Your photo here",
     lb_close:"Close gallery", lb_prev:"Previous photo", lb_next:"Next photo",
-    lb_of:"of", lb_no_photo:"Photo coming soon", lb_open:"View photos",
+    lb_of:"of", lb_no_photo:"Photo coming soon", lb_open:"View photos", lb_ficha:"See this place's page",
     lb_aviso_tit:"Sensitive content", lb_aviso_btn:"Show the photo", lb_aviso_pie:"Tap outside or move on if you would rather not see it.",
     gal_click_hint:"Tap to see the place card",
     chat_title:"Labateca AI Guide", chat_subtitle:"Ask me anything",
@@ -873,7 +873,7 @@ function renderPlaces(){
       <div class="pc-body">
         <div class="pc-cat">${t('fil_'+cat)}</div>
         ${pill}
-        <h3 class="pc-title">${nomEsc}</h3>
+        <h3 class="pc-title"><a href="${escHtml(rutaFicha(p.id))}">${nomEsc}</a></h3>
         <p class="pc-desc">${desc}</p>
         <div class="pc-stats">
           <span class="pc-stat">${IC.pin}${dist}</span>
@@ -1018,6 +1018,11 @@ function sharePlace(id){
   }else{
     window.open(`https://wa.me/?text=${encodeURIComponent(text+' '+url)}`,'_blank','noopener');
   }
+}
+
+/* Página propia de un lugar, en el idioma activo. */
+function rutaFicha(id){
+  return (lang==='en'?'/en/place/':'/lugar/')+encodeURIComponent(id);
 }
 
 /* Escapa HTML para insertar texto de datos (CMS/comunidad) sin riesgo de XSS */
@@ -1916,6 +1921,7 @@ function showTrail(id){
    TOGGLE MAPA REAL ↔ MAPA ILUSTRADO
    ============================================================ */
 let _mapIlustradoInited = false;
+let _mapaFoco = null;   // id del lugar que se pidió con ?mapa=ID
 
 function switchMap(type) {
   const isReal = type === 'real';
@@ -2042,12 +2048,18 @@ function _construirMapaIlustrado(M) {
         ${rec ? `<span class="map-pop-rec">${rec}</span>` : ''}
         <a href="${gmaps}" target="_blank" rel="noopener noreferrer"
            onclick="trackEvent('${escJs(p.id)}','ruta')">${IC.navi} ${t('cta_how')}</a>
+        <a href="${escHtml(rutaFicha(p.id))}">${t('lb_ficha')} →</a>
       </div>`;
   }
 
-  function iconoLugar(color) {
+  /* En el celular el globo casi llena el mapa: se angosta y se corre para que
+     los botones + y − no tapen el nombre. */
+  const opcGlobo = { maxWidth: Math.min(268, mapIl.getSize().x - 106), minWidth: 190,
+                     autoPanPaddingTopLeft: [52, 10], autoPanPaddingBottomRight: [6, 10] };
+
+  function iconoLugar(color, foco) {
     return L.divIcon({
-      className: 'pin-wrap',
+      className: 'pin-wrap' + (foco ? ' pin-foco' : ''),
       html: `<span class="pin-il" style="--pin:${color}"></span>`,
       iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10]
     });
@@ -2075,7 +2087,7 @@ function _construirMapaIlustrado(M) {
     const cubos  = new Map();
 
     puntos.forEach(p => {
-      if (apagadas.has(catDe(p))) return;
+      if (apagadas.has(catDe(p)) || p.id === _mapaFoco) return;
       const k = Math.floor(p.mapaX / celda) + ':' + Math.floor(p.mapaY / celda);
       if (!cubos.has(k)) cubos.set(k, []);
       cubos.get(k).push(p);
@@ -2088,7 +2100,7 @@ function _construirMapaIlustrado(M) {
                  { icon: iconoLugar(CAT_COLOR[catDe(p)] || '#bd5d34'),
                    riseOnHover: true, title: placeName(p) })
           .addTo(capa)
-          .bindPopup(popupDe(p), { maxWidth: 268, minWidth: 190 })
+          .bindPopup(popupDe(p), opcGlobo)
           .bindTooltip(escHtml(placeName(p)), { direction: 'top', offset: [0, -9], opacity: .96 });
         return;
       }
@@ -2113,12 +2125,11 @@ function _construirMapaIlustrado(M) {
            aLatLng(Math.max(...xs) + 26, Math.min(...ys) - 26)],
           { maxZoom: 2.4, duration: .5 }));
       } else {
-        const base = lang === 'en' ? '/en/place/' : '/lugar/';
         m.bindPopup(
           '<div class="map-pop map-pop-lista">' +
           '<b>' + escHtml(t('map_il_aqui').replace('{n}', grupo.length)) + '</b>' +
           '<ul>' + grupo.map(p =>
-            '<li><a href="' + base + encodeURIComponent(p.id) + '">' +
+            '<li><a href="' + escHtml(rutaFicha(p.id)) + '">' +
             escHtml(placeName(p)) + '</a></li>').join('') +
           '</ul></div>', { maxWidth: 250, minWidth: 180 });
       }
@@ -2126,6 +2137,19 @@ function _construirMapaIlustrado(M) {
   }
   mapIl.on('zoomend', repintar);
   repintar();
+
+  /* El lugar pedido va en su propia capa: en la de siempre quedaría metido en
+     un grupo, y repintar() cerraría su globo en cada acercamiento. */
+  const elegido = _mapaFoco && puntos.find(p => p.id === _mapaFoco);
+  function enfocar() {
+    const donde = aLatLng(elegido.mapaX, elegido.mapaY);
+    mapIl.setView(donde, 0.4, { animate: false });
+    L.marker(donde, { icon: iconoLugar(CAT_COLOR[catDe(elegido)] || '#bd5d34', true),
+                      zIndexOffset: 1000, title: placeName(elegido) })
+      .addTo(mapIl)
+      .bindPopup(popupDe(elegido), opcGlobo)
+      .openPopup();
+  }
 
   /* ── Leyenda: además de explicar el color, filtra ─────────── */
   const cats = [...new Set(puntos.map(catDe))]
@@ -2158,6 +2182,8 @@ function _construirMapaIlustrado(M) {
     return d;
   };
   leyenda.addTo(mapIl);
+  // En el celular la leyenda abierta taparía el lugar al que se vino.
+  if (elegido && mapIl.getSize().x < 600) leyenda.getContainer().querySelector('.map-ley-tit').click();
 
   /* ── Los que no caben en el dibujo ─────────────────────────
      Lirgua está a 6 km y El Chorrerón a 12: antes se pintaban
@@ -2165,7 +2191,7 @@ function _construirMapaIlustrado(M) {
      debajo del mapa, con su distancia y su enlace a Google. */
   pintarLugaresFuera();
 
-  setTimeout(() => { mapIl.invalidateSize(); encuadrar(); }, 300);
+  setTimeout(() => { mapIl.invalidateSize(); elegido ? enfocar() : encuadrar(); }, 300);
 }
 
 /* Lista de los lugares que quedan fuera del lienzo del dibujo. */
@@ -2243,12 +2269,16 @@ let _lbIdx      = 0;      // índice de foto actual
 let _lbFocusPrev = null;  // elemento con foco antes de abrir (para restaurarlo)
 let _lbTouchX   = 0;      // para swipe en móvil
 
-function openLightbox(placeId, photoIdx) {
+/* La galería ocupa una entrada del historial para que el botón «Atrás» del
+   celular la cierre en vez de sacar al visitante del sitio. `desdeHistorial`
+   = esa entrada ya existe (volvió de la ficha): no se agrega otra. */
+function openLightbox(placeId, photoIdx, desdeHistorial) {
   const p = PLACES.find(x => x.id === placeId);
   if (!p) return;
   _lbPlace     = p;
   _lbIdx       = photoIdx || 0;
   _lbFocusPrev = document.activeElement;
+  if (!desdeHistorial) history.pushState({ lb: placeId, foto: _lbIdx }, '');
   _lbDestapadas.clear();   // el aviso vuelve a salir en cada visita al lugar
   paintLightbox();
   const lb = document.getElementById('lightbox');
@@ -2258,6 +2288,19 @@ function openLightbox(placeId, photoIdx) {
 }
 
 function closeLightbox() {
+  _ocultarLightbox();
+  if (history.state && history.state.lb) history.back();
+}
+
+window.addEventListener('popstate', e => {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  const abierto = !lb.hasAttribute('hidden');
+  if (e.state && e.state.lb) { if (!abierto) openLightbox(e.state.lb, e.state.foto, true); }
+  else if (abierto) _ocultarLightbox();
+});
+
+function _ocultarLightbox() {
   const lb = document.getElementById('lightbox');
   lb.setAttribute('hidden', '');
   document.body.style.overflow = '';
@@ -2274,6 +2317,7 @@ function lightboxNav(dir) {
   const total = (_lbPlace.fotos || []).length;
   if (total < 2) return;
   _lbIdx = (_lbIdx + dir + total) % total;
+  if (history.state && history.state.lb) history.replaceState({ lb: _lbPlace.id, foto: _lbIdx }, '');
   paintLightbox();
 }
 
@@ -2342,6 +2386,18 @@ function paintLightbox() {
   document.getElementById('lbNext').toggleAttribute('hidden', !showNav);
   document.getElementById('lbCounter').textContent = showNav
     ? `${_lbIdx + 1} ${t('lb_of')} ${total}` : '';
+
+  // ── Salida a la página del lugar ──
+  // Se crea aquí y no en el HTML: así no depende de qué HTML tenga en caché.
+  let ficha = document.getElementById('lbFicha');
+  if (!ficha) {
+    ficha = document.createElement('a');
+    ficha.id = 'lbFicha';
+    ficha.className = 'lb-ficha';
+    document.querySelector('#lightbox .lb-caption').appendChild(ficha);
+  }
+  ficha.href = rutaFicha(p.id);
+  ficha.textContent = t('lb_ficha') + ' →';
 }
 
 function lbPlaceholder(p, hasIds) {
@@ -2366,7 +2422,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { lightboxNav(1);  return; }
   // Focus trap: tab cicla dentro del lightbox
   if (e.key === 'Tab') {
-    const focusable = Array.from(lb.querySelectorAll('button:not([hidden]),[tabindex="0"]:not([hidden])'));
+    const focusable = Array.from(lb.querySelectorAll('button:not([hidden]),a[href],[tabindex="0"]:not([hidden])'));
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
     if (e.shiftKey && document.activeElement === first) {
@@ -3123,13 +3179,16 @@ const io=new IntersectionObserver((entries)=>{
    INIT
    ============================================================ */
 function init(){
+  _leerVuelta();
   // 0. Abrir SIEMPRE arriba (en el hero), salvo que la URL pida un lugar concreto.
   //    Evita que el navegador o una app instalada (PWA) restaure el scroll anterior
   //    o que algún recurso (mapa/imágenes) arrastre la página hacia abajo al cargar.
   try {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const _wantsLugar = new URLSearchParams(location.search).get('lugar');
-    if (!_wantsLugar && !location.hash) {
+    const _wantsMapa  = new URLSearchParams(location.search).get('mapa');
+    const _wantsGaleria = history.state && history.state.lb;
+    if (!_wantsLugar && !_wantsMapa && !_wantsGaleria && !_volverA && !location.hash) {
       window.scrollTo(0, 0);
       // Re-afirmar el tope tras el primer pintado y tras cargar recursos (imágenes/
       // fuentes) que pudieran haber arrastrado la página hacia abajo. {once} evita
@@ -3217,10 +3276,68 @@ function init(){
   loadRutas();
 }
 
+/* ── ?mapa=ID: lleva al mapa ilustrado con ese punto abierto ── */
+function _abrirMapaEn(id) {
+  const sec = document.getElementById('map-ilustrado');
+  const p = id && PLACES.find(x => x.id === id);
+  if (!sec || !p || typeof p.mapaX !== 'number' || p.mapaFuera) return false;
+  _mapaFoco = id;
+  switchMap('ilustrado');
+  _irA(() => sec.getBoundingClientRect().top + scrollY - (innerHeight - sec.offsetHeight) / 2);
+  return true;
+}
+
+/* Salta a una altura, sin animación: el mapa está a 9.000 px del inicio en un
+   celular. Las rutas y los eventos llegan después y empujan todo hacia abajo,
+   así que se corrige cada vez que la página crece, hasta que el visitante toca
+   algo o pasan 8 segundos. */
+function _irA(altura) {
+  const gestos = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let alto = 0;
+  // Con reloj y no con ResizeObserver: ese no avisa en una pestaña de fondo.
+  const reloj = setInterval(() => {
+    const h = document.documentElement.scrollHeight;
+    if (h === alto) return;
+    alto = h;
+    window.scrollTo({ top: altura(), behavior: 'instant' });
+  }, 200);
+  const soltar = () => {
+    clearInterval(reloj);
+    gestos.forEach(g => window.removeEventListener(g, soltar));
+  };
+  gestos.forEach(g => window.addEventListener(g, soltar, { passive: true }));
+  setTimeout(soltar, 8000);
+}
+
+/* ── Volver con «Atrás» al listado tal como estaba ──
+   Cuando el navegador no conserva la página en memoria la carga de cero, y el
+   visitante perdía el filtro y quedaba arriba del todo. */
+const _VOLVER = 'lab_volver:' + location.pathname;
+let _volverA = null;
+window.addEventListener('pagehide', () => {
+  try {
+    sessionStorage.setItem(_VOLVER, JSON.stringify({ f: activeFilter, w: activeWhen, y: scrollY }));
+  } catch(e) { /* sin sessionStorage solo se pierde esta comodidad */ }
+});
+function _leerVuelta() {
+  try {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.type !== 'back_forward') return;
+    _volverA = JSON.parse(sessionStorage.getItem(_VOLVER));
+    if (_volverA) { activeFilter = _volverA.f; activeWhen = _volverA.w; }
+  } catch(e) { _volverA = null; }
+}
+
 /* ── Abrir lugar desde URL ?lugar=ID (para QR codes físicos) ── */
 function _checkLugarParam() {
   try {
     const params  = new URLSearchParams(window.location.search);
+    // Volvió con «Atrás» desde la ficha: se le devuelve la foto que miraba.
+    const previo = history.state && history.state.lb ? history.state : null;
+    if (previo) openLightbox(previo.lb, previo.foto, true);
+    if (_abrirMapaEn(params.get('mapa'))) return;
+    if (_volverA) { _irA(() => _volverA.y); return; }
+    if (previo) return;
     const lugarId = params.get('lugar');
     if (!lugarId) return;
     const p = PLACES.find(x => x.id === lugarId);
@@ -3473,7 +3590,7 @@ function bsPintar(){
       const cat = escHtml(t("fil_" + (x.l.categoria || x.l.cat)) || "");
       const marca = x.l.pendiente ? ' <em class="bs-pend">· ' + escHtml(t("bs_pendiente")) + '</em>' : "";
       h += '<a class="bs-item" role="option" aria-selected="false" data-i="' + i + '" ' +
-           'href="/lugar/' + encodeURIComponent(x.l.id) + '">' +
+           'href="' + escHtml(rutaFicha(x.l.id)) + '">' +
            '<span class="bs-n">' + escHtml(x.nombre) + '</span>' +
            '<span class="bs-m">' + cat + marca + '</span></a>';
       i++;
