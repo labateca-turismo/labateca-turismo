@@ -444,7 +444,7 @@ const I18N = {
     msg_err:"Hubo un problema. Escríbenos por WhatsApp y con gusto te ayudamos.",
     ph_photo:"Tu foto aquí",
     lb_close:"Cerrar galería", lb_prev:"Foto anterior", lb_next:"Foto siguiente",
-    lb_of:"de", lb_no_photo:"Foto próximamente", lb_open:"Ver fotos", lb_ficha:"Ver página del lugar",
+    lb_of:"de", lb_no_photo:"Foto próximamente", lb_open:"Ver fotos", lb_ficha:"Ver página del lugar", cta_guia:"Guía", cta_guia_t:"Escribirle al guía local por WhatsApp", guia_msg:"Hola, lo contacto desde la guía turística de Labateca. Quisiera orientación para visitar ",
     lb_aviso_tit:"Contenido sensible", lb_aviso_btn:"Ver la foto", lb_aviso_pie:"Toca fuera o pasa a la siguiente si prefieres no verla.",
     gal_click_hint:"Toca para ver la ficha del lugar",
     chat_title:"Guía Labateca IA", chat_subtitle:"Pregúntame lo que quieras",
@@ -625,7 +625,7 @@ const I18N = {
     msg_err:"Something went wrong. Reach us on WhatsApp and we'll gladly help.",
     ph_photo:"Your photo here",
     lb_close:"Close gallery", lb_prev:"Previous photo", lb_next:"Next photo",
-    lb_of:"of", lb_no_photo:"Photo coming soon", lb_open:"View photos", lb_ficha:"See this place's page",
+    lb_of:"of", lb_no_photo:"Photo coming soon", lb_open:"View photos", lb_ficha:"See this place's page", cta_guia:"Guide", cta_guia_t:"Message the local guide on WhatsApp", guia_msg:"Hi, I found you on the Labateca tourism guide. I would like some help visiting ",
     lb_aviso_tit:"Sensitive content", lb_aviso_btn:"Show the photo", lb_aviso_pie:"Tap outside or move on if you would rather not see it.",
     gal_click_hint:"Tap to see the place card",
     chat_title:"Labateca AI Guide", chat_subtitle:"Ask me anything",
@@ -883,6 +883,7 @@ function renderPlaces(){
         <div class="pc-actions">
           ${tieneCoord?`<a class="pc-btn map" href="${gmaps}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('${idJs}','ruta')">${IC.navi}${p.track?t('cta_drive'):t('cta_how')}</a>`:''}
           ${p.telefono?`<a class="pc-btn wa" href="https://wa.me/${p.telefono}?text=${encodeURIComponent((lang==='es'?'Hola, te contacto desde la guía turística de Labateca sobre ':'Hi! I found you on the Labateca tourism guide — about ')+placeName(p)+'.')}" target="_blank" rel="noopener noreferrer" title="${t('cta_whatsapp_t')}" onclick="trackEvent('${p.id}','whatsapp')">${IC.wa}${t('cta_whatsapp')}</a>`:''}
+          ${(cat==='naturaleza'||cat==='cultura'||!tieneCoord)&&guiaTel()?`<a class="pc-btn wa" href="https://wa.me/${guiaTel()}?text=${encodeURIComponent(t('guia_msg')+placeName(p)+'.').replace(/'/g,'%27')}" target="_blank" rel="noopener noreferrer" title="${t('cta_guia_t')}" aria-label="${t('cta_guia_t')}" onclick="trackEvent('guia-local','whatsapp')">${IC.wa}${t('cta_guia')}</a>`:''}
           ${p.telFijo?`<a class="pc-btn call" href="tel:+${String(p.telFijo).replace(/[^0-9]/g,'')}" title="${t('cta_llamar_t')}" onclick="trackEvent('${idJs}','llamar')">${IC.phone}${t('cta_llamar')}</a>`:''}
           ${p.wikiloc
             ? `<a class="pc-btn trail" href="${escHtml(p.wikiloc)}" target="_blank" rel="noopener noreferrer" title="${t('cta_wikiloc_t')}">${IC.hill}${t('cta_wikiloc')}</a>`

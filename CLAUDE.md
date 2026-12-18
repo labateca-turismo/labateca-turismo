@@ -8,7 +8,7 @@ Bilingüe español/inglés. Sin frameworks, sin bundler, sin paso de compilació
 > corregirlo**. Estuvo desactualizado desde junio hasta el 2 de septiembre de
 > 2026 y en ese lapso hizo más daño que bien.
 
-**Estado al 16 de diciembre de 2026 (v222):** 116 lugares · 627 fotos ·
+**Estado al 16 de diciembre de 2026 (v223):** 116 lugares · 627 fotos ·
 6 rutas temáticas · 12 conductores · 2 videos · 305 páginas HTML · 299 URLs
 en el sitemap. **7 fichas pendientes**, todas de naturaleza. Desde la v220 las
 244 páginas de aterrizaje miden contactos y 92 lugares declaran su horario en
@@ -1339,6 +1339,19 @@ nombre de la tarjeta es un enlace y el globo del mapa ilustrado también lleva.
 - **`_irA()` usa un reloj, no ResizeObserver.** Las rutas cargan tarde y
   empujan el mapa 1.800 px; ResizeObserver no avisa en una pestaña de fondo y
   el salto quedaba en Rutas. Suelta en cuanto el visitante toca algo.
+
+### El WhatsApp existía y no se veía (v223)
+
+En las fichas el botón quedaba debajo de toda la descripción: en un celular no
+aparecía al entrar. Ahora hay una barra fija abajo (`.barra`, solo hasta
+700 px) con WhatsApp y «Cómo llegar».
+
+- **El guía local sale en naturaleza y cultura**, en ficha y tarjeta, tenga o no
+  número propio el lugar (La Peña y Soma muestran los dos). También donde falte
+  coordenada. **No en servicios**: policía, alcaldía y salud no pasan por él.
+- La regla está en DOS sitios y deben coincidir: `conGuia` en `gen_seo.js` y la
+  tarjeta en `renderPlaces()` de `app.js`.
+- Los clics cuentan como `whatsapp:guia-local`, no como contacto del lugar.
 
 ## 5. Principios del proyecto
 

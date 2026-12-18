@@ -96,6 +96,17 @@ h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest)
 .btn.w{background:#25d366;color:#0b2f18}
 .btn.s{background:#fff;color:var(--forest);border-color:var(--line)}
 .btn:hover{filter:brightness(1.08)}
+/* Barra fija del celular: el boton de WhatsApp quedaba debajo de toda la
+   descripcion y el visitante no lo veia al entrar. */
+.barra{display:none}
+@media (max-width:700px){
+  .barra{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--paper,#fbf8f1);box-shadow:0 -4px 18px rgba(22,53,42,.18)}
+  .barra .btn{flex:1;text-align:center;padding:12px 10px}
+  body:has(.barra){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media print{.barra{display:none}}
 dl.datos{margin:30px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line);
  border-radius:var(--r);display:grid;grid-template-columns:auto 1fr;gap:12px 20px}
 dl.datos dt{font-weight:700;color:var(--forest);font-size:14px;letter-spacing:.04em;
@@ -267,6 +278,8 @@ ol.paradas h3 a:hover{text-decoration:underline}
       
       <a class="btn s" href="/?mapa=sonia-villamizar&amp;lang=en">See it on the map</a>
     </div>
+
+    <div class="barra"><a class="btn w" href="https://wa.me/573224001508?text=Hi!%20I%20found%20you%20on%20the%20Labateca%20tourism%20guide%20%E2%80%94%20about%20Sonia%20Villamizar%20%E2%80%94%20Sal%C3%B3n%20de%20Belleza." target="_blank" rel="noopener" data-medir="whatsapp:sonia-villamizar">WhatsApp</a><a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.298942,-72.494086" target="_blank" rel="noopener" data-medir="ruta:sonia-villamizar">Get directions</a></div>
 
     <dl class="datos">
       <dt>Hours</dt><dd>Every day, 8:00 a.m. – 12:00 noon and 2:00 – 5:00 p.m. <span class="est-hora" data-horas='[&quot;todos 08:00-12:00&quot;,&quot;todos 14:00-17:00&quot;]' hidden></span></dd>

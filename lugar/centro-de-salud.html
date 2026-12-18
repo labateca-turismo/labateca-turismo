@@ -96,6 +96,17 @@ h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest)
 .btn.w{background:#25d366;color:#0b2f18}
 .btn.s{background:#fff;color:var(--forest);border-color:var(--line)}
 .btn:hover{filter:brightness(1.08)}
+/* Barra fija del celular: el boton de WhatsApp quedaba debajo de toda la
+   descripcion y el visitante no lo veia al entrar. */
+.barra{display:none}
+@media (max-width:700px){
+  .barra{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--paper,#fbf8f1);box-shadow:0 -4px 18px rgba(22,53,42,.18)}
+  .barra .btn{flex:1;text-align:center;padding:12px 10px}
+  body:has(.barra){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media print{.barra{display:none}}
 dl.datos{margin:30px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line);
  border-radius:var(--r);display:grid;grid-template-columns:auto 1fr;gap:12px 20px}
 dl.datos dt{font-weight:700;color:var(--forest);font-size:14px;letter-spacing:.04em;
@@ -264,9 +275,10 @@ ol.paradas h3 a:hover{text-decoration:underline}
     <div class="acciones">
       <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.299372,-72.495055" target="_blank" rel="noopener" data-medir="ruta:centro-de-salud">Cómo llegar</a>
       
-      
       <a class="btn s" href="/?mapa=centro-de-salud&amp;lang=es">Verlo en el mapa</a>
     </div>
+
+    
 
     <dl class="datos">
       <dt>Horario</dt><dd>Urgencias 24 horas, todos los días · Citas: odontología lunes a viernes 9:00 – 10:00 a. m.; medicina general lunes a viernes 10:00 – 11:00 a. m. <span class="est-hora" data-horas='[&quot;24h&quot;]' hidden></span></dd>

@@ -2678,3 +2678,8 @@ footer .solo-es{background:transparent;border-color:rgba(255,255,255,.28);color:
 /* v222 · globo del mapa ilustrado: dos enlaces, uno debajo del otro */
 #map-ilustrado .map-pop a{display:flex;align-items:center;min-height:36px;margin-top:4px}
 #map-ilustrado .map-pop a svg{width:18px;height:18px;flex:none}
+
+/* v223 · tarjeta con cuatro botones o más (el del guía se sumó): en dos filas,
+   para que «WhatsApp» no se salga de su botón */
+.pc-actions:has(.pc-btn ~ .pc-btn ~ .pc-btn ~ .pc-btn){flex-wrap:wrap}
+.pc-actions:has(.pc-btn ~ .pc-btn ~ .pc-btn ~ .pc-btn) .pc-btn{flex:1 1 38%;min-width:0;white-space:nowrap}

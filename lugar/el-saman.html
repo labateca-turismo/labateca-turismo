@@ -96,6 +96,17 @@ h1{font:700 clamp(30px,6vw,44px)/1.12 Fraunces,Georgia,serif;color:var(--forest)
 .btn.w{background:#25d366;color:#0b2f18}
 .btn.s{background:#fff;color:var(--forest);border-color:var(--line)}
 .btn:hover{filter:brightness(1.08)}
+/* Barra fija del celular: el boton de WhatsApp quedaba debajo de toda la
+   descripcion y el visitante no lo veia al entrar. */
+.barra{display:none}
+@media (max-width:700px){
+  .barra{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--paper,#fbf8f1);box-shadow:0 -4px 18px rgba(22,53,42,.18)}
+  .barra .btn{flex:1;text-align:center;padding:12px 10px}
+  body:has(.barra){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media print{.barra{display:none}}
 dl.datos{margin:30px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line);
  border-radius:var(--r);display:grid;grid-template-columns:auto 1fr;gap:12px 20px}
 dl.datos dt{font-weight:700;color:var(--forest);font-size:14px;letter-spacing:.04em;
@@ -263,16 +274,19 @@ ol.paradas h3 a:hover{text-decoration:underline}
 
     <div class="acciones">
       <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener" data-medir="ruta:el-saman">Cómo llegar</a>
-      
+      <a class="btn w" href="https://wa.me/573212737469?text=Hola%2C%20lo%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca.%20Quisiera%20orientaci%C3%B3n%20para%20visitar%20El%20Sam%C3%A1n." target="_blank" rel="noopener" data-medir="whatsapp:guia-local">WhatsApp del guía</a>
       
       
     </div>
+
+    <div class="barra"><a class="btn w" href="https://wa.me/573212737469?text=Hola%2C%20lo%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca.%20Quisiera%20orientaci%C3%B3n%20para%20visitar%20El%20Sam%C3%A1n." target="_blank" rel="noopener" data-medir="whatsapp:guia-local">WhatsApp del guía</a><a class="btn p" href="https://www.google.com/maps/search/?api=1&query=7.276603,-72.486316" target="_blank" rel="noopener" data-medir="ruta:el-saman">Cómo llegar</a></div>
 
     <dl class="datos">
       <dt>Horario</dt><dd>Visita durante el día</dd>
       <dt>Dónde está</dt><dd>~2,7 km del pueblo</dd>
       <dt>Acceso</dt><dd>Acceso fácil</dd>
       <dt>Cómo llegar</dt><dd>A unos 2,7 km al sursureste del casco urbano, a la orilla de la vía y junto al puente. Se ve desde el carro: es el árbol más grande del sector y no hay cómo confundirlo.</dd>
+      <dt>Guía local</dt><dd><a href="https://wa.me/573212737469?text=Hola%2C%20lo%20contacto%20desde%20la%20gu%C3%ADa%20tur%C3%ADstica%20de%20Labateca.%20Quisiera%20orientaci%C3%B3n%20para%20visitar%20El%20Sam%C3%A1n." rel="noopener" data-medir="whatsapp:guia-local">+57 321 273 7469</a></dd>
     </dl>
     <script src="/horario.js" defer></script>
 
