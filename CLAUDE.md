@@ -1167,6 +1167,22 @@ implementación vale más que leer el código mirando.**
   `gen_afiche_lugar.py` lo resuelve remuestreando a mano: mira el centro de
   cada módulo y vuelve a pintarlo a tamaño entero.
 
+### Cada ficha lleva su propio código QR (v224)
+
+`gen_seo.js` pinta al final de cada ficha (`/lugar/<id>` y
+`/en/place/<id>`) un bloque `.qr-ficha` con el QR de **esa misma URL**,
+hecho con `qr-encoder.js` en el momento de generar (SVG en línea, sin
+imágenes ni scripts nuevos, así que la CSP no se toca). Sirve para que un
+visitante pase la ficha a otro celular o la guarde con una captura.
+
+Verificado al publicar: se dibujaron los 232 SVG a PNG y se leyeron con
+`zxingcpp`; 232 de 232 abren su propia ficha. Si se cambia el codificador,
+**repetir esa prueba sobre todas las fichas**, no sobre una (ver v221).
+
+Los afiches impresos de Canva apuntan a la misma URL `/lugar/<id>`: si un
+`id` cambia, el afiche impreso queda roto. **No renombrar ids de lugares que
+ya tienen afiche.**
+
 ### La etiqueta de una fila no es una bandera (v220)
 
 `gen_seo.js` decidía si escapar cada celda del `<dl>` **olfateando la
