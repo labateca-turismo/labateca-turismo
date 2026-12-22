@@ -947,7 +947,7 @@ function renderDrawer(){
       <span class="route-num">${idx+1}</span>
       ${thumb}
       <span style="flex:1;min-width:0"><b>${escHtml(placeName(p))}</b><span>${meta}</span></span>
-      <button class="rm" onclick="toggleRoute('${escJs(p.id)}')" aria-label="Quitar">
+      <button class="rm" onclick="toggleRoute('${escJs(p.id)}')" aria-label="${lang==='es'?'Quitar':'Remove'}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>`;
@@ -961,7 +961,7 @@ function renderDrawer(){
   const puntos=[`${CONFIG.townCoords.lat},${CONFIG.townCoords.lng}`]
     .concat(route.map(id=>PLACES.find(x=>x.id===id))
                  .filter(p=>p&&p.lat!=null&&p.lng!=null)
-                 .map(p=>`${p.lat},${p.lng}`));
+                 .map(p=>p.trailhead?`${p.trailhead.lat},${p.trailhead.lng}`:`${p.lat},${p.lng}`));
   /* Quitar puntos repetidos seguidos: el Parque Principal tiene las mismas
      coordenadas que el punto de partida, así que la Ruta del pueblo de
      indios mandaba a Google el mismo punto dos veces y le pintaba un primer
@@ -1006,13 +1006,13 @@ function closeDrawer(){
    ============================================================ */
 function sharePlace(id){
   const p=PLACES.find(x=>x.id===id); if(!p) return;
-  /* Se comparte la ficha propia (/lugar/<id>), no el modal (?lugar=<id>).
+  /* Se comparte la ficha propia, en el idioma activo (/lugar/<id> o /en/place/<id>), no el modal (?lugar=<id>).
      Dos razones: WhatsApp y Facebook leen las etiquetas Open Graph de esa
      pagina, asi que la vista previa sale con LA foto y el texto de ESE
      lugar en vez de la portada generica del sitio; y el enlace que la
      gente reenvia apunta a una URL que los buscadores si indexan.
      Los carteles QR ya impresos usan ?lugar= y siguen funcionando. */
-  const url=`${location.origin}/lugar/${encodeURIComponent(id)}`;
+  const url=location.origin+rutaFicha(id);
   const text=`${placeName(p)} — Labateca · Volcanes de Dios`;
   if(navigator.share){
     navigator.share({title:text,text,url}).catch(()=>{});
@@ -1131,7 +1131,7 @@ async function loadReviews(id){
       const stars='★'.repeat(rv.rating)+'☆'.repeat(5-rv.rating);
       const safeName=rv.name.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
       const safeComment=rv.comment.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-      const safePhoto=(typeof rv.photo==='string'&&rv.photo.startsWith('https://res.cloudinary.com/'))?rv.photo:'';
+      const safePhoto=/^https:\/\/res\.cloudinary\.com\/[\w.\/,%~:-]+$/.test(rv.photo||'')?rv.photo:'';
       const img=safePhoto?`<a href="${safePhoto}" target="_blank" rel="noopener noreferrer" aria-label="${lang==='es'?'Ver foto de '+safeName+' en grande':'View photo by '+safeName+' full size'}"><img src="${safePhoto}" alt="${lang==='es'?'Foto de la visita de '+safeName:'Visit photo by '+safeName}" loading="lazy"></a>`:'';
       const d=new Date(rv.created_at).toLocaleDateString(lang==='es'?'es-CO':'en-US',{year:'numeric',month:'short'});
       return `<div class="rv-item">
@@ -1403,6 +1403,9 @@ function setLang(l){
   applyI18n(); renderFilters(); renderPlaces(); renderGallery(); renderDrawer(); renderRutas();
   marcarSoloES(); enrutarGemelas();      // la marca «ES» se repinta: applyI18n la borra
   wireGuia();   // el mensaje que va precargado en WhatsApp cambia de idioma
+  if(document.getElementById('wIcon')) paintWeather();
+  if(document.getElementById('eventosGrid')) loadEventos();
+  if(document.getElementById('guiasGrid')) loadGuias();
 }
 
 /* ============================================================
@@ -1437,9 +1440,12 @@ const WCODE={
   2:{e:"⛅",es:"Parcialmente nublado",en:"Partly cloudy"},3:{e:"☁️",es:"Nublado",en:"Cloudy"},
   45:{e:"🌫️",es:"Neblina",en:"Fog"},48:{e:"🌫️",es:"Neblina",en:"Fog"},
   51:{e:"🌦️",es:"Llovizna",en:"Drizzle"},53:{e:"🌦️",es:"Llovizna",en:"Drizzle"},55:{e:"🌦️",es:"Llovizna",en:"Drizzle"},
+  56:{e:"🌦️",es:"Llovizna helada",en:"Freezing drizzle"},57:{e:"🌦️",es:"Llovizna helada",en:"Freezing drizzle"},
   61:{e:"🌧️",es:"Lluvia ligera",en:"Light rain"},63:{e:"🌧️",es:"Lluvia",en:"Rain"},65:{e:"🌧️",es:"Lluvia fuerte",en:"Heavy rain"},
+  66:{e:"🌧️",es:"Lluvia helada",en:"Freezing rain"},67:{e:"🌧️",es:"Lluvia helada",en:"Freezing rain"},
   80:{e:"🌧️",es:"Chubascos",en:"Showers"},81:{e:"🌧️",es:"Chubascos",en:"Showers"},82:{e:"⛈️",es:"Chubascos fuertes",en:"Heavy showers"},
-  95:{e:"⛈️",es:"Tormenta",en:"Thunderstorm"},96:{e:"⛈️",es:"Tormenta",en:"Thunderstorm"}
+  95:{e:"⛈️",es:"Tormenta",en:"Thunderstorm"},96:{e:"⛈️",es:"Tormenta",en:"Thunderstorm"},
+  99:{e:"⛈️",es:"Tormenta con granizo",en:"Thunderstorm with hail"}
 };
 let lastWeather=null;
 /* Clima con doble proveedor: Open-Meteo (principal) y MET Norway (respaldo).
@@ -1579,6 +1585,8 @@ function _horasOpenMeteo(d){
   }
   return out;
 }
+/* met.no entrega las horas en UTC y Colombia va cinco horas atrás. */
+function _aBogota(iso){ return new Date(Date.parse(iso)-5*3600e3).toISOString().slice(0,16); }
 /* met.no ya viene ordenado por hora: se toman las 12 primeras. */
 function _horasMetNo(d){
   const ts=((d.properties||{}).timeseries)||[];
@@ -1586,18 +1594,18 @@ function _horasMetNo(d){
     const n1=(p.data&&p.data.next_1_hours)||{};
     const det=n1.details||{};
     const sym=((n1.summary||{}).symbol_code||"").split("_")[0];
-    return { iso:p.time.slice(0,16),
+    return { iso:_aBogota(p.time),
              prob:Math.round(det.probability_of_precipitation??0),
              mm:+((det.precipitation_amount??0)).toFixed(1),
              code:METNO_WMO[sym]??0 };
   });
 }
 function _mmHoyMetNo(d){
-  const hoy=new Date().toISOString().slice(0,10);
+  const hoy=_aBogota(new Date().toISOString()).slice(0,10);
   const ts=((d.properties||{}).timeseries)||[];
   let s=0;
   ts.slice(0,24).forEach(p=>{
-    if(p.time.slice(0,10)!==hoy) return;
+    if(_aBogota(p.time).slice(0,10)!==hoy) return;
     const det=(((p.data||{}).next_1_hours||{}).details)||{};
     s+=det.precipitation_amount||0;
   });
@@ -2207,7 +2215,8 @@ function pintarLugaresFuera() {
   cont.innerHTML =
     `<span class="map-fuera-tit">${t('map_il_fuera')}</span>` +
     fuera.map(({ p, km }) => {
-      const g = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+      const o = p.trailhead || p;   // donde empieza el camino, igual que «Cómo llegar»
+      const g = `https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`;
       const d = km < 1 ? Math.round(km * 1000) + ' m'
                        : (lang === 'es' ? km.toFixed(1).replace('.', ',') : km.toFixed(1)) + ' km';
       return `<a class="map-fuera-chip" href="${g}" target="_blank" rel="noopener noreferrer"
@@ -2348,7 +2357,17 @@ function paintLightbox() {
       img.id      = 'lbImg';
       img.className = 'loading';
       img.alt     = tapada ? t('lb_aviso_tit') : placeName(p);
-      img.onload  = () => img.classList.remove('loading');
+      img.onload  = () => {
+        img.classList.remove('loading');
+        /* Primero la de 1.600, que abre rápido; luego, la de 2.400 para quien
+           amplía. Solo si el original da para más (si no llegó a 1.600 es que
+           no hay más) y si la conexión no es lenta ni pide ahorrar datos. */
+        const red = navigator.connection || {};
+        if (tapada || img.naturalWidth < 1600 || red.saveData || /2g|3g/.test(red.effectiveType || '')) return;
+        const hd = new Image();
+        hd.onload = () => { if (img.isConnected) { img.onload = null; img.src = hd.src; } };
+        hd.src = cldUrl(fotos[_lbIdx], 'w_2400,c_limit,f_auto,q_auto:good');
+      };
       img.src     = url;
       media.innerHTML = '';
       media.appendChild(img);
@@ -2635,7 +2654,7 @@ function generatePDF() {
         // Recomendación
         if (rec) {
           setFont('bold', 8, GOLD.map(v => Math.max(0, v - 30)));
-          doc.text('💡 ' + (lang === 'es' ? 'Tip:' : 'Tip:'), ML + 16, y);
+          doc.text(lang === 'es' ? 'Consejo:' : 'Tip:', ML + 16, y);
           y += 4.5;
           setFont('normal', 8.5, INK_MUT);
           y = addWrappedText(rec, ML + 16, y, CW - 16, 4.2);
@@ -2712,7 +2731,7 @@ const _SYN = {
   trago:['bar','cerveza','estadero'], rumba:['bar','estadero','billar'], fiesta:['bar','estadero','billar'],
   tomar:['bar','cerveza','bebidas'], cerveza:['cerveza','bar','estadero'],
   mercado:['supermercado','viveres','tienda','granero'], compras:['tienda','supermercado','comercio'],
-  mercar:['supermercado','viveres','tienda'], verduras:['verduras','frutas'],
+  verduras:['verduras','frutas'],
   plata:['banco','corresponsal','cajero'], efectivo:['cajero','banco','corresponsal'],
   retiro:['cajero','banco','corresponsal'], retirar:['cajero','banco','corresponsal'],
   banco:['banco','corresponsal','cajero'], giro:['giros','supergiros','corresponsal'],

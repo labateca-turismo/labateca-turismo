@@ -8,8 +8,8 @@ Bilingüe español/inglés. Sin frameworks, sin bundler, sin paso de compilació
 > corregirlo**. Estuvo desactualizado desde junio hasta el 2 de septiembre de
 > 2026 y en ese lapso hizo más daño que bien.
 
-**Estado al 16 de diciembre de 2026 (v223):** 116 lugares · 627 fotos ·
-6 rutas temáticas · 12 conductores · 2 videos · 305 páginas HTML · 299 URLs
+**Estado al 21 de diciembre de 2026 (v225):** 116 lugares · 627 fotos ·
+6 rutas temáticas · 12 conductores · 2 videos · 306 páginas HTML · 298 URLs
 en el sitemap. **7 fichas pendientes**, todas de naturaleza. Desde la v220 las
 244 páginas de aterrizaje miden contactos y 92 lugares declaran su horario en
 schema.org.
@@ -142,7 +142,7 @@ Opcionales: `telFijo`, `correo`, `track`, `trailhead`, `wikiloc`, `fotosAviso`,
   `node gen_mapa.js && node pines_mapa.js`.
 - **`mapaFuera: true`** = el lugar tiene `lat`/`lng` de verdad pero **cae
   fuera del lienzo**, que cubre 1.200 × 1.050 m alrededor del casco. Lo pone
-  y lo quita `pines_mapa.js`; **no se edita a mano**. Hoy son once, y la
+  y lo quita `pines_mapa.js`; **no se edita a mano**. Hoy son doce, y la
   página los lista debajo del mapa con su distancia real.
 - **`telefono` es opcional.** La Personería tachó la casilla del teléfono en su
   formato y su ficha va sin él: `gen_seo.js` simplemente no pinta la fila de
@@ -248,7 +248,7 @@ Los textos de interfaz llevan `data-i18n` (o `-ph` / `-aria`) y viven en
 ### Qué es bilingüe de verdad y qué no
 
 - **Sí:** `index.html` (159 claves) y `lugares.html` (60). Con `?lang=en`
-  salen enteras en inglés. Las 111 fichas, las 6 categorías y las 6 rutas
+  salen enteras en inglés. Las 116 fichas, las 6 categorías y las 6 rutas
   tienen su gemela en `/en/`. **Cinco páginas de prosa tienen gemela
   traducida a mano**: `/transporte` → `/en/transport` (v191); en la **v204**
   `/viva` → `/en/living`, `/privacidad` → `/en/privacy` y `/terminos` →
@@ -892,6 +892,20 @@ Tres cosas, en orden de impacto:
    de 1.600 px de ancho, y la-pena-03 (540 px) salía inflada casi al triple.
    Hasta la v214 el visor lo hacía así; en la v215 lleva `c_limit`.
 
+### 136 fotos cambiadas por su original (v225, 22 dic 2026)
+
+Las que medían 720x1280 venían de WhatsApp; el original estaba en el celular y
+ahora vive en `C:\rafa\FOTOS_CELULAR\2026`. Entraron con **sufijo `-hd`**
+(`labateca/cascada-lirgua-02-hd`), a 2.400 px, sin EXIF y sin tocar el orden ni
+los pies. Las viejas siguen en Cloudinary sin que nadie las use. Quedan **144
+fotos pequeñas** cuyo original no apareció.
+
+**Al subir la calidad se empieza a leer lo que antes era mancha.** Cinco llevan
+difuminado propio y no se deben reponer desde el original sin repetirlo:
+`supermercado-campesino-05` (clientes en la pantalla de las cámaras),
+`frikarnes-02` y `-03` (QR de pago; en la 03 también un cuaderno),
+`americana-carnes-01` (cuaderno) y `sonia-villamizar-02` (tarjeta personal).
+
 ### Las fotos de las fichas salían recortadas y borrosas (v215)
 
 José lo vio así: *«las fotos se ven desenfocadas, y no se ven completas»*.
@@ -1182,6 +1196,30 @@ Verificado al publicar: se dibujaron los 232 SVG a PNG y se leyeron con
 Los afiches impresos de Canva apuntan a la misma URL `/lugar/<id>`: si un
 `id` cambia, el afiche impreso queda roto. **No renombrar ids de lugares que
 ya tienen afiche.**
+
+### Auditoría completa (v225, 21 dic 2026)
+
+El informe está en `documentos/AUDITORIA-2026-12-21.md`. Lo que conviene no
+volver a romper:
+
+- **El teléfono se copia del formato firmado, cifra por cifra.** Son Delicias
+  estuvo desde el 18 de agosto con 315 290 8856 cuando su formato dice
+  **311 529 0856**; el error pasó a la ficha, al chat y al afiche.
+- **`worker-cms-auth.js` ya no usa `'*'`**: el token de GitHub se entrega solo a
+  los orígenes de `ALLOWED_SITES`. `worker-reviews.js` valida la foto con
+  `PHOTO_RE` y borra la IP pasado un día. **Los dos se pegan a mano en
+  Cloudflare**: mientras no se peguen, en producción sigue lo anterior.
+- **El velo del menú móvil usa la clase `open`**, no `show`.
+- **`trailhead` manda** en todo enlace a Google Maps: tarjeta, «Mi ruta» y la
+  lista de lugares fuera del mapa.
+- **La foto ampliada carga en dos pasos**: 1.600 y luego 2.400 si el original
+  da y la conexión no es lenta. 278 de las 627 fotos llegaron por WhatsApp a
+  1.600 px o menos y no hay original mayor: pedir las nuevas «como documento».
+- **met.no entrega UTC**; `_aBogota()` lo pasa a hora de Colombia.
+- **Los horarios de bus están dos veces**: en `data/conductores.json` y,
+  resumidos, en `data/guia.json` para el chat. Se cambian juntos.
+- `404.html` lo sirve Cloudflare por `not_found_handling` en `wrangler.toml`;
+  el servidor local de Python no lo muestra.
 
 ### La etiqueta de una fila no es una bandera (v220)
 

@@ -22,7 +22,9 @@ const ALLOWED_ORIGINS = [
 const MAX_NAME = 60;
 const MAX_COMMENT = 600;
 const PLACE_RE = /^[a-z0-9-]{2,60}$/;
-const PHOTO_PREFIX = 'https://res.cloudinary.com/dwotodtoa/';
+/* Solo caracteres de una URL de Cloudinary: con startsWith bastaba empezar
+   bien para colar comillas y HTML en la página que pinta la foto. */
+const PHOTO_RE = /^https:\/\/res\.cloudinary\.com\/dwotodtoa\/[\w.\/,%~:-]{1,400}$/;
 const RATE_LIMIT = 5; // reseñas por IP por hora
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS reviews (
@@ -132,13 +134,16 @@ export default {
       if (!PLACE_RE.test(place)) return json({ ok: false, error: 'Bad place' }, 400, cors);
       if (!name || !comment) return json({ ok: false, error: 'Missing fields' }, 400, cors);
       if (!(rating >= 1 && rating <= 5)) return json({ ok: false, error: 'Bad rating' }, 400, cors);
-      if (photo && !photo.startsWith(PHOTO_PREFIX)) photo = '';
+      if (photo && !PHOTO_RE.test(photo)) photo = '';
 
       const ip = request.headers.get('CF-Connecting-IP') || '';
       const { results: recent } = await env.DB
         .prepare("SELECT COUNT(*) AS n FROM reviews WHERE ip = ? AND created_at > datetime('now','-1 hour')")
         .bind(ip).all();
       if (recent[0].n >= RATE_LIMIT) return json({ ok: false, error: 'Too many reviews, try later' }, 429, cors);
+
+      /* La IP solo sirve para el límite por hora: pasado un día se borra. */
+      await env.DB.prepare("UPDATE reviews SET ip = '' WHERE ip <> '' AND created_at < datetime('now','-1 day')").run();
 
       await env.DB
         .prepare('INSERT INTO reviews (place, name, rating, comment, photo, lang, ip) VALUES (?,?,?,?,?,?,?)')

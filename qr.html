@@ -179,6 +179,8 @@ body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:#f0ebe0;color:
     <button class="filter-btn" data-cat="cultura"     onclick="setFilter('cultura',this)"     style="--c:#8b3a1a">Cultura</button>
     <button class="filter-btn" data-cat="gastronomia" onclick="setFilter('gastronomia',this)" style="--c:#7a5c1e">Gastronomía</button>
     <button class="filter-btn" data-cat="hospedaje"   onclick="setFilter('hospedaje',this)"   style="--c:#1a3a5c">Hospedaje</button>
+    <button class="filter-btn" data-cat="comercio"    onclick="setFilter('comercio',this)"    style="--c:#8a5a9c">Comercio</button>
+    <button class="filter-btn" data-cat="servicios"   onclick="setFilter('servicios',this)"   style="--c:#3d5a80">Servicios</button>
   </div>
 
   <span class="ctrl-label" style="margin-left:8px">Tamaño:</span>
@@ -209,14 +211,18 @@ const CAT_LABELS = {
   naturaleza:  'Naturaleza',
   cultura:     'Cultura',
   gastronomia: 'Gastronomía',
-  hospedaje:   'Hospedaje'
+  hospedaje:   'Hospedaje',
+  comercio:    'Comercio',
+  servicios:   'Servicios'
 };
 
 const CAT_COLORS = {
   naturaleza:  '#1f4a39',
   cultura:     '#8b3a1a',
   gastronomia: '#7a5c1e',
-  hospedaje:   '#1a3a5c'
+  hospedaje:   '#1a3a5c',
+  comercio:    '#8a5a9c',
+  servicios:   '#3d5a80'
 };
 
 // ── Estado ────────────────────────────────────────────────

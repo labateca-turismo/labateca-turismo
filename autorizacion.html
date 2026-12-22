@@ -83,28 +83,28 @@
 
   <h2>1. Datos del colaborador (titular)</h2>
   <div class="row">
-    <div class="field"><label>Nombre completo</label><input type="text" placeholder="Nombre y apellidos" /></div>
-    <div class="field"><label>Cédula de ciudadanía N.°</label><input type="text" placeholder="C.C." /></div>
+    <div class="field"><label for="au1">Nombre completo</label><input id="au1" type="text" placeholder="Nombre y apellidos" /></div>
+    <div class="field"><label for="au2">Cédula de ciudadanía N.°</label><input id="au2" type="text" placeholder="C.C." /></div>
   </div>
   <div class="row">
-    <div class="field"><label>Nombre del negocio / servicio</label><input type="text" placeholder="Ej.: Restaurante La Montaña" /></div>
-    <div class="field"><label>Rol</label><input type="text" placeholder="Propietario, guía, administrador…" /></div>
+    <div class="field"><label for="au3">Nombre del negocio / servicio</label><input id="au3" type="text" placeholder="Ej.: Restaurante La Montaña" /></div>
+    <div class="field"><label for="au4">Rol</label><input id="au4" type="text" placeholder="Propietario, guía, administrador…" /></div>
   </div>
   <div class="row">
-    <div class="field"><label>Teléfono / WhatsApp</label><input type="text" placeholder="+57 …" /></div>
-    <div class="field"><label>Dirección (la escribe el colaborador)</label><input type="text" placeholder="Ej.: Calle 3 # 4-21, barrio…" /></div>
+    <div class="field"><label for="au5">Teléfono / WhatsApp</label><input id="au5" type="text" placeholder="+57 …" /></div>
+    <div class="field"><label for="au6">Dirección (la escribe el colaborador)</label><input id="au6" type="text" placeholder="Ej.: Calle 3 # 4-21, barrio…" /></div>
   </div>
-  <div class="field"><label>Ubicación en Google Maps <span style="font-weight:400;color:var(--mut)">— la completa el equipo de Labateca con el pin del establecimiento</span></label><input type="text" placeholder="Enlace de Google Maps (Compartir → copiar enlace)" /></div>
+  <div class="field"><label for="au7">Ubicación en Google Maps <span style="font-weight:400;color:var(--mut)">— la completa el equipo de Labateca con el pin del establecimiento</span></label><input id="au7" type="text" placeholder="Enlace de Google Maps (Compartir → copiar enlace)" /></div>
 
   <h2>2. Información que autorizo publicar</h2>
   <p>Marca lo que deseas que aparezca en la guía (web, aplicación y redes sociales del proyecto):</p>
   <ul class="checks">
-    <li><input type="checkbox" /> <span>Nombre del negocio y/o de la persona</span></li>
-    <li><input type="checkbox" /> <span>Teléfono / WhatsApp de contacto</span></li>
-    <li><input type="checkbox" /> <span>Dirección y ubicación en el mapa del establecimiento</span></li>
-    <li><input type="checkbox" /> <span>Descripción del servicio, horarios y precios de referencia</span></li>
-    <li><input type="checkbox" /> <span><strong>Fotografías</strong> del establecimiento, productos o servicios</span></li>
-    <li><input type="checkbox" /> <span><strong>Fotografías de mi persona</strong> (uso de imagen)</span></li>
+    <li><input type="checkbox" aria-label="Nombre del negocio y/o de la persona" /> <span>Nombre del negocio y/o de la persona</span></li>
+    <li><input type="checkbox" aria-label="Teléfono / WhatsApp de contacto" /> <span>Teléfono / WhatsApp de contacto</span></li>
+    <li><input type="checkbox" aria-label="Dirección y ubicación en el mapa del establecimiento" /> <span>Dirección y ubicación en el mapa del establecimiento</span></li>
+    <li><input type="checkbox" aria-label="Descripción del servicio, horarios y precios de referencia" /> <span>Descripción del servicio, horarios y precios de referencia</span></li>
+    <li><input type="checkbox" aria-label="Fotografías del establecimiento, productos o servicios" /> <span><strong>Fotografías</strong> del establecimiento, productos o servicios</span></li>
+    <li><input type="checkbox" aria-label="Fotografías de mi persona (uso de imagen)" /> <span><strong>Fotografías de mi persona</strong> (uso de imagen)</span></li>
   </ul>
 
   <h2>3. Declaración y autorización</h2>

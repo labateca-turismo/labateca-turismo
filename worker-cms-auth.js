@@ -23,17 +23,21 @@ function html(body, status = 200) {
   });
 }
 
+/* El token solo se entrega al panel del sitio. Con '*' lo recibía cualquier
+   página que abriera esta ventana mientras la sesión de GitHub seguía viva. */
+const ORIGENES = ALLOWED_SITES.map(s => (s.startsWith('localhost') ? 'http://' : 'https://') + s);
+
 /* Página que devuelve el resultado al CMS (protocolo Decap/Sveltia via postMessage) */
 function callbackPage(provider, payload, ok) {
   const state = ok ? 'success' : 'error';
-  const content = JSON.stringify(payload);
+  const mensaje = JSON.stringify(`authorization:${provider}:${state}:${JSON.stringify(payload)}`).replace(/</g, '\\u003c');
   return html(`<!doctype html><html><body><script>
 (function () {
-  function receiveMessage() {
-    window.opener.postMessage(
-      'authorization:${provider}:${state}:${content.replace(/[\\\\']/g, '\\\\$&')}',
-      '*'
-    );
+  if (!window.opener) return;
+  var origenes = ${JSON.stringify(ORIGENES)};
+  function receiveMessage(e) {
+    if (origenes.indexOf(e.origin) === -1) return;
+    window.opener.postMessage(${mensaje}, e.origin);
     window.removeEventListener('message', receiveMessage, false);
   }
   window.addEventListener('message', receiveMessage, false);

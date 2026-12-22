@@ -85,7 +85,9 @@
         <label>Categoría <span class="req">*</span></label>
         <select id="categoria" required>
           <option value="">Elige una…</option>
-          <option value="gastronomia">Gastronomía (restaurante, tienda, café…)</option>
+          <option value="gastronomia">Gastronomía (restaurante, café, panadería…)</option>
+          <option value="comercio">Comercio (tienda, droguería, ropa…)</option>
+          <option value="servicios">Servicios (taller, oficina, salud…)</option>
           <option value="hospedaje">Hospedaje (hotel, finca, posada…)</option>
           <option value="naturaleza">Naturaleza (cascada, mirador, sendero…)</option>
           <option value="cultura">Cultura (templo, sitio histórico…)</option>
@@ -139,10 +141,10 @@
     <ul class="checks">
       <li>
         <input type="checkbox" id="consent" />
-        <label for="consent">Autorizo el tratamiento de mis datos e imagen para promover el turismo de Labateca, conforme a la <a href="/privacidad.html" target="_blank">Ley 1581 de 2012 y la Política de Datos</a>. Declaro que las fotos son mías o tengo permiso para usarlas, y que <strong>no incluyen menores ni terceros identificables</strong> sin su consentimiento. Sé que esta autorización es voluntaria y puedo revocarla. <span class="req">*</span></label>
+        <label for="consent">Autorizo el tratamiento de mis datos e imagen para promover el turismo de Labateca, conforme a la <a href="/privacidad.html" target="_blank" rel="noopener">Ley 1581 de 2012 y la Política de Datos</a>. Declaro que las fotos son mías o tengo permiso para usarlas, y que <strong>no incluyen menores ni terceros identificables</strong> sin su consentimiento. Sé que esta autorización es voluntaria y puedo revocarla. <span class="req">*</span></label>
       </li>
     </ul>
-    <p style="font-size:.88rem;color:var(--mut)">Para negocios, además puedes firmar el <a href="/autorizacion.html" target="_blank">formato de autorización</a> y enviárnoslo. Así queda constancia formal.</p>
+    <p style="font-size:.88rem;color:var(--mut)">Para negocios, además puedes firmar el <a href="/autorizacion.html" target="_blank" rel="noopener">formato de autorización</a> y enviárnoslo. Así queda constancia formal.</p>
 
     <button type="submit" class="submit" id="submitBtn">📨 Enviar propuesta</button>
     <div class="msg" id="msg"></div>
@@ -243,7 +245,7 @@
     if(fotos.some(function(f){ return f.status==='up'; })){ flash('Espera a que terminen de subir las fotos…'); return; }
 
     var links = fotos.filter(function(f){ return f.status==='done'; }).map(function(f){ return f.url; });
-    var catLabel = {gastronomia:'Gastronomía',hospedaje:'Hospedaje',naturaleza:'Naturaleza',cultura:'Cultura'}[categoria]||categoria;
+    var catLabel = {gastronomia:'Gastronomía',hospedaje:'Hospedaje',naturaleza:'Naturaleza',cultura:'Cultura',comercio:'Comercio',servicios:'Servicios'}[categoria]||categoria;
 
     var lines = [];
     lines.push('*NUEVA PROPUESTA DE LUGAR — Guía de Labateca*');

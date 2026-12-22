@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" /></noscript>
 
-<link rel="stylesheet" href="/styles.css?v=224">
+<link rel="stylesheet" href="/styles.css?v=225">
 
 <script type="application/ld+json">
 {
@@ -302,7 +302,7 @@
     <p class="pb-sub">Esta sección apenas empieza. Labateca tiene músicos, maestros,
     artesanos, deportistas y gente que se fue lejos y sigue nombrando al pueblo. Los vamos
     a ir sumando uno por uno, y cada uno entra solo si él mismo —o su familia— lo autoriza.
-    Así se ha hecho con los 70 lugares de la guía y así se hará aquí.</p>
+    Así se ha hecho con los lugares de la guía y así se hará aquí.</p>
 
     <div class="vv-invita">
       <p><strong>¿Conoce a alguien que deba estar en esta página?</strong> Puede ser un
@@ -406,14 +406,14 @@ function toggleMenu(){
       h = document.getElementById('hamburger'),
       o = document.getElementById('navOverlay');
   var abierto = l.classList.toggle('open');
-  if (o) o.classList.toggle('show', abierto);
+  if (o) o.classList.toggle('open', abierto);
   if (h) h.setAttribute('aria-expanded', abierto ? 'true' : 'false');
   document.body.style.overflow = abierto ? 'hidden' : '';
 }
 /* Desde la v204 esta pagina SI tiene gemela traducida, asi que el boton EN
    lleva a ella y no a la portada. Antes mandaba a /?lang=en porque fingir
    una traduccion que no existia era peor que redirigir. */
-function setLang(l){ location.href = l === 'en' ? '/en/living' : '/?lang=es'; }
+function setLang(l){ if (l === 'en') location.href = '/en/living'; }
 </script>
 
 <!-- Cloudflare Web Analytics (panel privado, sin cookies, no rastrea personas) -->
