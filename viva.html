@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" /></noscript>
 
-<link rel="stylesheet" href="/styles.css?v=225">
+<link rel="stylesheet" href="/styles.css?v=226">
 
 <script type="application/ld+json">
 {
@@ -355,7 +355,9 @@ if ('serviceWorker' in navigator) {
       return '<li class="vv-cal-item">'
            +   '<span class="vv-cal-fecha">' + esc((ev.fecha||{}).es) + '</span>'
            +   '<div><h3>' + esc((ev.nombre||{}).es) + '</h3>'
-           +   '<p>' + esc((ev.desc||{}).es) + '</p></div>'
+           +   '<p>' + esc((ev.desc||{}).es) + '</p>'
+           +   (ev.nota ? '<p class="ev-nota">' + esc(ev.nota.es) + '</p>' : '')
+           +   (ev.viaje ? '<p class="ev-viaje"><a href="/categoria/donde-dormir">Dónde dormir</a> · <a href="/transporte">Cómo llegar</a></p>' : '') + '</div>'
            + '</li>';
     }).join('');
   }).catch(function(e){ console.warn('[Labateca] eventos.json:', e.message); });

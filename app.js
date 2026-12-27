@@ -291,6 +291,7 @@ const I18N = {
     hero_tag:"Donde la montaña guarda volcanes de Dios",
     hero_lead:"Cascadas que caen por la garganta entre dos montañas, café de altura y 2.000 hectáreas de Páramo de Santurbán. A tres horas y media de Cúcuta.",
     hero_btn1:"Explorar lugares", hero_btn2:"Ver mapa",
+    at_aria:"Lo básico para tu viaje", at_bus:"Cómo llegar", at_dormir:"Dónde dormir", at_comer:"Dónde comer", at_agua:"Cascadas", at_fiestas:"Fiestas", hl_btn:"Ver todos los buses y su WhatsApp",
     gl_btn:"Comunícate con el guía local",
     gl_title:"¿Prefieres que alguien te acompañe?",
     gl_sub:"Te orienta por WhatsApp: cómo llegar, cómo están los caminos y qué alcanzas a ver hoy.",
@@ -356,13 +357,13 @@ const I18N = {
     fav_add:"Añadir a favoritos:", fav_remove:"Quitar de favoritos:",
     foot_privacy:"Política de privacidad", foot_terms:"Términos de uso",
     hl_eyebrow:"Tu viaje", hl_title:"Cómo llegar a Labateca",
-    hl_sub:"Paso a paso desde las tres ciudades más cercanas. Los horarios y tarifas de bus se confirman en cada terminal.",
+    hl_sub:"Los horarios los dan los propios transportadores y pueden cambiar: confírmalos por WhatsApp antes de viajar.",
     hl_cucuta_t:"Desde Cúcuta",
-    hl_cucuta_d:"Toma un bus o buseta hacia Labateca en la Terminal de Transportes de Cúcuta (ruta por Pamplona o por Toledo, según la empresa). Son ~113 km, entre 3 y 4 horas por carretera de montaña. Pregunta en taquilla por el horario de regreso del mismo día.",
+    hl_cucuta_d:"Son ~113 km, entre 3 y 4 horas por carretera de montaña. Salen de Cúcuta a las 5:00 a. m., 9:20 a. m., 11:30 a. m. y 2:00 p. m. De regreso salen de Labateca a las 5:50 a. m., 1:30 p. m. y 3:15 p. m., que es el último.",
     hl_pamplona_t:"Desde Pamplona",
-    hl_pamplona_d:"Pamplona es el punto intermedio de la ruta. Desde su terminal salen busetas y camionetas hacia Labateca y Toledo. Es el tramo más corto y con los paisajes de páramo más bonitos del recorrido.",
+    hl_pamplona_d:"Es el tramo más corto, entre paisajes de páramo. Salen de Pamplona a las 10:00 a. m., 11:30 a. m., 1:30 p. m. y 2:45 p. m., que es el último. De regreso salen de Labateca a las 5:00 a. m. y 4:15 p. m.",
     hl_buca_t:"Desde Bucaramanga",
-    hl_buca_d:"Toma un bus Bucaramanga → Pamplona (~4 horas) y allí haz el cambio hacia Labateca. Sal temprano: el último transporte del día hacia el municipio suele salir en la tarde.",
+    hl_buca_d:"Toma un bus Bucaramanga → Pamplona (~4 horas) y allí haz el cambio hacia Labateca. Sal temprano: el último bus de Pamplona a Labateca sale a las 2:45 p. m.",
     hl_tip:"💡 Si vienes en carro propio: la vía está pavimentada en su mayoría; tanquea en Pamplona o Cúcuta y descarga el mapa offline antes de salir, hay tramos sin señal.",
     ev_eyebrow:"Calendario", ev_title:"Fiestas y eventos",
     ev_sub:"Las fechas en las que Labateca se viste de fiesta. Planea tu visita para vivirlas.",
@@ -472,6 +473,7 @@ const I18N = {
     hero_tag:"Where the mountains keep God's volcanoes",
     hero_lead:"Waterfalls dropping through the gorge between two mountains, high-altitude coffee and 2,000 hectares of the Santurbán Páramo. Three and a half hours from Cúcuta.",
     hero_btn1:"Explore places", hero_btn2:"View map",
+    at_aria:"Trip basics", at_bus:"Getting here", at_dormir:"Where to stay", at_comer:"Where to eat", at_agua:"Waterfalls", at_fiestas:"Festivals", hl_btn:"See every bus and its WhatsApp",
     gl_btn:"Message the local guide",
     gl_title:"Would you rather go with someone who knows the way?",
     gl_sub:"Answers on WhatsApp: how to get there, what shape the trails are in, and what fits into your day.",
@@ -537,13 +539,13 @@ const I18N = {
     fav_add:"Add to favorites:", fav_remove:"Remove from favorites:",
     foot_privacy:"Privacy policy", foot_terms:"Terms of use",
     hl_eyebrow:"Your trip", hl_title:"How to get to Labateca",
-    hl_sub:"Step by step from the three nearest cities. Bus schedules and fares are confirmed at each terminal.",
+    hl_sub:"Times come from the operators themselves and may change: confirm on WhatsApp before you travel.",
     hl_cucuta_t:"From Cúcuta",
-    hl_cucuta_d:"Take a bus or minibus to Labateca at the Cúcuta Bus Terminal (route via Pamplona or Toledo, depending on the company). It is ~113 km, 3 to 4 hours on a mountain road. Ask at the ticket office about same-day return times.",
+    hl_cucuta_d:"It is ~113 km, 3 to 4 hours on a mountain road. Buses leave Cúcuta at 5:00 a.m., 9:20 a.m., 11:30 a.m. and 2:00 p.m. Going back, they leave Labateca at 5:50 a.m., 1:30 p.m. and 3:15 p.m., which is the last one.",
     hl_pamplona_t:"From Pamplona",
-    hl_pamplona_d:"Pamplona is the midpoint of the route. Minibuses and pickups leave from its terminal to Labateca and Toledo. It is the shortest stretch, with the most beautiful páramo views of the trip.",
+    hl_pamplona_d:"The shortest stretch, through páramo landscapes. Buses leave Pamplona at 10:00 a.m., 11:30 a.m., 1:30 p.m. and 2:45 p.m., which is the last one. Going back, they leave Labateca at 5:00 a.m. and 4:15 p.m.",
     hl_buca_t:"From Bucaramanga",
-    hl_buca_d:"Take a Bucaramanga → Pamplona bus (~4 hours) and transfer there towards Labateca. Leave early: the last ride of the day to town usually departs in the afternoon.",
+    hl_buca_d:"Take a Bucaramanga → Pamplona bus (~4 hours) and transfer there towards Labateca. Leave early: the last bus from Pamplona to Labateca departs at 2:45 p.m.",
     hl_tip:"💡 Driving? The road is mostly paved; fill up in Pamplona or Cúcuta and download the offline map before leaving — some stretches have no signal.",
     ev_eyebrow:"Calendar", ev_title:"Festivals & events",
     ev_sub:"The dates when Labateca dresses up to celebrate. Plan your visit around them.",
@@ -1053,8 +1055,17 @@ async function loadEventos(){
         <div class="evento-mes">${escHtml((ev.fecha||{})[lang])}</div>
         <h3>${escHtml((ev.nombre||{})[lang])}</h3>
         <p>${escHtml((ev.desc||{})[lang])}</p>
+        ${ev.nota?`<p class="ev-nota">${escHtml(ev.nota[lang])}</p>`:''}
+        ${ev.viaje?`<p class="ev-viaje"><a href="${lang==='es'?'/categoria/donde-dormir':'/en/category/where-to-stay'}">${escHtml(t('at_dormir'))}</a> · <a href="${lang==='es'?'/transporte':'/en/transport'}">${escHtml(t('at_bus'))}</a></p>`:''}
       </div>`).join('');
     document.getElementById('eventos').style.display='';
+    /* v226 · aviso bajo los atajos: sale y se quita solo, según las fechas del JSON. */
+    const av=document.getElementById('avisoFiesta');
+    if(av){
+      const hoy=new Date().toLocaleDateString('en-CA',{timeZone:'America/Bogota'});
+      const ev=evs.find(e=>e.aviso&&hoy>=e.aviso.desde&&hoy<=e.aviso.hasta);
+      av.hidden=!ev; av.textContent=ev?'🎉 '+ev.aviso[lang]:'';
+    }
   }catch(e){ console.warn('[Labateca] eventos.json:',e.message); }
 }
 
@@ -3693,7 +3704,10 @@ const GEMELAS = [
   ['/pueblo',     '/en/town'],
   ['/viva',       '/en/living'],
   ['/privacidad', '/en/privacy'],
-  ['/terminos',   '/en/terms']
+  ['/terminos',   '/en/terms'],
+  ['/categoria/donde-dormir', '/en/category/where-to-stay'],
+  ['/categoria/donde-comer',  '/en/category/where-to-eat'],
+  ['/categoria/naturaleza',   '/en/category/nature']
 ];
 function enrutarGemelas(){
   GEMELAS.forEach(par => {

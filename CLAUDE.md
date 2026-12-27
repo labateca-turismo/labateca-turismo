@@ -72,8 +72,8 @@ labateca proyect/
 │  └─ worker-*.js      ← no se publican (.assetsignore)
 ├─ fuentes/           ← 100 carpetas, UNA POR NEGOCIO O LUGAR: los
 │                       originales de camara y el consentimiento firmado
-├─ horneado/          ← las 14 carpetas out_*: fotos ya redimensionadas.
-│                       Todo esto YA ESTA EN CLOUDINARY; es recreable
+├─ horneado/          ← out_libro, out_rest y out_flyer. Las antiguas NO estan
+│                       todas en Cloudinary (faltan 71 sin publicar): no borrar
 ├─ entregables/       ← videos maestros, afiches, audio: piezas terminadas
 ├─ scripts-hechos/    ← los add_*, bake_*, fix_* y patch_* que ya corrieron.
 │                       Traen la ruta absoluta, asi que siguen sirviendo
@@ -83,7 +83,7 @@ labateca proyect/
 │                       Turistica y Ambiental de Labateca), 21 paginas
 ├─ LIBRO LABATECA/    ← 3,7 GB de escaneos originales. SIN RESPALDO
 ├─ HISTORIADOR SILVANO PABON VILLAMIZAR/  ← las fuentes del historiador
-├─ clasificar/        ← fotos de campo todavia sin ficha
+├─ clasificar/        ← fotos de campo todavia sin ficha (queda Gases del Oriente)
 ├─ notas_rest/        ← publicar.txt y retenidas.txt de las fotos antiguas
 └─ *.js, *.py         ← generadores y scripts de lote (fuera del repo)
 ```
@@ -892,6 +892,55 @@ Tres cosas, en orden de impacto:
    de 1.600 px de ancho, y la-pena-03 (540 px) salía inflada casi al triple.
    Hasta la v214 el visor lo hacía así; en la v215 lleva `c_limit`.
 
+### Los workers y el cupo compartido de D1 (22 dic 2026)
+
+- `worker-cms-auth.js` **ya está instalado** (versión d804b152; la anterior es
+  289e86fb). `worker-reviews.js` **también, desde el 26 dic 2026** (versión
+  3261affd; la anterior es d222cbec).
+- **`labateca-reviews` devuelve 1101 cuando la cuenta agota las 5 millones de
+  lecturas diarias de D1.** El 22 de diciembre las gastó `soul-os-db`, que vive
+  en la misma cuenta; Labateca usó 36. Se caen reseñas, visitas y contador de
+  contactos hasta las 7:00 p. m. (0:00 UTC). Las cifras de `/stats` pueden
+  quedar por debajo de lo real.
+- El editor de Cloudflare solo recibe clics con la ventana del navegador en su
+  tamaño normal, sin emular otro ancho.
+
+### v226 (26 dic 2026): atajos, tabla de buses, feria y menú
+
+- **Buses:** la hora vive en `horario` (prosa) y `salidas` (tabla) de
+  `conductores.json`, y además en `hl_cucuta_d`/`hl_pamplona_d` de `index.html` y
+  `app.js`. `gen_seo.js` arma la tabla de `/transporte` y `/en/transport` entre
+  marcas `GEN_SEO:BUSES` y **falla si una copia no coincide**.
+- Los toques al WhatsApp de cada bus se cuentan como `bus-<id>` en `/stats`.
+- **Feria:** `eventos.json` admite `nota`, `viaje` (enlaces a dormir y llegar) y
+  `aviso` con `desde`/`hasta`, que pinta la franja de la portada y se quita sola.
+  Cuando la Alcaldía dé las fechas se cambian `nota` y `aviso`. No inventarlas.
+- **Menú:** entre 1101 y ~1430 px el botón EN y «Mi ruta» se salían de la pantalla
+  porque `.nav-bus` se declara después de su regla de 1240 px. La corrección va al
+  final de `styles.css`.
+- El Pedregal abre todos los días avisando antes; `rutas.json` decía fines de semana.
+- **Web Analytics, 30 días al 26 dic:** 160 visitas y 200 páginas (muestreado a
+  decenas): Colombia 110, Estados Unidos 50; 100 en celular.
+
+### Afiches de Canva a 300 ppp (22 dic 2026)
+
+17 de los 68 afiches se rehicieron a 2550x3300 (los otros 51 siguen a
+1700x2200): Son Delicias por el teléfono y 16 con las fotos `-hd`. Tras cambiar
+fotos en Canva, **exportar a 2550x3300 y comparar con el anterior**: un guardado
+dio error 502 y Canva conservaba las fotos viejas. En `entregables/pdf-afiches`
+van los 68 sueltos y `TODOS-LOS-AFICHES.pdf`; los 68 QR se leyeron con
+`zxingcpp` y cada uno abre el lugar de su archivo.
+
+Fotos principales que saldrán blandas impresas, sin original:
+`villa-de-las-flores-04` (575 px, la peor), `cielo-isabella-01` y
+`galactic-01b` (900 px).
+
+**Folletos y tríptico regenerados el 22 dic 2026** con las fotos `-hd`. Los
+horarios del tríptico están escritos a mano en `gen_triptico.py`: si cambia
+`horas` en `places.json`, hay que cambiarlos también ahí (Ateca salía sin su
+horario de domingo). **No imprimir todavía el tríptico ni el folleto B**: nombran
+negocios sin autorización completa (Donde Conchita, Varimania, Maxipan; La Peña).
+
 ### 136 fotos cambiadas por su original (v225, 22 dic 2026)
 
 Las que medían 720x1280 venían de WhatsApp; el original estaba en el celular y
@@ -948,7 +997,7 @@ hay ampliación. Los píxeles reales se sacan cargando `img.currentSrc` en un
 Llegaron **~125 identificaciones más**, casi todas del segundo lote. Viven en
 `notas_rest/notas.js` y `partidas.js` —la fuente— y salen a la página con
 `node gen_catalogo2.js`; **nunca se editan en `catalogo_lote2.js`**, que se
-regenera. El script que las metió es `pies_guatoso_2.js`, en la raíz.
+regenera. El script que las metió es `pies_guatoso_2.js`, en `scripts-hechos/`.
 
 **La identificación desmintió varias descripciones hechas a ojo**, y ahí se
 corrigió en vez de sumar: la «religiosa» de la 2122d es **una niña vestida de
@@ -1042,7 +1091,7 @@ porque el horario era solo texto.
   de Teca Bar La Barra**: su ficha decía «fines de semana 8 a 8, entre semana
   reservas para grupos», y se corrigió también en `desc` y `recomendacion`.
   **El Pedregal y Donde Conchita están normalmente abiertos, avisando
-  antes**; el Pedregal decía «fines de semana». Los scripts, en la raíz:
+  antes**; el Pedregal decía «fines de semana». Los scripts, en `scripts-hechos/`:
   `poner_horas.js` (los datos) y `parche_horario_v217.js` con su `.txt`
   (el código).
 - **Lo que José completó en la v218:** Alcaldía, Servicios Parroquiales y

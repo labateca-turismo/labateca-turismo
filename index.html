@@ -94,7 +94,7 @@
 <!-- ====== PDF (jsPDF — carga diferida, solo cuando el usuario pide el PDF) ====== -->
 <!-- Se inyecta dinámicamente en generatePDF() para no afectar la carga inicial -->
 
-<link rel="stylesheet" href="/styles.css?v=225">
+<link rel="stylesheet" href="/styles.css?v=226">
 </head>
 <body data-title-key="head_home">
 
@@ -188,6 +188,16 @@
           <span data-i18n="gl_btn">Comunícate con el guía local</span>
         </a>
       </div>
+      <!-- v226 · Lo que el visitante necesita decidir, a un toque. Van a las
+           páginas de categoría, que la portada no enlazaba. -->
+      <nav class="atajos reveal d3" aria-label="Lo básico para tu viaje" data-i18n-aria="at_aria">
+        <a href="/transporte"><span aria-hidden="true">🚌</span><b data-i18n="at_bus">Cómo llegar</b></a>
+        <a href="/categoria/donde-dormir"><span aria-hidden="true">🛏️</span><b data-i18n="at_dormir">Dónde dormir</b></a>
+        <a href="/categoria/donde-comer"><span aria-hidden="true">🍽️</span><b data-i18n="at_comer">Dónde comer</b></a>
+        <a href="/categoria/naturaleza"><span aria-hidden="true">💧</span><b data-i18n="at_agua">Cascadas</b></a>
+        <a href="#eventos"><span aria-hidden="true">🎉</span><b data-i18n="at_fiestas">Fiestas</b></a>
+      </nav>
+      <a class="aviso-fiesta" id="avisoFiesta" href="#eventos" hidden></a>
     </div>
 
     <div class="hero-panel reveal d2">
@@ -472,22 +482,23 @@
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="hl_eyebrow">Tu viaje</span>
       <h2 data-i18n="hl_title">Cómo llegar a Labateca</h2>
-      <p data-i18n="hl_sub">Paso a paso desde las tres ciudades más cercanas. Los horarios y tarifas de bus se confirman en cada terminal.</p>
+      <p data-i18n="hl_sub">Los horarios los dan los propios transportadores y pueden cambiar: confírmalos por WhatsApp antes de viajar.</p>
     </div>
     <div class="howto-grid">
       <div class="howto-card reveal">
         <div class="howto-city" data-i18n="hl_cucuta_t">Desde Cúcuta</div>
-        <p data-i18n="hl_cucuta_d">Toma un bus o buseta hacia Labateca en la Terminal de Transportes de Cúcuta (ruta por Pamplona o por Toledo, según la empresa). Son ~113 km, entre 3 y 4 horas por carretera de montaña. Pregunta en taquilla por el horario de regreso del mismo día.</p>
+        <p data-i18n="hl_cucuta_d">Son ~113 km, entre 3 y 4 horas por carretera de montaña. Salen de Cúcuta a las 5:00 a. m., 9:20 a. m., 11:30 a. m. y 2:00 p. m. De regreso salen de Labateca a las 5:50 a. m., 1:30 p. m. y 3:15 p. m., que es el último.</p>
       </div>
       <div class="howto-card reveal d1">
         <div class="howto-city" data-i18n="hl_pamplona_t">Desde Pamplona</div>
-        <p data-i18n="hl_pamplona_d">Pamplona es el punto intermedio de la ruta. Desde su terminal salen busetas y camionetas hacia Labateca y Toledo. Es el tramo más corto y con los paisajes de páramo más bonitos del recorrido.</p>
+        <p data-i18n="hl_pamplona_d">Es el tramo más corto, entre paisajes de páramo. Salen de Pamplona a las 10:00 a. m., 11:30 a. m., 1:30 p. m. y 2:45 p. m., que es el último. De regreso salen de Labateca a las 5:00 a. m. y 4:15 p. m.</p>
       </div>
       <div class="howto-card reveal d2">
         <div class="howto-city" data-i18n="hl_buca_t">Desde Bucaramanga</div>
-        <p data-i18n="hl_buca_d">Toma un bus Bucaramanga → Pamplona (~4 horas) y allí haz el cambio hacia Labateca. Sal temprano: el último transporte del día hacia el municipio suele salir en la tarde.</p>
+        <p data-i18n="hl_buca_d">Toma un bus Bucaramanga → Pamplona (~4 horas) y allí haz el cambio hacia Labateca. Sal temprano: el último bus de Pamplona a Labateca sale a las 2:45 p. m.</p>
       </div>
     </div>
+    <p class="howto-mas reveal"><a class="btn btn-primary" href="/transporte"><span data-i18n="hl_btn">Ver todos los buses y su WhatsApp</span></a></p>
     <div class="howto-tip reveal" data-i18n="hl_tip">💡 Si vienes en carro propio: la vía está pavimentada en su mayoría; tanquea en Pamplona o Cúcuta y descarga el mapa offline antes de salir, hay tramos sin señal.</div>
   </div>
 </section>

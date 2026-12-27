@@ -1,6 +1,6 @@
 {
   "version": "1.3",
-  "_nota": "Datos del REGISTRO DE TRANSPORTISTAS ALIADOS (hojas 1 y 2, 2 sep 2026) y de los avisos que las mismas empresas hacen circular. Los cuatro municipales firmaron la autorizacion de Ley 1581; los intermunicipales todavia no: son empresas y rutas cuyos telefonos y horarios ellas mismas publican, y Jose autorizo publicarlos mientras se recogen las firmas. Las placas solo se escriben cuando se leen sin duda en una foto real del vehiculo o en el formato. `foto` sin `fotoTipo` es fotografia del vehiculo; con `fotoTipo:\"aviso\"` es la pieza publicitaria de la propia empresa, que los transportistas entregaron para salir en la guia: se pinta completa, sin recortar y con su pie. Se reemplazan por fotos de verdad cuando las haya.",
+  "_nota": "Datos del REGISTRO DE TRANSPORTISTAS ALIADOS (hojas 1 y 2, 2 sep 2026) y de los avisos que las mismas empresas hacen circular. Los cuatro municipales firmaron la autorizacion de Ley 1581; los intermunicipales todavia no: son empresas y rutas cuyos telefonos y horarios ellas mismas publican, y Jose autorizo publicarlos mientras se recogen las firmas. Las placas solo se escriben cuando se leen sin duda en una foto real del vehiculo o en el formato. `foto` sin `fotoTipo` es fotografia del vehiculo; con `fotoTipo:\"aviso\"` es la pieza publicitaria de la propia empresa, que los transportistas entregaron para salir en la guia: se pinta completa, sin recortar y con su pie. Se reemplazan por fotos de verdad cuando las haya. `salidas` es el mismo horario para la tabla de /transporte: si cambia `horario`, cambiar tambien `salidas` y correr gen_seo.js, que falla si no coinciden.",
   "conductores": [
     {
       "id": "motilones",
@@ -19,7 +19,21 @@
       "horario": {
         "es": "Sale de Cúcuta 5:00 a. m. y llega a Labateca 8:30 a. m. · Sale de Labateca 1:30 p. m. y llega a Cúcuta 5:00 p. m.",
         "en": "Leaves Cúcuta 5:00 a.m., arrives in Labateca 8:30 a.m. · Leaves Labateca 1:30 p.m., arrives in Cúcuta 5:00 p.m."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "cucuta",
+          "sentido": "ida",
+          "sale": "05:00",
+          "llega": "08:30"
+        },
+        {
+          "ciudad": "cucuta",
+          "sentido": "vuelta",
+          "sale": "13:30",
+          "llega": "17:00"
+        }
+      ]
     },
     {
       "id": "cotranal-034",
@@ -43,7 +57,19 @@
       "notas": {
         "es": "Ellos mismos piden reservar el puesto con tiempo.",
         "en": "They ask you to reserve your seat ahead of time."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "cucuta",
+          "sentido": "ida",
+          "sale": "09:20"
+        },
+        {
+          "ciudad": "cucuta",
+          "sentido": "vuelta",
+          "sale": "15:15"
+        }
+      ]
     },
     {
       "id": "cotranal-buseta",
@@ -70,7 +96,19 @@
       "notas": {
         "es": "Servicio todos los días. Lleva pasajeros y encomiendas.",
         "en": "Runs every day. Carries passengers and parcels."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "cucuta",
+          "sentido": "ida",
+          "sale": "14:00"
+        },
+        {
+          "ciudad": "cucuta",
+          "sentido": "vuelta",
+          "sale": "05:50"
+        }
+      ]
     },
     {
       "id": "concorde",
@@ -112,7 +150,14 @@
       "notas": {
         "es": "De regreso baja por Chinácota, Toledo y Labateca hasta San Bernardo.",
         "en": "On the way back it runs down through Chinácota, Toledo and Labateca to San Bernardo."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "cucuta",
+          "sentido": "ida",
+          "sale": "11:30"
+        }
+      ]
     },
     {
       "id": "cotranal-naranja",
@@ -139,7 +184,21 @@
       "notas": {
         "es": "Lleva encomiendas. Otros números de la ruta: 321 416 4081 y 311 690 1345.",
         "en": "Carries parcels. Other numbers for this route: +57 321 416 4081 and +57 311 690 1345."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "pamplona",
+          "sentido": "ida",
+          "sale": "10:00",
+          "llega": "11:40"
+        },
+        {
+          "ciudad": "pamplona",
+          "sentido": "vuelta",
+          "sale": "16:15",
+          "llega": "18:00"
+        }
+      ]
     },
     {
       "id": "cotranal-amarilla",
@@ -166,7 +225,21 @@
       "notas": {
         "es": "Lleva encomiendas. Otros números de la ruta: 311 835 3089 y 311 690 1345.",
         "en": "Carries parcels. Other numbers for this route: +57 311 835 3089 and +57 311 690 1345."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "pamplona",
+          "sentido": "ida",
+          "sale": "13:30",
+          "llega": "15:30"
+        },
+        {
+          "ciudad": "pamplona",
+          "sentido": "vuelta",
+          "sale": "05:00",
+          "llega": "06:45"
+        }
+      ]
     },
     {
       "id": "cotranal-toledo-pamplona",
@@ -190,7 +263,19 @@
       "notas": {
         "es": "Segundo número: 302 562 0913.",
         "en": "Second number: +57 302 562 0913."
-      }
+      },
+      "salidas": [
+        {
+          "ciudad": "pamplona",
+          "sentido": "ida",
+          "sale": "11:30"
+        },
+        {
+          "ciudad": "pamplona",
+          "sentido": "ida",
+          "sale": "14:45"
+        }
+      ]
     },
     {
       "id": "jesus-alirio-montanez",

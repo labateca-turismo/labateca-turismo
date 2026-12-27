@@ -4,7 +4,10 @@
   "eventos": [
     {
       "id": "candelaria-ferias",
-      "fecha": { "es": "Febrero", "en": "February" },
+      "fecha": {
+        "es": "Febrero",
+        "en": "February"
+      },
       "nombre": {
         "es": "Virgen de la Candelaria y Ferias Patronales",
         "en": "Our Lady of Candelaria and the Patron Fairs"
@@ -12,20 +15,44 @@
       "desc": {
         "es": "La feria grande del año. Exposición de ganado y de caballos, actos religiosos y el pueblo lleno. Es la fecha en la que vuelve el labatequense que vive afuera.",
         "en": "The big fair of the year. Cattle and horse shows, religious ceremonies and a town packed with people. This is when Labatecans living elsewhere come home."
+      },
+      "nota": {
+        "es": "El día de la Candelaria es el 2 de febrero. Los días de las ferias de 2027 están por confirmar: saldrán aquí cuando los anuncie la Alcaldía.",
+        "en": "Candlemas falls on 2 February. The 2027 fair dates are still to be confirmed: they will appear here once the town hall announces them."
+      },
+      "viaje": true,
+      "aviso": {
+        "desde": "2026-12-26",
+        "hasta": "2027-02-28",
+        "es": "En febrero: Candelaria y Ferias Patronales. El pueblo se llena; aparta hospedaje con tiempo.",
+        "en": "In February: Candelaria and the Patron Fairs. The town fills up, so book your room early."
       }
     },
     {
       "id": "semana-santa",
-      "fecha": { "es": "Marzo o abril", "en": "March or April" },
-      "nombre": { "es": "Semana Santa", "en": "Holy Week" },
+      "fecha": {
+        "es": "Marzo o abril",
+        "en": "March or April"
+      },
+      "nombre": {
+        "es": "Semana Santa",
+        "en": "Holy Week"
+      },
       "desc": {
         "es": "Procesiones y celebraciones en el Templo de Nuestra Señora de las Angustias. La fecha cambia cada año según el calendario litúrgico.",
         "en": "Processions and services at the Church of Our Lady of Sorrows. The date moves each year with the liturgical calendar."
+      },
+      "nota": {
+        "es": "En 2027, del 21 al 28 de marzo.",
+        "en": "In 2027: 21 to 28 March."
       }
     },
     {
       "id": "virgen-carmen",
-      "fecha": { "es": "16 de julio", "en": "16 July" },
+      "fecha": {
+        "es": "16 de julio",
+        "en": "16 July"
+      },
       "nombre": {
         "es": "Virgen del Carmen, patrona de los conductores",
         "en": "Our Lady of Carmen, patron of drivers"
@@ -37,7 +64,10 @@
     },
     {
       "id": "angustias",
-      "fecha": { "es": "Noviembre", "en": "November" },
+      "fecha": {
+        "es": "Noviembre",
+        "en": "November"
+      },
       "nombre": {
         "es": "Nuestra Señora de las Angustias",
         "en": "Our Lady of Sorrows"
@@ -49,8 +79,14 @@
     },
     {
       "id": "aguinaldos",
-      "fecha": { "es": "Diciembre", "en": "December" },
-      "nombre": { "es": "Aguinaldos y Fin de Año", "en": "Christmas novena and New Year" },
+      "fecha": {
+        "es": "Diciembre",
+        "en": "December"
+      },
+      "nombre": {
+        "es": "Aguinaldos y Fin de Año",
+        "en": "Christmas novena and New Year"
+      },
       "desc": {
         "es": "Novenas de barrio, alumbrado y las despedidas de año. Diciembre es el otro mes en que el pueblo se llena.",
         "en": "Neighbourhood novenas, Christmas lights and end-of-year parties. December is the other month when the town fills up."

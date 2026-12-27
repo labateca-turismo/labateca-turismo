@@ -2683,3 +2683,40 @@ footer .solo-es{background:transparent;border-color:rgba(255,255,255,.28);color:
    para que «WhatsApp» no se salga de su botón */
 .pc-actions:has(.pc-btn ~ .pc-btn ~ .pc-btn ~ .pc-btn){flex-wrap:wrap}
 .pc-actions:has(.pc-btn ~ .pc-btn ~ .pc-btn ~ .pc-btn) .pc-btn{flex:1 1 38%;min-width:0;white-space:nowrap}
+
+/* v226 · atajos de la portada, aviso de la feria y tabla de buses */
+.atajos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.atajos a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:10px 6px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--forest);font-size:.84rem;line-height:1.2}
+.atajos a:hover,.atajos a:focus-visible{border-color:var(--gold)}
+.atajos span{font-size:1.35rem;line-height:1}
+.aviso-fiesta{display:block;margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--forest);color:var(--cream);font-size:.9rem;line-height:1.45}
+.aviso-fiesta[hidden]{display:none}
+.howto-mas{margin:0 0 22px}
+.ev-nota{margin-top:8px;font-weight:600}
+.ev-viaje{margin-top:8px}
+.ev-viaje a{color:var(--clay);text-decoration:underline;font-weight:700}
+.bus-bloque{margin:26px 0 30px;scroll-margin-top:90px}
+.bus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+.bus-t{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:.88rem}
+.bus-t caption{text-align:left;font-family:Fraunces,Georgia,serif;font-size:1.05rem;color:var(--forest);padding:0 0 8px}
+.bus-t th,.bus-t td{padding:9px 8px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+.bus-t th{font-size:.74rem;color:var(--ink-mut);border-top:0}
+.bus-h{font-weight:700;color:var(--forest);white-space:nowrap}
+.bus-h small{display:block;font-weight:600;color:var(--clay)}
+.bus-wa{display:inline-flex;align-items:center;min-height:40px;color:#0b6b3a;font-weight:700;text-decoration:underline}
+@media (max-width:860px){.bus-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.atajos{grid-template-columns:repeat(3,1fr)}}
+
+/* v226 · barra de escritorio: de 1101 a 1480 px el botón EN y «Mi ruta» se
+   salían por la derecha. Va AL FINAL: la regla de 1240 px la anulaba el
+   .nav-bus que se declara después. */
+@media (min-width:1100.1px) and (max-width:1480px){
+  .nav{gap:12px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:9px 9px;font-size:.88rem;white-space:nowrap}
+  .nav-tools{gap:6px}
+  .nav-bus{padding:0;width:42px;height:42px;justify-content:center;border-radius:50%}
+  .nav-bus span{display:none}
+}
+.bus-t td:nth-child(2){white-space:nowrap}
+@media (min-width:1100.1px) and (max-width:1160px){ .nav-links a{padding:9px 5px} }
