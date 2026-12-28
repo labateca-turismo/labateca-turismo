@@ -915,6 +915,8 @@ Tres cosas, en orden de impacto:
 - **Feria:** `eventos.json` admite `nota`, `viaje` (enlaces a dormir y llegar) y
   `aviso` con `desde`/`hasta`, que pinta la franja de la portada y se quita sola.
   Cuando la Alcaldía dé las fechas se cambian `nota` y `aviso`. No inventarlas.
+  **v227 (28 dic 2026):** del 11 al 15 de febrero de 2027, según el anuncio de la Alcaldía en
+  su Instagram. Falta la programación por días. Pasada la feria, volver `fecha` a «Febrero».
 - **Menú:** entre 1101 y ~1430 px el botón EN y «Mi ruta» se salían de la pantalla
   porque `.nav-bus` se declara después de su regla de 1240 px. La corrección va al
   final de `styles.css`.

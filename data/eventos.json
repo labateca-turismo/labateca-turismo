@@ -5,27 +5,27 @@
     {
       "id": "candelaria-ferias",
       "fecha": {
-        "es": "Febrero",
-        "en": "February"
+        "es": "11 al 15 de febrero de 2027",
+        "en": "11–15 February 2027"
       },
       "nombre": {
-        "es": "Virgen de la Candelaria y Ferias Patronales",
-        "en": "Our Lady of Candelaria and the Patron Fairs"
+        "es": "Ferias y Fiestas de Labateca y Gustavito Carnaval",
+        "en": "Labateca Fair and Gustavito Carnival"
       },
       "desc": {
-        "es": "La feria grande del año. Exposición de ganado y de caballos, actos religiosos y el pueblo lleno. Es la fecha en la que vuelve el labatequense que vive afuera.",
-        "en": "The big fair of the year. Cattle and horse shows, religious ceremonies and a town packed with people. This is when Labatecans living elsewhere come home."
+        "es": "La feria grande del año. El Gustavito Carnaval saca las comparsas a la calle, con trajes que hace la misma gente del pueblo. Hay exposición de ganado y de caballos y actos religiosos. Es la fecha en la que vuelve el labatequense que vive afuera.",
+        "en": "The big fair of the year. The Gustavito Carnival fills the streets with costumed troupes, in outfits made by the townspeople themselves. There are cattle and horse shows and religious ceremonies. This is when Labatecans living elsewhere come home."
       },
       "nota": {
-        "es": "El día de la Candelaria es el 2 de febrero. Los días de las ferias de 2027 están por confirmar: saldrán aquí cuando los anuncie la Alcaldía.",
-        "en": "Candlemas falls on 2 February. The 2027 fair dates are still to be confirmed: they will appear here once the town hall announces them."
+        "es": "De jueves a lunes. Fechas anunciadas por la Alcaldía de Labateca; la programación de cada día está por publicarse. Antes, el 2 de febrero, es la Virgen de la Candelaria.",
+        "en": "Thursday to Monday. Dates announced by the Labateca town hall; the day-by-day programme is still to come. Before that, 2 February is Candlemas."
       },
       "viaje": true,
       "aviso": {
         "desde": "2026-12-26",
-        "hasta": "2027-02-28",
-        "es": "En febrero: Candelaria y Ferias Patronales. El pueblo se llena; aparta hospedaje con tiempo.",
-        "en": "In February: Candelaria and the Patron Fairs. The town fills up, so book your room early."
+        "hasta": "2027-02-15",
+        "es": "Ferias y Gustavito Carnaval: del 11 al 15 de febrero de 2027. El pueblo se llena; aparta hospedaje con tiempo.",
+        "en": "Fair and Gustavito Carnival: 11–15 February 2027. The town fills up, so book your room early."
       }
     },
     {

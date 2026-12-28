@@ -3450,7 +3450,7 @@ const BS_PAGINAS = [
   { url:"/biblioteca", es:"La biblioteca de Labateca", en:"The Labateca library",
     kes:"biblioteca documentos fuentes lecturas archivo", ken:"library documents sources readings" },
   { url:"/viva",      es:"Labateca viva · ferias, fiestas, gente y cine", en:"Living Labateca · fairs, festivals, people and cinema",
-    kes:"ferias fiestas candelaria angustias cine pelicula gente musica", ken:"fairs festivals cinema film people music" },
+    kes:"ferias fiestas carnaval gustavito comparsas candelaria angustias cine pelicula gente musica", ken:"fairs festivals carnival gustavito cinema film people music" },
   { url:"/transporte", es:"Transporte · buses y horarios", en:"Transport · buses and timetables",
     kes:"bus buses transporte horarios cucuta pamplona bucaramanga como llegar carro moto", ken:"bus buses transport timetables how to get there" },
   { url:"/lugares",   es:"Todos los lugares", en:"All places",
