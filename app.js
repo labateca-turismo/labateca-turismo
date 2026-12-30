@@ -295,6 +295,7 @@ const I18N = {
     gl_btn:"Comunícate con el guía local",
     gl_title:"¿Prefieres que alguien te acompañe?",
     gl_sub:"Te orienta por WhatsApp: cómo llegar, cómo están los caminos y qué alcanzas a ver hoy.",
+    gl_dos:"Ver los dos guías del pueblo",
     gl_wa:"Escríbele", gl_call:"Llamar",
     gl_msg:"Hola, lo contacto desde la guía turística de Labateca. Quisiera orientación para visitar el pueblo.",
     w_loading:"Consultando clima…", w_place:"Clima en Labateca", w_feels:"Sensación",
@@ -477,6 +478,7 @@ const I18N = {
     gl_btn:"Message the local guide",
     gl_title:"Would you rather go with someone who knows the way?",
     gl_sub:"Answers on WhatsApp: how to get there, what shape the trails are in, and what fits into your day.",
+    gl_dos:"See both of the town's guides",
     gl_wa:"Message", gl_call:"Call",
     gl_msg:"Hi! I found you on the Labateca tourism guide. I would like some help planning my visit.",
     w_loading:"Checking weather…", w_place:"Weather in Labateca", w_feels:"Feels like",
@@ -1085,7 +1087,12 @@ async function loadGuias(){
       const wa=tel?`<a class="guia-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(lang==='es'?'Hola, te contacto desde la guía de Labateca. Quisiera información sobre un recorrido.':'Hi! I found you on the Labateca guide. I would like info about a tour.')}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:'';
       return `<div class="guia-card reveal in">${foto}<h3>${escHtml(g.nombre)}</h3><div class="esp">${escHtml((g.especialidad||{})[lang])}</div>${wa}</div>`;
     }).join('');
-    document.getElementById('guias').style.display='';
+    const sec=document.getElementById('guias');
+    const oculta=sec.style.display==='none';
+    sec.style.display='';
+    /* v228 · /lugares enlaza a /#guias, pero la sección aparece tarde: sin esto
+       el visitante queda arriba. Solo la primera vez, no al cambiar de idioma. */
+    if(oculta&&location.hash==='#guias'&&!_volverA) _irA(()=>sec.getBoundingClientRect().top+scrollY-90);
   }catch(e){ console.warn('[Labateca] guias.json:',e.message); }
 }
 

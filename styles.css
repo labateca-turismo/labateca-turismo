@@ -2720,3 +2720,6 @@ footer .solo-es{background:transparent;border-color:rgba(255,255,255,.28);color:
 }
 .bus-t td:nth-child(2){white-space:nowrap}
 @media (min-width:1100.1px) and (max-width:1160px){ .nav-links a{padding:9px 5px} }
+
+/* v228 · enlace a los dos guías en la barra de /lugares */
+.gl-dos{display:inline-block;padding:8px 0 4px;font-size:.88rem;font-weight:600;color:var(--forest);text-decoration:underline;text-underline-offset:3px}

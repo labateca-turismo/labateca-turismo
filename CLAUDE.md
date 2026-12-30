@@ -1518,6 +1518,10 @@ aparecía al entrar. Ahora hay una barra fija abajo (`.barra`, solo hasta
   con el mismo número que ya se publicaba. La sección se enciende sola. **Falta
   su formato de autorización firmado**, como el de cualquier colaborador: si no
   aparece, se quita la entrada y el teléfono vuelve a ir solo.
+- **Segundo guía (v228, 28 dic 2026): Francisco Javier Peñaloza Jaimes, «Guatoso»**,
+  350 637 1551, a pedido de José. José dio el visto bueno el 30 dic 2026; **falta su autorización firmada.** Sale en la
+  sección de guías, en `guia.json` (chat) y por el enlace de `/lugares`. Los botones
+  de cada ficha siguen yendo a Ciro (`CONFIG.guiaLocal`).
 - **Falta la firma de los siete intermunicipales** de `conductores.json`
   (hoja 2 del registro). José decidió publicarlos igual: son empresas y rutas
   cuyos teléfonos y horarios ellas mismas hacen circular en avisos. Conviene
